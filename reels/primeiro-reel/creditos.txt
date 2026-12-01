@@ -1,0 +1,12 @@
+Efeitos sonoros do reel "primeiro-reel"
+
+Todos do SFX Kit (github.com/wyzowl/sfx-kit), licença CC0: uso livre, até comercial, sem crédito obrigatório.
+- zip-in-medium      0,50 s  risco em "crédito"
+- whoosh-fast-soft   2,86 s  corte do gancho para os tópicos
+- pop-small-in       3,31 s  número 01
+- pop-medium-in      5,91 s  número 02
+- pop-small-in       8,51 s  número 03
+- whoosh-medium-soft 11,40 s fundo laranja entrando
+- pop-large-in       11,89 s selo "REEL"
+
+Nenhum som do Openverse foi necessário, nenhum som CC BY: não há crédito a colocar na legenda.

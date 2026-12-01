@@ -1,0 +1,9 @@
+{
+  "mcpServers": {
+    "earshot": {
+      "command": "bash",
+      "args": ["scripts/earshot.sh", "mcp"],
+      "env": { "EARSHOT_THREADS": "3" }
+    }
+  }
+}
