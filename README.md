@@ -9,6 +9,7 @@ Claude Code session (cloud, desktop or mobile) opened with this repository.
 | `shorts` | Extracts vertical short clips from long videos, with animated captions | [AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts) | MIT |
 | `openverse-sfx` | Searches Openverse/Freesound for free sound effects with attribution | [oeaf/openverse-sfx](https://github.com/oeaf/openverse-sfx) | MIT |
 | `ponytail` (+ `ponytail-review`, `-audit`, `-debt`, `-gain`, `-help`) | "Lazy senior dev" mode: smallest change that solves the task; reviews and audits for over-engineering. Skills only, without the plugin's hooks | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT |
+| `ig-reel`, `ig-viral`, `ig-caption`, `ig-carousel`, `ig-story`, `ig-profile`, `ig-plan`, `ig-human`, `ig-comment`, `ig-reply`, `ig-dm`, `ig-repurpose`, `ig-audit` | Instagram agent: Reel scripts with scored hooks and beat sheets, niche research, captions, carousels, stories, profile score, weekly plan, comments/replies/DMs, repurposing, audits, and a humanizer. Writes only, never posts | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT |
 
 Each skill keeps its original license file in its folder. `seecut` is licensed
 for **noncommercial use only**.
@@ -24,6 +25,10 @@ for **noncommercial use only**.
   `gemini-3.8-flash-high` no longer exists; now `--model gemini-4-hydrogen --effort high`.
 - `shorts/requirements.txt`: pins `av<16` and `mediapipe<0.10.30` (newer
   versions break transcription and face reframing). Use Python 3.12.
+
+- `ig-*`: each folder gets a copy of the repo's `LICENSE`; the voice profile
+  template (`templates/voice.md`) is at `ig-reel/voice-template.md`. Only the
+  skills were copied, not the plugin manifest.
 
 ## Dependencies (not installed by Claude Code)
 
@@ -41,3 +46,8 @@ for **noncommercial use only**.
   `agy_judge.py`, `agy_read.sh` and `preflight.sh`. Without a key, run `agy`
   once, choose Google OAuth, open the link and paste the code back.
 - **openverse-sfx:** network access to `api.openverse.org` and `cdn.freesound.org`.
+- **ig-\*:** Python 3 only, no packages, no network. The skills read and write
+  `~/.claude/instagram/` (`voice.md`, `swipe.md`, `log.md`); in cloud sessions
+  that folder is lost when the container is reclaimed, so keep `voice.md`
+  somewhere durable and paste it back. `ig-viral` needs a browser tool and,
+  optionally, `yt-dlp`.
