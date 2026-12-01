@@ -83,6 +83,24 @@ duck = np.where(env > 0.01, 10 ** (-4 / 20), 1.0).astype(np.float32)
 duck = np.convolve(duck, np.ones(4800) / 4800, mode="same")
 mix = vo + fx * duck
 mix = np.tanh(mix * 1.2) / 1.2  # soft safety clip
+if "--sem-voz" in sys.argv:
+    # same SFX, same ducking and same level as the full mix: only the voice is removed
+    import json as _j
+    medida = subprocess.run(["ffmpeg", "-hide_banner", "-f", "f32le", "-ar", str(SR), "-ac", "1", "-i", "-", "-af",
+                             "loudnorm=I=-14:TP=-1.5:LRA=9:print_format=json", "-f", "null", "-"],
+                            input=mix.astype(np.float32).tobytes(), capture_output=True).stderr.decode()
+    li = float(_j.loads(medida[medida.rindex("{"):])["input_i"])
+    sfx = np.tanh(fx * duck * 1.2) / 1.2 * 10 ** ((-14 - li) / 20)
+    out = DIR / "saida"
+    np.stack([sfx, sfx], 1).astype(np.float32).tofile(out / "sfx.f32")
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", str(out / "sfx.f32"),
+                    "-af", "alimiter=limit=0.84", str(out / "audio-sem-voz.wav")], check=True)
+    (out / "sfx.f32").unlink()
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(out / "escaesco-a-fita.mp4"), "-i", str(out / "audio-sem-voz.wav"),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "copy", "-c:a", "aac", "-b:a", "256k", "-shortest",
+                    "-movflags", "+faststart", str(out / "escaesco-a-fita-sem-narracao.mp4")], check=True)
+    print("ok sem voz, ganho", round(-14 - li, 2), "dB")
+    sys.exit(0)
 out = DIR / "saida"
 out.mkdir(exist_ok=True)
 bruto = out / "audio-bruto.f32"
