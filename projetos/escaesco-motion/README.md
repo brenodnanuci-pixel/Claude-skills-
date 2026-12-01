@@ -56,3 +56,22 @@ em `cenas/estilo.css`.
 - [ ] Decidir se a cena S09 (campanha política) entra no master
 - [ ] Gravar a locução, escolher a trilha (~92 BPM) e buscar os SFX
 - [ ] (Opcional) fotos reais do laboratório para trocar recortes ilustrados
+
+## Vídeo (versão 1)
+
+`video/saida/escaesco-a-fita.mp4`: 1080×1920, 30 fps, 55 s, voz + SFX, sem trilha.
+
+| Arquivo | Papel |
+|---|---|
+| `video/filme.json` | O "prompt JSON" do filme: cenas, durações, voz, pontos de sincronia, SFX |
+| `video/filme.html` + `video/motor.js` | Cenas animadas e motor de animação quadro a quadro |
+| `video/render.js` | Renderiza o vídeo (`node video/render.js`) |
+| `video/preparar_vo.py` | Limpa a voz e extrai o tempo de cada palavra (Whisper) |
+| `video/mixar.py` | Mixa voz + SFX (-14 LUFS) e junta com a imagem |
+| `assets/sfx/` | SFX CC0 do Openverse/Freesound (`creditos.json`) |
+
+**Voz:** a frase de abertura é Gemini TTS (voz Charon). As demais são uma voz
+guia (F5-TTS PT-BR clonando a Charon), com licença **não comercial**: serve só
+para aprovar o corte. Antes de veicular, gere a voz final com
+`ferramentas/tts.py` (Gemini, voz Charon) ou grave com um locutor, rode
+`video/preparar_vo.py` e `video/mixar.py`.
