@@ -28,7 +28,8 @@ for **noncommercial use only**.
 
 - `ig-*`: each folder gets a copy of the repo's `LICENSE`; the voice profile
   template (`templates/voice.md`) is at `ig-reel/voice-template.md`. Only the
-  skills were copied, not the plugin manifest.
+  skills were copied, not the plugin manifest. `ig-human/slop.json`: the
+  hashtag-wall fix text said LinkedIn (left over from the sibling repo).
 
 ## Dependencies (not installed by Claude Code)
 
