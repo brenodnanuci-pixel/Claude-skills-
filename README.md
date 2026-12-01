@@ -8,6 +8,7 @@ Claude Code session (cloud, desktop or mobile) opened with this repository.
 | `seecut` | Turns a talking-head rough cut into a motion-graphics short (Chinese instructions) | [YeJe-cpu/SeeCut](https://github.com/YeJe-cpu/SeeCut) | PolyForm Noncommercial 1.0.0 |
 | `shorts` | Extracts vertical short clips from long videos, with animated captions | [AgriciDaniel/claude-shorts](https://github.com/AgriciDaniel/claude-shorts) | MIT |
 | `openverse-sfx` | Searches Openverse/Freesound for free sound effects with attribution | [oeaf/openverse-sfx](https://github.com/oeaf/openverse-sfx) | MIT |
+| `ponytail` (+ `ponytail-review`, `-audit`, `-debt`, `-gain`, `-help`) | "Lazy senior dev" mode: smallest change that solves the task; reviews and audits for over-engineering. Skills only, without the plugin's hooks | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT |
 
 Each skill keeps its original license file in its folder. `seecut` is licensed
 for **noncommercial use only**.
