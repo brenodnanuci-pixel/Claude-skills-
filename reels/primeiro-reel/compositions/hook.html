@@ -1,0 +1,79 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #f4efe6;
+      color: #141414;
+      font-family: "Inter", sans-serif;
+    }
+    #hook-wrap {
+      position: absolute;
+      left: 140px;
+      right: 192px;
+      top: 430px;
+    }
+    #hook-label {
+      font-family: "JetBrains Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #d9480f;
+      margin-bottom: 44px;
+    }
+    .hook-line {
+      font-weight: 900;
+      font-size: 112px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+    }
+    #hook-hero {
+      position: relative;
+      display: inline-block;
+      font-weight: 900;
+      font-size: 226px;
+      line-height: 1.02;
+      letter-spacing: -0.05em;
+      color: #d9480f;
+      margin: 12px 0 18px;
+    }
+    #hook-strike {
+      position: absolute;
+      left: -10px;
+      right: -10px;
+      top: 54%;
+      height: 22px;
+      background: #141414;
+      transform-origin: left center;
+    }
+  </style>
+  <div id="root" data-composition-id="hook" data-width="1080" data-height="1920">
+    <div id="hook-wrap">
+      <div id="hook-label">REELS COM O CLAUDE</div>
+      <div id="hook-l1" class="hook-line">Pare de pagar</div>
+      <div id="hook-hero" data-layout-allow-overlap>
+        crédito
+        <div id="hook-strike"></div>
+      </div>
+      <div id="hook-l3" class="hook-line">pra fazer reel.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Frame 0 already shows the hook (it is the thumbnail); the strike is the first beat.
+    tl.fromTo("#hook-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.35, ease: "expo.out" }, 0.45);
+    tl.fromTo(
+      "#hook-hero",
+      { opacity: 1 },
+      { opacity: 0.55, duration: 0.25, ease: "power2.out" },
+      0.6,
+    );
+    // Blur swap out onto the same ground.
+    tl.to(
+      "#hook-wrap",
+      { opacity: 0, filter: "blur(8px)", duration: 0.18, ease: "power3.in" },
+      2.78,
+    );
+    window.__timelines["hook"] = tl;
+  </script>
+</template>

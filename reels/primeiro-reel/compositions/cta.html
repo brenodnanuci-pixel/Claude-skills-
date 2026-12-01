@@ -1,0 +1,78 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #f4efe6;
+      color: #141414;
+      font-family: "Inter", sans-serif;
+    }
+    #cta-flood {
+      position: absolute;
+      inset: 0;
+      background: #ff5a1f;
+      transform-origin: center bottom;
+    }
+    #cta-wrap {
+      position: absolute;
+      left: 140px;
+      right: 192px;
+      top: 470px;
+      text-align: center;
+    }
+    .cta-line {
+      font-weight: 900;
+      font-size: 104px;
+      line-height: 1;
+      letter-spacing: -0.04em;
+      color: #141414;
+    }
+    #cta-pill {
+      display: inline-block;
+      margin: 40px 0;
+      padding: 18px 64px 28px;
+      background: #141414;
+      color: #f4efe6;
+      border-radius: 40px;
+      font-weight: 900;
+      font-size: 190px;
+      line-height: 1;
+      letter-spacing: -0.03em;
+    }
+    #cta-l3 {
+      font-size: 72px;
+    }
+  </style>
+  <div id="root" data-composition-id="cta" data-width="1080" data-height="1920">
+    <div id="cta-flood"></div>
+    <div id="cta-wrap">
+      <div id="cta-l1" class="cta-line">Comenta</div>
+      <div id="cta-pill">REEL</div>
+      <div id="cta-l3" class="cta-line">que eu te mando.</div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    // Colour flood: the ground turns orange from the bottom.
+    tl.fromTo("#cta-flood", { scaleY: 0 }, { scaleY: 1, duration: 0.4, ease: "power2.inOut" }, 0);
+    tl.fromTo(
+      "#cta-l1",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" },
+      0.3,
+    );
+    tl.fromTo(
+      "#cta-pill",
+      { opacity: 0, scale: 0.6 },
+      { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.4)" },
+      0.45,
+    );
+    tl.fromTo(
+      "#cta-l3",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" },
+      0.75,
+    );
+    window.__timelines["cta"] = tl;
+  </script>
+</template>

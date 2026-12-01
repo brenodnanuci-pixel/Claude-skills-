@@ -1,0 +1,138 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      background: #f4efe6;
+      color: #141414;
+      font-family: "Inter", sans-serif;
+    }
+    #top-label {
+      position: absolute;
+      left: 140px;
+      top: 310px;
+      font-family: "JetBrains Mono", monospace;
+      font-size: 32px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      color: #d9480f;
+    }
+    .top-row {
+      position: absolute;
+      left: 140px;
+      right: 192px;
+      display: flex;
+      gap: 32px;
+      align-items: flex-start;
+    }
+    #top-r1 { top: 390px; }
+    #top-r2 { top: 660px; }
+    #top-r3 { top: 930px; }
+    .top-num {
+      flex: 0 0 160px;
+      font-weight: 900;
+      font-size: 132px;
+      line-height: 0.9;
+      letter-spacing: -0.05em;
+      color: #d9480f;
+    }
+    .top-title {
+      font-weight: 900;
+      font-size: 68px;
+      line-height: 1.04;
+      letter-spacing: -0.03em;
+    }
+    .top-title span {
+      display: inline-block;
+    }
+    .top-sub {
+      margin-top: 14px;
+      font-size: 34px;
+      font-weight: 400;
+      line-height: 1.25;
+      color: #5c5750;
+    }
+  </style>
+  <div id="root" data-composition-id="topicos" data-width="1080" data-height="1920">
+    <div id="top-label">COMO FUNCIONA</div>
+
+    <div id="top-r1" class="top-row">
+      <div id="top-n1" class="top-num">01</div>
+      <div>
+        <div id="top-t1" class="top-title">
+          <span>O</span> <span>Claude</span> <span>escreve</span> <span>o</span> <span>reel</span>
+        </div>
+        <div id="top-s1" class="top-sub">Animação em código, não IA de vídeo</div>
+      </div>
+    </div>
+
+    <div id="top-r2" class="top-row">
+      <div id="top-n2" class="top-num">02</div>
+      <div>
+        <div id="top-t2" class="top-title">
+          <span>O</span> <span>HyperFrames</span> <span>grava</span> <span>o</span> <span>MP4</span>
+        </div>
+        <div id="top-s2" class="top-sub">No seu computador, em 1080×1920</div>
+      </div>
+    </div>
+
+    <div id="top-r3" class="top-row">
+      <div id="top-n3" class="top-num">03</div>
+      <div>
+        <div id="top-t3" class="top-title">
+          <span>Ajusta</span> <span>e</span> <span>renderiza</span> <span>de</span> <span>novo</span>
+        </div>
+        <div id="top-s3" class="top-sub">Quantas vezes quiser, sem crédito</div>
+      </div>
+    </div>
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+
+    tl.fromTo(
+      "#top-label",
+      { opacity: 0, filter: "blur(8px)" },
+      { opacity: 1, filter: "blur(0px)", duration: 0.18, ease: "power4.out" },
+      0.05,
+    );
+
+    const beats = [0.25, 2.85, 5.45];
+    [1, 2, 3].forEach((i, k) => {
+      const t = beats[k];
+      // Number lands from below with motion blur, like a slot rolling in.
+      tl.fromTo(
+        `#top-n${i}`,
+        { opacity: 0, y: 80, filter: "blur(10px)" },
+        { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.45, ease: "expo.out" },
+        t,
+      );
+      // Title: per word, blur to sharp, no translate.
+      tl.fromTo(
+        `#top-t${i} span`,
+        { opacity: 0, filter: "blur(6px)" },
+        { opacity: 1, filter: "blur(0px)", duration: 0.13, ease: "power4.out", stagger: 0.067 },
+        t + 0.15,
+      );
+      // Sub line: light grey to its colour.
+      tl.fromTo(
+        `#top-s${i}`,
+        { opacity: 0 },
+        { opacity: 1, duration: 0.3, ease: "power2.out" },
+        t + 0.6,
+      );
+      // When the next row arrives, the previous steps back.
+      if (k > 0) {
+        tl.to(
+          `#top-r${i - 1}`,
+          { opacity: 0.3, duration: 0.3, ease: "power2.inOut" },
+          t,
+        );
+      }
+    });
+
+    // Before the CTA, all three come back to full strength as a recap.
+    tl.to(["#top-r1", "#top-r2"], { opacity: 1, duration: 0.3, ease: "power2.inOut" }, 7.5);
+
+    window.__timelines["topicos"] = tl;
+  </script>
+</template>
