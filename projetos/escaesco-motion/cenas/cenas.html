@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EscaEsco · cenas</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  body { display: flex; flex-wrap: wrap; gap: 60px; padding: 60px; }
+</style>
+</head>
+<body>
+<script src="componentes.js"></script>
+<script>
+const S = "../assets/svg";
+const img = (arq, estilo, cls = "") => `<img class="abs ${cls}" src="${S}/${arq}" style="${estilo}">`;
+const em = (estilo, html, cls = "") => `<div class="abs ${cls}" style="${estilo}">${html}</div>`;
+const fio = (d, w = 26) => `<svg class="abs" style="left:0;top:0" width="1080" height="1920" viewBox="0 0 1080 1920"><g fill="none" stroke-linecap="round"><path d="${d}" stroke="#2E2119" stroke-width="${w}"/><path d="${d}" stroke="#6B5141" stroke-width="3" opacity=".7" transform="translate(0 -6)"/></g></svg>`;
+
+const cenas = {
+  // ---------------- PARTE 1 · A FITA ----------------
+  s01: { cls: "", html: `
+    ${C.topo("EscaEsco · Fig. 01", "00:00:00")}
+    ${em("left:72px;top:262px", `<span class="pilula">Parte 1 de 2 · A Fita</span>`)}
+    ${em("left:72px;top:372px;font-size:104px", "Sua empresa tem", "serif")}
+    ${em("left:66px;top:500px;font-size:286px", "Talento", "display")}
+    ${img("marcador-circulo.svg", "left:-46px;top:446px;width:1130px;height:400px")}
+    ${em("left:72px;top:800px;font-size:212px", "de sobra.", "display")}
+    ${img("marcador-seta.svg", "left:640px;top:1000px;width:300px;transform:rotate(180deg)")}
+    ${em("left:84px;top:1150px;transform:rotate(-5deg)", C.carimbo("E é por isso<br>que travou.").replace('class="carimbo "', 'class="carimbo" style="font-size:112px"'))}
+    ${C.credito("FIG. 01 — A tese. Toda empresa tem talento. Pouca tem escala.")}` },
+
+  s02: { cls: "escuro scan", html: `
+    ${em("left:72px;top:250px", `<div class="osd">PLAY ▶</div>`)}
+    ${em("right:190px;top:250px", `<div class="osd">SP 0:21:07</div>`)}
+    ${em("left:90px;top:470px;transform:rotate(-7deg)", C.vhs(900, "Natal · 98"), "rgb")}
+    <div class="crepe" style="left:40px;top:452px;transform:rotate(-32deg)"></div>
+    <div class="crepe" style="left:800px;top:400px;transform:rotate(24deg)"></div>
+    <img class="abs" src="../assets/texturas/tracking.png" style="left:0;top:780px;width:1080px;height:200px;opacity:.55;mix-blend-mode:screen;z-index:6">
+    ${em("left:72px;top:1020px;font-size:168px;color:var(--papel-claro)", "Talento<br>parado", "display")}
+    ${em("left:72px;top:1316px;font-size:70px;color:#d9d1c4", "é memória em fita:<br>some com o tempo.", "serif")}
+    ${C.credito("FIG. 02 — Fita VHS, 1998. Acervo ilustrativo.")}` },
+
+  s03: { cls: "", html: `
+    ${C.topo("EscaEsco · Fig. 03", "00:00:08")}
+    ${em("left:40px;top:236px;transform:rotate(-3deg) scale(.9);transform-origin:0 0", C.cardCanalParado())}
+    ${img("marcador-circulo.svg", "left:470px;top:452px;width:250px;height:150px;z-index:3")}
+    ${em("left:330px;top:604px;transform:rotate(2deg);z-index:6", `<span class="tarja">O canal que não cresce.</span>`)}
+    ${em("left:420px;top:676px;transform:rotate(2.5deg) scale(.88);transform-origin:0 0", C.cardCliques())}
+    ${img("marcador-circulo.svg", "left:360px;top:852px;width:310px;height:150px;z-index:3")}
+    ${em("left:50px;top:1030px;transform:rotate(-2deg);z-index:6", `<span class="tarja">O clique que não vira venda.</span>`)}
+    ${em("left:70px;top:1120px;transform:scale(.88);transform-origin:0 0", C.pilhaSistemas())}
+    ${img("marcador-x.svg", "left:660px;top:1150px;width:140px;z-index:4")}
+    ${em("left:200px;top:1384px;transform:rotate(-1deg);z-index:6;white-space:nowrap", `<span class="tarja">O sistema que manda em você.</span>`)}
+        <div class="crepe" style="left:880px;top:680px;transform:rotate(34deg)"></div>
+    ${C.credito("FIG. 03 — As três dores. Valores ilustrativos.")}` },
+
+  s04: { cls: "", html: `
+    ${C.topo("EscaEsco · Fig. 04", "00:00:13")}
+    <img class="abs" src="${S}/fio-fita.svg" style="left:0;top:0;width:1080px;height:1920px">
+    ${em("left:150px;top:620px;transform:rotate(-3deg)", C.selo("Parte 2", "de 2 · A Escala"))}
+    ${em("left:60px;top:1060px;font-size:92px;background:var(--papel-claro);padding:22px 34px 30px;transform:rotate(1deg);box-shadow:10px 14px 0 rgba(18,18,18,.14)", "A EscaEsco nasceu<br>pra puxar essa fita.", "serif")}
+    ${img("marcador-sublinhado.svg", "left:300px;top:1258px;width:560px;height:80px")}
+    ${C.credito("FIG. 04 — A virada: a fita vira o fio do filme.").replace('class="credito"', 'class="credito" style="background:var(--papel);padding-bottom:10px"')}` },
+
+  // ---------------- PARTE 2 · A ESCALA ----------------
+  s05: { cls: "", html: `
+    ${C.topo("EscaEsco · Fig. 05", "00:00:15")}
+    ${em("left:72px;top:262px", `<span class="rotulo"><b>01</b> / Memória — EscaEsco Digitalização</span>`)}
+    ${em("left:72px;top:320px;font-size:146px", "Laboratório<br>próprio em SP.", "display")}
+    ${fio("M 270 990 C 300 1130, 380 1120, 410 1030", 20)}
+    ${em("left:40px;top:720px;transform:rotate(-10deg)", C.vhs(420, "Natal · 98"), "recorte")}
+    ${em("left:400px;top:690px;transform:rotate(2deg)", C.cardDigitalizacao())}
+    <div class="abs" style="left:72px;top:1240px;display:flex;gap:16px">
+      <span class="formato" style="transform:rotate(-3deg)">VHS</span><span class="formato" style="transform:rotate(2deg)">VHS-C</span>
+      <span class="formato" style="transform:rotate(-1deg)">8mm</span><span class="formato" style="transform:rotate(3deg)">MiniDV</span><span class="formato" style="transform:rotate(-2deg)">K7</span>
+    </div>
+    ${em("left:72px;top:1350px;font-size:60px", "Entrega em MP4, DVD ou pendrive.", "serif")}
+    ${C.credito("FIG. 05 — Cor e som corrigidos. Envio para todo o Brasil.")}` },
+
+  s06: { cls: "", html: `
+    ${C.topo("EscaEsco · Fig. 06", "00:00:20")}
+    ${em("left:72px;top:262px", `<span class="rotulo"><b>02</b> / Voz — EscaPlay</span>`)}
+    ${em("left:72px;top:320px;font-size:150px", "Seu canal,", "display")}
+    ${em("left:72px;top:452px;font-size:124px", "com estratégia.", "display")}
+    ${em("left:60px;top:610px;transform:rotate(-1.5deg) scale(.94);transform-origin:0 0", C.cardCanalCrescendo())}
+    ${img("marcador-circulo.svg", "left:730px;top:722px;width:200px;height:124px;z-index:4")}
+    ${em("left:90px;top:1130px;transform:scale(.9);transform-origin:0 0", C.thumbs())}
+    <div class="abs chips" style="left:72px;top:1410px;width:860px">
+      <span class="chip">Planejamento</span><span class="chip">SEO</span><span class="chip">Retenção</span><span class="chip cheio">Monetização</span>
+    </div>
+    ${C.credito("FIG. 06 — Crescer, marca e receita. Valores ilustrativos.")}` },
+
+  s07: { cls: "", html: `
+    ${C.topo("EscaEsco · Fig. 07", "00:00:24")}
+    ${em("left:72px;top:262px", `<span class="rotulo"><b>03</b> / Cliente — EscaEsco Leads</span>`)}
+    ${em("left:72px;top:320px;font-size:128px;color:var(--cinza)", "Clique vazio", "display")}
+    ${img("marcador-risco.svg", "left:50px;top:350px;width:760px;height:110px")}
+    ${em("left:72px;top:450px;font-size:172px", "Lead válido.", "display")}
+    ${fio("M 180 1010 C 200 1120, 280 1180, 330 1120", 18)}
+    ${em("left:40px;top:760px;width:270px;transform:rotate(-6deg)", `<img src="${S}/icone-leads.svg" style="width:100%" class="recorte">`)}
+    ${em("left:340px;top:740px;transform:rotate(-1deg)", C.notif("MS", "#2F5BFF", "Mariana S.", "Zona Norte/SP · quer orçamento hoje", "agora"))}
+    ${em("left:370px;top:900px;transform:rotate(1.5deg)", C.notif("CR", "#E5322D", "Carlos R.", "Guarulhos · via WhatsApp", "2 min"))}
+    ${em("left:350px;top:1060px;transform:rotate(-.5deg)", C.notif("AP", "#121212", "Ana P.", "Santo André · pediu visita", "5 min"))}
+    ${em("left:80px;top:1240px;font-size:76px;transform:rotate(-4deg)", "você paga por lead válido.", "serif rec")}
+    <div class="abs chips" style="left:72px;top:1400px;width:880px">
+      <span class="chip">Google</span><span class="chip">Redes</span><span class="chip">WhatsApp</span><span class="chip cheio">Região + intenção</span>
+    </div>
+    ${C.credito("FIG. 07 — Campanha, página e automação. Nomes fictícios.")}` },
+
+  s08: { cls: "", html: `
+    ${C.topo("EscaEsco · Fig. 08", "00:00:29")}
+    ${em("left:72px;top:262px", `<span class="rotulo"><b>04</b> / Sistema — EscaCode</span>`)}
+    ${em("left:72px;top:320px;font-size:196px", "O sistema<br>certo.", "display")}
+    ${em("left:72px;top:670px;font-size:68px", "feito pra sua empresa,<br>e não o contrário.", "serif")}
+    ${em("left:70px;top:836px;transform:rotate(1deg) scale(.9);transform-origin:0 0", C.cardCRM())}
+    ${em("left:790px;top:640px;transform:rotate(12deg);z-index:6", C.carimbo("IA<small>no código</small>", "redondo"))}
+    ${em("left:16px;top:1170px;transform:rotate(-10deg);z-index:6", C.carimbo("LGPD<small>conforme</small>", "redondo"))}
+    <div class="abs chips" style="left:72px;top:1418px;width:940px;flex-wrap:nowrap">
+      <span class="chip">CRM</span><span class="chip">OS</span><span class="chip">Portais</span><span class="chip">Automações</span><span class="chip cheio">Dashboards</span>
+    </div>
+    ${C.credito("FIG. 08 — Do diagnóstico ao sistema. Valores ilustrativos.")}` },
+
+  s09: { cls: "", html: `
+    ${C.topo("EscaEsco · Fig. 09", "00:00:34")}
+    ${em("left:72px;top:262px", `<span class="rotulo"><b>05</b> / Campanha — Segredos Políticos</span>`)}
+    ${em("left:640px;top:200px;transform:rotate(3deg)", `<span class="chip cheio" style="background:var(--rec);border-color:var(--rec)">Cena opcional</span>`)}
+    ${em("left:72px;top:320px;font-size:200px", "Campanha<br>no ar.", "display")}
+    ${em("left:40px;top:760px;width:330px;transform:rotate(-8deg)", `<img src="${S}/icone-campanha.svg" style="width:100%" class="recorte">`)}
+    ${em("left:640px;top:690px;transform:rotate(4deg)", C.celularCorte())}
+    ${em("left:60px;top:1100px;transform:rotate(-2deg);z-index:4", C.cardAnuncioAprovado())}
+    <div class="abs chips" style="left:72px;top:1420px;width:880px">
+      <span class="chip">Tráfego pago</span><span class="chip">Aprovação de anúncios</span><span class="chip cheio">Cortes</span>
+    </div>
+    ${C.credito("FIG. 09 — Comunicação de campanha. Cena opcional.")}` },
+
+  s10: { cls: "", html: `
+    ${C.topo("EscaEsco · Fig. 10", "00:00:37")}
+    ${em("left:72px;top:258px;font-size:150px", "Um grupo.", "display")}
+    ${em("left:72px;top:392px;font-size:112px", "Cinco frentes.", "display rec")}
+    <svg class="abs" style="left:0;top:0" width="1080" height="1920"><g fill="none"><circle cx="540" cy="910" r="300" stroke="#2E2119" stroke-width="22"/><circle cx="540" cy="904" r="300" stroke="#6B5141" stroke-width="3" opacity=".7"/></g></svg>
+    ${[["icone-memoria", 540, 610, "Memória"], ["icone-play", 825, 817, "YouTube"], ["icone-leads", 716, 1153, "Leads"], ["icone-codigo", 364, 1153, "Sistemas"], ["icone-campanha", 255, 817, "Campanhas"]]
+      .map(([a, x, y, r]) => em(`left:${x - 100}px;top:${y - 100}px;width:200px;text-align:center`, `<img src="${S}/${a}.svg" style="width:200px" class="recorte"><div class="rotulo" style="font-size:22px;margin-top:6px;background:var(--papel);display:inline-block;padding:4px 8px">${r}</div>`)).join("")}
+    ${em("left:425px;top:795px;transform:rotate(-8deg)", C.carimbo("Grupo<small>EscaEsco</small>", "redondo"))}
+    <div class="abs" style="left:72px;top:1290px;display:flex;gap:60px">
+      <div class="contador"><small>desde</small><b style="font-size:124px">2015</b></div>
+      <div class="contador"><small>anos</small><b style="font-size:124px">+10</b></div>
+      <div class="contador"><small>clientes</small><b style="font-size:124px" class="rec">+3.000</b></div>
+    </div>
+    ${C.credito("FIG. 10 — Números declarados pela empresa: confirmar.")}` },
+
+  s11: { cls: "escuro scan", html: `
+    ${em("left:72px;top:250px", `<div class="osd">▶▶ ESCALAR</div>`)}
+    ${em("left:72px;top:470px", C.lockup())}
+    ${img("marcador-sublinhado.svg", "left:250px;top:1000px;width:740px")}
+    ${em("left:72px;top:1100px;font-size:112px;color:var(--papel-claro)", "Do rebobinar<br>ao escalar.", "serif")}
+    ${em("left:72px;top:1380px;color:#d9d1c4", `<span class="mono" style="font-size:34px;font-weight:700">escaesco.com.br · @escaesco</span>`)}
+    ${C.credito("FIG. 11 — Logotipo provisório: trocar pelo oficial.")}` },
+};
+
+document.body.insertAdjacentHTML("afterbegin", C.filtros());
+for (const [id, c] of Object.entries(cenas))
+  document.body.insertAdjacentHTML("beforeend", `<section class="artboard ${c.cls}" id="${id}">${c.html}</section>`);
+</script>
+</body>
+</html>

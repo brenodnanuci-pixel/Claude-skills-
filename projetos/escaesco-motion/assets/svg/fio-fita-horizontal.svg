@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 420" width="1920" height="420">
+  <!-- Horizontal ribbon for wipes between scenes -->
+  <g fill="none" stroke-linecap="round">
+    <path d="M-40 260 C 300 60, 620 380, 960 210 S 1600 40, 1960 230" stroke="#2E2119" stroke-width="30"/>
+    <path d="M-40 260 C 300 60, 620 380, 960 210 S 1600 40, 1960 230" stroke="#6B5141" stroke-width="3" opacity=".7" transform="translate(0 -7)"/>
+  </g>
+</svg>

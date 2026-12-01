@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EscaEsco · componentes</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  body { background: transparent; padding: 40px; }
+  .galeria { display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start; }
+  [data-export] { padding: 60px 70px 80px 50px; display: inline-block; }
+  .fundo-escuro { background: #131110; }
+</style>
+</head>
+<body>
+<div class="galeria" id="g"></div>
+<script src="componentes.js"></script>
+<script>
+  const itens = [
+    ["card-canal-parado", C.cardCanalParado()],
+    ["card-canal-crescendo", C.cardCanalCrescendo()],
+    ["card-cliques", C.cardCliques()],
+    ["pilha-sistemas", C.pilhaSistemas()],
+    ["card-digitalizacao", C.cardDigitalizacao()],
+    ["card-lead-1", C.notif("MS", "#2F5BFF", "Mariana S.", "Zona Norte/SP · quer orçamento hoje", "agora")],
+    ["card-lead-2", C.notif("CR", "#E5322D", "Carlos R.", "Guarulhos · via WhatsApp", "2 min")],
+    ["card-lead-3", C.notif("AP", "#121212", "Ana P.", "Santo André · pediu visita", "5 min")],
+    ["card-crm", C.cardCRM()],
+    ["card-anuncio-aprovado", C.cardAnuncioAprovado()],
+    ["celular-corte", C.celularCorte()],
+    ["thumbs-youtube", C.thumbs()],
+    ["selo-parte-1", C.selo("Parte 1", "de 2 · A Fita")],
+    ["selo-parte-2", C.selo("Parte 2", "de 2 · A Escala")],
+    ["carimbo-travou", C.carimbo("E é por isso<br>que travou.")],
+    ["carimbo-lead-valido", C.carimbo("Lead válido")],
+    ["carimbo-ia", C.carimbo("IA<small>no código</small>", "redondo")],
+    ["carimbo-lgpd", C.carimbo("LGPD<small>conforme</small>", "redondo")],
+    ["carimbo-desde-2015", C.carimbo("2015<small>desde</small>", "redondo")],
+    ["fita-vhs-etiqueta", C.vhs(900, "Natal · 98")],
+    ["lockup-provisorio", C.lockup("#121212")],
+  ];
+  const g = document.getElementById("g");
+  g.insertAdjacentHTML("beforeend", C.filtros());
+  for (const [nome, html] of itens) g.insertAdjacentHTML("beforeend", `<div data-export="${nome}">${html}</div>`);
+  // VHS on-screen display needs a dark plate to be readable in the gallery; exported transparent.
+  for (const [nome, txt] of [["osd-play", "PLAY ▶"], ["osd-rewind", "◀◀ REW"], ["osd-rec", "● REC  0:21:07"], ["osd-escalar", "▶▶ ESCALAR"]])
+    g.insertAdjacentHTML("beforeend", `<div data-export="${nome}"><div class="osd">${txt}</div></div>`);
+</script>
+</body>
+</html>

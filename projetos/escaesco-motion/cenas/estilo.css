@@ -1,0 +1,146 @@
+/* EscaEsco · "A Fita" — shared tokens and components for scenes and exports. */
+
+@font-face { font-family: "Anton"; src: url("../assets/fonts/anton-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-latin-400-italic.woff2") format("woff2"); font-style: italic; }
+@font-face { font-family: "Instrument Serif"; src: url("../assets/fonts/instrument-serif-latin-400-normal.woff2") format("woff2"); font-style: normal; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "JetBrains Mono"; src: url("../assets/fonts/jetbrains-mono-latin-700-normal.woff2") format("woff2"); font-weight: 700; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-400-normal.woff2") format("woff2"); font-weight: 400; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-600-normal.woff2") format("woff2"); font-weight: 600; }
+@font-face { font-family: "Inter"; src: url("../assets/fonts/inter-latin-800-normal.woff2") format("woff2"); font-weight: 800; }
+
+:root {
+  --papel: #EFE9DF;
+  --papel-claro: #FBF8F2;
+  --tinta: #121212;
+  --rec: #E5322D;
+  --fita: #3A2A20;
+  --sinal: #2F5BFF;
+  --ok: #1FA463;
+  --cinza: #8A847A;
+  --sombra-recorte: drop-shadow(14px 18px 0 rgba(18, 18, 18, .18));
+  --sombra-card: 0 2px 0 rgba(0, 0, 0, .05), 0 34px 60px -24px rgba(30, 20, 10, .45);
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { background: #2a2622; }
+
+/* ---------- artboard ---------- */
+.artboard {
+  width: 1080px; height: 1920px; position: relative; overflow: hidden;
+  background: var(--papel) url("../assets/texturas/papel.png") center / cover;
+  color: var(--tinta);
+}
+.artboard.escuro { background: #131110; color: var(--papel-claro); }
+.artboard::after { /* film grain on top of everything */
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 50;
+  background: url("../assets/texturas/grao.png") center / cover; opacity: .16;
+}
+.scan::before {
+  content: ""; position: absolute; inset: 0; pointer-events: none; z-index: 49;
+  background: url("../assets/texturas/scanlines.png") center / cover;
+}
+.abs { position: absolute; }
+
+/* ---------- type ---------- */
+.display { font-family: "Anton", Impact, sans-serif; text-transform: uppercase; line-height: .86; letter-spacing: -.005em; font-weight: 400; }
+.serif { font-family: "Instrument Serif", Georgia, serif; font-style: italic; line-height: 1.02; letter-spacing: -.01em; }
+.mono { font-family: "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .08em; }
+.ui { font-family: "Inter", sans-serif; }
+.rec { color: var(--rec); }
+.cinza { color: var(--cinza); }
+
+/* magazine chrome present in every scene (homage to the reference's on-screen credits) */
+.topo { position: absolute; top: 120px; left: 72px; right: 72px; display: flex; justify-content: space-between; font: 700 24px/1 "JetBrains Mono", monospace; letter-spacing: .12em; text-transform: uppercase; opacity: .75; }
+.topo .ponto { display: inline-block; width: 16px; height: 16px; border-radius: 50%; background: var(--rec); margin-right: 10px; vertical-align: -1px; }
+.credito { position: absolute; left: 72px; right: 200px; bottom: 380px; font: 400 21px/1.35 "JetBrains Mono", monospace; letter-spacing: .04em; color: var(--cinza); border-top: 2px solid currentColor; padding-top: 14px; }
+.escuro .credito { color: #8f877c; }
+.rotulo { font: 700 26px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+.rotulo b { color: var(--rec); }
+
+/* ---------- printed cut-outs ---------- */
+.recorte { filter: var(--sombra-recorte); }
+.crepe { position: absolute; width: 230px; height: 66px; background: url("../assets/svg/fita-crepe.svg") center / 100% 100% no-repeat; z-index: 5; }
+.rgb { filter: drop-shadow(7px 0 0 rgba(229, 50, 45, .55)) drop-shadow(-7px 0 0 rgba(47, 91, 255, .5)) drop-shadow(14px 18px 0 rgba(0, 0, 0, .35)); }
+
+/* ---------- chapter seal ---------- */
+.selo { display: inline-flex; flex-direction: column; gap: 14px; background: var(--rec); color: var(--papel-claro); padding: 34px 44px 30px; }
+.selo .num { font: 400 200px/.82 "Anton", sans-serif; text-transform: uppercase; }
+.selo .nome { font: 700 40px/1 "JetBrains Mono", monospace; letter-spacing: .22em; text-transform: uppercase; }
+.pilula { display: inline-block; background: var(--rec); color: var(--papel-claro); padding: 12px 20px; font: 700 26px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; }
+
+/* ---------- rubber stamp ---------- */
+.carimbo {
+  display: inline-block; color: var(--rec); border: 9px solid currentColor; border-radius: 10px;
+  padding: 16px 28px 10px; font: 400 92px/.9 "Anton", sans-serif; text-transform: uppercase; text-align: center;
+  filter: url(#aspero); mix-blend-mode: multiply; opacity: .93;
+}
+.carimbo.redondo { border-radius: 50%; width: 230px; height: 230px; padding: 0; display: inline-grid; place-items: center; font-size: 74px; border-width: 10px; outline: 4px solid currentColor; outline-offset: -26px; }
+.carimbo.redondo small { display: block; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .14em; margin-top: 6px; }
+
+/* ---------- chips ---------- */
+.chips { display: flex; flex-wrap: wrap; gap: 14px; }
+.chip { border: 3px solid var(--tinta); border-radius: 999px; padding: 12px 22px 10px; font: 700 24px/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; background: var(--papel-claro); }
+.chip.cheio { background: var(--tinta); color: var(--papel-claro); }
+.formato { border: 4px solid var(--tinta); padding: 14px 20px 10px; font: 400 54px/1 "Anton", sans-serif; background: var(--papel-claro); }
+
+/* ---------- black caption strip ---------- */
+.tarja { display: inline-block; background: var(--tinta); color: var(--papel-claro); padding: 14px 24px 8px; font: 400 58px/1 "Anton", sans-serif; text-transform: uppercase; letter-spacing: .005em; }
+
+/* ---------- UI cards (digital layer) ---------- */
+.card { background: #fff; border-radius: 30px; box-shadow: var(--sombra-card); padding: 38px 40px; font-family: "Inter", sans-serif; color: #111; position: relative; }
+.card .cab { display: flex; justify-content: space-between; align-items: center; font: 600 24px/1 "Inter"; color: #6b6b6b; }
+.card .tag { font: 700 18px/1 "JetBrains Mono", monospace; letter-spacing: .1em; text-transform: uppercase; padding: 8px 12px; border-radius: 8px; background: #f2f0ec; color: #555; }
+.card .grande { font: 800 104px/1 "Inter"; letter-spacing: -.04em; margin-top: 22px; }
+.card .delta { font: 700 34px/1 "Inter"; margin-left: 14px; letter-spacing: -.01em; }
+.card .delta.neg { color: var(--rec); }
+.card .delta.pos { color: var(--ok); }
+.card .rod { display: flex; gap: 28px; margin-top: 22px; font: 600 24px/1.2 "Inter"; color: #6b6b6b; }
+.card .rod b { color: #111; }
+.card svg { display: block; width: 100%; }
+.barra { height: 22px; border-radius: 99px; background: #eee9e1; overflow: hidden; }
+.barra i { display: block; height: 100%; background: var(--sinal); border-radius: 99px; }
+.lista-ok { display: grid; grid-template-columns: 1fr 1fr; gap: 14px 24px; margin-top: 26px; font: 600 26px/1 "Inter"; }
+.lista-ok span::before { content: "✓"; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; background: var(--ok); color: #fff; font-size: 20px; margin-right: 12px; vertical-align: -6px; }
+.arquivo { display: flex; align-items: center; gap: 18px; margin-top: 28px; padding: 18px 22px; border-radius: 18px; background: #f4f2ee; font: 700 28px/1 "JetBrains Mono", monospace; }
+.arquivo .ext { background: var(--sinal); color: #fff; border-radius: 10px; padding: 10px 12px; font-size: 20px; letter-spacing: .08em; }
+
+/* notification (lead) */
+.notif { display: flex; gap: 22px; align-items: center; background: #fff; border-radius: 30px; padding: 26px 30px; box-shadow: var(--sombra-card); font-family: "Inter"; width: 660px; }
+.notif .av { flex: none; width: 88px; height: 88px; border-radius: 50%; display: grid; place-items: center; font: 800 34px/1 "Inter"; color: #fff; }
+.notif .txt { flex: 1; min-width: 0; }
+.notif .t1 { display: flex; justify-content: space-between; font: 800 30px/1.1 "Inter"; }
+.notif .t1 small { font: 600 22px/1 "Inter"; color: #8a8a8a; }
+.notif .t2 { font: 400 25px/1.3 "Inter"; color: #555; margin-top: 8px; }
+.notif .selinho { display: inline-block; font: 700 17px/1 "JetBrains Mono", monospace; letter-spacing: .08em; color: var(--ok); border: 2px solid currentColor; border-radius: 6px; padding: 5px 8px; margin-left: 10px; vertical-align: 4px; }
+
+/* messy-process window stack */
+.janela { background: #fff; border-radius: 18px; box-shadow: var(--sombra-card); overflow: hidden; font-family: "Inter"; }
+.janela .barra-j { background: #ece8e1; padding: 14px 18px; display: flex; gap: 10px; align-items: center; font: 600 22px/1 "JetBrains Mono", monospace; color: #444; }
+.janela .barra-j i { width: 14px; height: 14px; border-radius: 50%; background: #cfc8bd; display: inline-block; }
+.janela .corpo { padding: 18px 22px; font: 400 22px/1.4 "JetBrains Mono", monospace; color: #666; }
+
+/* CRM dashboard */
+.kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; margin-top: 26px; }
+.kpi { background: #f4f2ee; border-radius: 18px; padding: 20px 22px; }
+.kpi small { display: block; font: 600 20px/1 "Inter"; color: #777; }
+.kpi b { display: block; font: 800 56px/1 "Inter"; letter-spacing: -.03em; margin-top: 12px; }
+.pipeline { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-top: 22px; }
+.col h6 { font: 700 17px/1 "JetBrains Mono", monospace; letter-spacing: .08em; text-transform: uppercase; color: #777; margin-bottom: 10px; }
+.col div { height: 46px; border-radius: 10px; background: #efece6; margin-bottom: 8px; position: relative; }
+.col div::after { content: ""; position: absolute; left: 12px; top: 14px; width: 60%; height: 8px; border-radius: 4px; background: #d4cec4; }
+.col.fechado div { background: rgba(31, 164, 99, .14); }
+.col.fechado div::after { background: var(--ok); }
+
+/* thumbnails */
+.thumb { width: 330px; height: 186px; border-radius: 16px; position: relative; overflow: hidden; box-shadow: var(--sombra-card); border: 8px solid var(--papel-claro); }
+.thumb span { position: absolute; left: 18px; bottom: 14px; font: 400 54px/.9 "Anton", sans-serif; text-transform: uppercase; color: #fff; }
+.thumb em { position: absolute; right: 12px; bottom: 12px; background: rgba(0, 0, 0, .8); color: #fff; font: 700 18px/1 "JetBrains Mono", monospace; padding: 5px 8px; border-radius: 6px; font-style: normal; }
+
+/* VHS on-screen display */
+.osd { font: 700 56px/1 "JetBrains Mono", monospace; color: #fff; letter-spacing: .06em; text-shadow: 3px 0 0 rgba(229, 50, 45, .7), -3px 0 0 rgba(47, 91, 255, .7), 0 0 18px rgba(255, 255, 255, .35); }
+
+/* counters */
+.contador { text-align: left; }
+.contador b { display: block; font: 400 150px/.85 "Anton", sans-serif; letter-spacing: -.01em; }
+.contador small { display: block; font: 700 24px/1 "JetBrains Mono", monospace; letter-spacing: .14em; text-transform: uppercase; margin-top: 12px; }

@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 320 320" width="320" height="320">
+  <!-- 04 Sistema (EscaCode): window with </> and cursor -->
+  <defs>
+    <g id="s">
+      <rect x="30" y="52" width="260" height="216" rx="26" fill="#121212"/>
+      <g fill="none" stroke="#EFE9DF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M118 120 L 78 160 L 118 200"/><path d="M202 120 L 242 160 L 202 200"/><path d="M174 106 L 146 214"/>
+      </g>
+      <rect x="214" y="224" width="40" height="16" fill="#E5322D"/>
+    </g>
+  </defs>
+  <use xlink:href="#s" href="#s" stroke="#FBF8F2" stroke-width="26" stroke-linejoin="round"/>
+  <use xlink:href="#s" href="#s"/>
+</svg>

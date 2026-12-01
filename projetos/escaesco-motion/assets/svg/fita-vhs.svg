@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 580" width="960" height="580">
+  <!-- VHS cassette cut out of print: paper edge, halftone body, blank label (write on it in the scene) -->
+  <defs>
+    <pattern id="dots" width="9" height="9" patternUnits="userSpaceOnUse">
+      <circle cx="4.5" cy="4.5" r="1.9" fill="#2B2B2B"/>
+    </pattern>
+    <clipPath id="win"><rect x="250" y="272" width="460" height="168" rx="14"/></clipPath>
+  </defs>
+  <rect x="8" y="8" width="944" height="564" rx="36" fill="#FBF8F2"/>
+  <rect x="28" y="28" width="904" height="524" rx="22" fill="#141414"/>
+  <rect x="28" y="28" width="904" height="524" rx="22" fill="url(#dots)" opacity=".75"/>
+  <rect x="28" y="28" width="904" height="34" rx="16" fill="#1E1E1E"/>
+  <!-- label -->
+  <g id="etiqueta">
+    <rect x="118" y="80" width="724" height="152" rx="6" fill="#F4EBD6"/>
+    <rect x="118" y="80" width="724" height="16" fill="#E5322D"/>
+    <g stroke="#D8CBAE" stroke-width="2">
+      <line x1="140" y1="140" x2="820" y2="140"/>
+      <line x1="140" y1="178" x2="820" y2="178"/>
+      <line x1="140" y1="214" x2="820" y2="214"/>
+    </g>
+  </g>
+  <!-- window with reels -->
+  <rect x="246" y="268" width="468" height="176" rx="16" fill="#2A2A2A"/>
+  <g clip-path="url(#win)">
+    <rect x="250" y="272" width="460" height="168" fill="#0B0B0B"/>
+    <circle cx="362" cy="356" r="96" fill="#3A2A20"/>
+    <circle cx="362" cy="356" r="96" fill="none" stroke="#4E3A2D" stroke-width="2" stroke-dasharray="2 7"/>
+    <circle cx="598" cy="356" r="58" fill="#3A2A20"/>
+    <polygon points="250,272 420,272 300,440 250,440" fill="#FFFFFF" opacity=".07"/>
+  </g>
+  <g fill="#EDE8DE">
+    <circle cx="362" cy="356" r="34"/><circle cx="598" cy="356" r="34"/>
+  </g>
+  <g fill="#141414">
+    <circle cx="362" cy="356" r="16"/><circle cx="598" cy="356" r="16"/>
+    <rect x="358" y="318" width="8" height="12"/><rect x="358" y="382" width="8" height="12"/>
+    <rect x="324" y="352" width="12" height="8"/><rect x="388" y="352" width="12" height="8"/>
+    <rect x="594" y="318" width="8" height="12"/><rect x="594" y="382" width="8" height="12"/>
+    <rect x="560" y="352" width="12" height="8"/><rect x="624" y="352" width="12" height="8"/>
+  </g>
+  <!-- bottom tape slot -->
+  <path d="M190 478 H770 L740 552 H220 Z" fill="#0C0C0C"/>
+  <rect x="300" y="530" width="360" height="10" fill="#3A2A20"/>
+  <!-- screws -->
+  <g fill="#2F2F2F" stroke="#454545" stroke-width="2">
+    <circle cx="74" cy="500" r="13"/><circle cx="886" cy="500" r="13"/>
+    <circle cx="74" cy="92" r="13"/><circle cx="886" cy="92" r="13"/>
+  </g>
+  <g stroke="#141414" stroke-width="3">
+    <path d="M66 500h16M74 492v16M878 500h16M886 492v16M66 92h16M74 84v16M878 92h16M886 84v16"/>
+  </g>
+  <g fill="#3A3A3A"><path d="M110 470 l26 -16 v32z"/><path d="M850 470 l-26 -16 v32z"/></g>
+</svg>

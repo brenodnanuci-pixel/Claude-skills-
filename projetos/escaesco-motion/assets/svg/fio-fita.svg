@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 1920" width="1080" height="1920">
+  <!-- Magnetic tape ribbon: the film's connecting thread. Animate with stroke-dashoffset (draw-on). -->
+  <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+    <path id="fio" d="M-60 240 C 320 80, 860 380, 780 760 S 140 1080, 300 1400 S 1000 1580, 1140 1860" stroke="#2E2119" stroke-width="30"/>
+    <path d="M-60 240 C 320 80, 860 380, 780 760 S 140 1080, 300 1400 S 1000 1580, 1140 1860" stroke="#6B5141" stroke-width="3" opacity=".7" transform="translate(0 -7)"/>
+  </g>
+</svg>

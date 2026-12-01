@@ -1,0 +1,211 @@
+{
+  "projeto": "EscaEsco · A Fita",
+  "versao": "1.0",
+  "formato": { "largura": 1080, "altura": 1920, "proporcao": "9:16", "fps": 30, "duracao_s": 47, "duracao_sem_opcional_s": 44 },
+  "assinatura": "Do rebobinar ao escalar.",
+  "area_segura": { "topo_px": 250, "base_px": 420, "direita_px": 160, "nota": "Texto que precisa ser lido fica entre x 72-920 e y 250-1500." },
+  "paleta": { "papel": "#EFE9DF", "papel_claro": "#FBF8F2", "tinta": "#121212", "rec": "#E5322D", "fita": "#3A2A20", "sinal": "#2F5BFF", "ok": "#1FA463", "cinza": "#8A847A" },
+  "fontes": { "display": "Anton", "editorial": "Instrument Serif Italic", "metadado": "JetBrains Mono", "interface": "Inter" },
+  "easing": { "entrada": "cubic-bezier(0.16, 1, 0.3, 1)", "saida": "cubic-bezier(0.7, 0, 0.84, 0)", "slam": "escala 1.15->1 em 6 frames + tremida 2 frames +-8px" },
+  "trilha": {
+    "estilo": "boom-bap/lo-fi com textura de fita, ~92 BPM",
+    "mapa": [
+      { "t": 0.0, "acao": "Só bumbo abafado + chiado de fita (Parte 1 seca)" },
+      { "t": 13.0, "acao": "Tape-stop (a música 'morre' em 0,5 s)" },
+      { "t": 15.5, "acao": "Entra cheia: caixa, sub, hi-hat. Daqui em diante, 'escala'" },
+      { "t": 42.0, "acao": "Rewind de 0,4 s, eject e silêncio sob a assinatura" }
+    ]
+  },
+  "voz": { "perfil": "Voz grave e próxima, tom de documentário, sem 'voz de locutor'", "ritmo": "~3 palavras/s" },
+  "cenas": [
+    {
+      "id": "s01", "ato": "Parte 1 · A Fita", "inicio": 0.0, "fim": 4.5, "titulo": "Hook: a tese",
+      "styleframe": "styleframes/s01.jpg",
+      "vo": "Sua empresa tem talento de sobra. E é exatamente por isso que ela travou.",
+      "texto_tela": ["PARTE 1 DE 2 · A FITA", "Sua empresa tem", "TALENTO", "DE SOBRA.", "E É POR ISSO QUE TRAVOU."],
+      "assets": ["png/selo-parte-1.png (versão pílula na cena)", "svg/marcador-circulo.svg", "svg/marcador-seta.svg", "png/carimbo-travou.png", "texturas/papel.png", "texturas/grao.png"],
+      "beats": [
+        { "t": 0.0, "acao": "Corte seco do preto para o papel. Pílula 'PARTE 1 DE 2' entra com stop-motion (12 fps)" },
+        { "t": 0.4, "acao": "'Sua empresa tem' escreve palavra a palavra com a VO" },
+        { "t": 1.0, "acao": "SLAM de 'TALENTO' + 'DE SOBRA.' (6 frames, tremida de câmera)" },
+        { "t": 1.8, "acao": "Caneta vermelha desenha o círculo em 'TALENTO' (0,4 s)" },
+        { "t": 2.6, "acao": "Seta desenha; carimbo 'E É POR ISSO QUE TRAVOU.' bate (4 frames, escala 1,6->1)" },
+        { "t": 4.1, "acao": "Tela 'congela' + 2 frames de chiado VHS (saída)" }
+      ],
+      "movimento": "Parte 1: animar em dois (12 fps) + jitter +-2 px. Push-in de 3%.",
+      "transicao_saida": "Troca de canal VHS: 2 frames de chiado + banda de tracking",
+      "sfx": ["vhs insert", "rubber stamp", "marker scribble", "tv static"]
+    },
+    {
+      "id": "s02", "ato": "Parte 1 · A Fita", "inicio": 4.5, "fim": 8.0, "titulo": "A fita",
+      "styleframe": "styleframes/s02.jpg",
+      "vo": "Talento parado é igual memória em fita: some com o tempo.",
+      "texto_tela": ["PLAY ▶", "SP 0:21:07", "Natal · 98", "TALENTO PARADO", "é memória em fita: some com o tempo."],
+      "assets": ["png/fita-vhs-etiqueta.png (ou svg/fita-vhs.svg + texto)", "svg/fita-crepe.svg", "png/osd-play.png", "texturas/tracking.png", "texturas/scanlines.png"],
+      "beats": [
+        { "t": 4.5, "acao": "Fundo escuro com scanlines. OSD 'PLAY ▶' pisca 2x" },
+        { "t": 4.7, "acao": "Fita VHS desce em stop-motion e é 'colada' com 2 fitas crepe (pop a cada tira)" },
+        { "t": 5.6, "acao": "Banda de tracking atravessa a fita; RGB split aumenta" },
+        { "t": 6.2, "acao": "'TALENTO PARADO' entra; a frase serifada se escreve" },
+        { "t": 7.4, "acao": "A imagem degrada: o contraste cai, a fita perde cor (o tempo 'apaga')" }
+      ],
+      "movimento": "Fita oscila 1-2° como se estivesse pendurada. Timecode do OSD corre.",
+      "transicao_saida": "Página de revista desliza para a esquerda revelando o papel",
+      "sfx": ["vhs tape hiss", "masking tape", "vhs tracking noise"]
+    },
+    {
+      "id": "s03", "ato": "Parte 1 · A Fita", "inicio": 8.0, "fim": 13.0, "titulo": "As três dores",
+      "styleframe": "styleframes/s03.jpg",
+      "vo": "O canal que não cresce. O clique que não vira venda. O sistema que manda em você.",
+      "texto_tela": ["O CANAL QUE NÃO CRESCE.", "O CLIQUE QUE NÃO VIRA VENDA.", "O SISTEMA QUE MANDA EM VOCÊ."],
+      "assets": ["png/card-canal-parado.png", "png/card-cliques.png", "png/pilha-sistemas.png", "svg/marcador-circulo.svg", "svg/marcador-x.svg", "svg/fita-crepe.svg"],
+      "beats": [
+        { "t": 8.0, "acao": "Card do canal 'cai' na mesa (stop-motion); a linha do gráfico desenha caindo; círculo vermelho no fim" },
+        { "t": 8.9, "acao": "Tarja preta 'O CANAL QUE NÃO CRESCE.' é colada" },
+        { "t": 9.6, "acao": "Card de cliques entra; '1.240' conta, '0 vendas' aparece por último e ganha círculo" },
+        { "t": 10.6, "acao": "Tarja 'O CLIQUE QUE NÃO VIRA VENDA.'" },
+        { "t": 11.3, "acao": "Janelas caóticas empilham (3 pops); X vermelho; tarja 'O SISTEMA QUE MANDA EM VOCÊ.'" }
+      ],
+      "movimento": "Câmera sobe em tilt lento acompanhando os cards (paralaxe). Em dois.",
+      "transicao_saida": "Tape-stop no áudio + a fita 'puxa' a tela (wipe com fio-fita-horizontal.svg)",
+      "sfx": ["paper slide", "error beep", "notification error", "tape stop"]
+    },
+    {
+      "id": "s04", "ato": "Virada", "inicio": 13.0, "fim": 15.5, "titulo": "Parte 2: a virada",
+      "styleframe": "styleframes/s04.jpg",
+      "vo": "A EscaEsco nasceu pra puxar essa fita.",
+      "texto_tela": ["PARTE 2 DE 2 · A ESCALA", "A EscaEsco nasceu pra puxar essa fita."],
+      "assets": ["svg/fio-fita.svg", "png/selo-parte-2.png", "svg/marcador-sublinhado.svg"],
+      "beats": [
+        { "t": 13.0, "acao": "Silêncio de 0,3 s. O fio da fita se desenrola em draw-on de cima a baixo (0,8 s)" },
+        { "t": 13.4, "acao": "Selo 'PARTE 2' bate e gira -3°" },
+        { "t": 14.0, "acao": "Recorte de papel com a frase entra; sublinhado vermelho em 'puxar essa fita'" },
+        { "t": 15.2, "acao": "Daqui em diante, 30 fps fluido: a câmera segue o fio" }
+      ],
+      "movimento": "Primeira cena fluida. Fio animado com stroke-dashoffset.",
+      "transicao_saida": "Match-cut: a câmera segue o fio até a fita VHS da S05",
+      "sfx": ["tape unspool", "whoosh", "rubber stamp"]
+    },
+    {
+      "id": "s05", "ato": "Parte 2 · A Escala", "inicio": 15.5, "fim": 20.0, "titulo": "01 Memória: EscaEsco Digitalização",
+      "styleframe": "styleframes/s05.jpg",
+      "vo": "Primeiro, a memória: laboratório próprio em São Paulo, do VHS ao MP4.",
+      "texto_tela": ["01 / MEMÓRIA — ESCAESCO DIGITALIZAÇÃO", "LABORATÓRIO PRÓPRIO EM SP.", "VHS · VHS-C · 8MM · MINIDV · K7", "Entrega em MP4, DVD ou pendrive."],
+      "assets": ["png/fita-vhs-etiqueta.png", "png/card-digitalizacao.png", "svg/icone-memoria.svg"],
+      "beats": [
+        { "t": 15.5, "acao": "Fio entra na fita; a fita gira e 'alimenta' o card" },
+        { "t": 16.2, "acao": "Barra de progresso 0->87%; checks Limpeza, Captura, Cor, Som acendem em sequência" },
+        { "t": 17.6, "acao": "Arquivo 'NATAL_98.mp4' surge (pop + brilho)" },
+        { "t": 18.2, "acao": "Selos de formato caem como carimbos, um por batida" }
+      ],
+      "movimento": "Fluido. A fita VHS mantém borda de recorte (o analógico sendo convertido).",
+      "transicao_saida": "O fio sai do card e desenha o triângulo de play (S06)",
+      "sfx": ["cassette insert", "progress beep", "success chime", "stamp x5"]
+    },
+    {
+      "id": "s06", "ato": "Parte 2 · A Escala", "inicio": 20.0, "fim": 24.5, "titulo": "02 Voz: EscaPlay",
+      "styleframe": "styleframes/s06.jpg",
+      "vo": "Depois, a voz: canal no YouTube com estratégia, identidade e monetização.",
+      "texto_tela": ["02 / VOZ — ESCAPLAY", "SEU CANAL, COM ESTRATÉGIA.", "PLANEJAMENTO · SEO · RETENÇÃO · MONETIZAÇÃO"],
+      "assets": ["png/card-canal-crescendo.png", "png/thumbs-youtube.png", "svg/icone-play.svg", "svg/marcador-circulo.svg"],
+      "beats": [
+        { "t": 20.0, "acao": "O fio vira a curva do gráfico e sobe (draw-on); '184 mil' conta" },
+        { "t": 21.4, "acao": "Círculo vermelho no pico" },
+        { "t": 22.0, "acao": "3 thumbnails entram em leque (stagger 4 frames)" },
+        { "t": 23.2, "acao": "Chips entram em sequência; 'MONETIZAÇÃO' entra invertido (preto)" }
+      ],
+      "movimento": "Push-in de 4%. Gráfico com mola suave.",
+      "transicao_saida": "Linha do gráfico cai pelo canto e vira a boca do funil (S07)",
+      "sfx": ["whoosh up", "counter ticking", "pop x3"]
+    },
+    {
+      "id": "s07", "ato": "Parte 2 · A Escala", "inicio": 24.5, "fim": 29.0, "titulo": "03 Cliente: EscaEsco Leads",
+      "styleframe": "styleframes/s07.jpg",
+      "vo": "Então, o cliente: campanha que entrega lead válido, não clique vazio.",
+      "texto_tela": ["03 / CLIENTE — ESCAESCO LEADS", "CLIQUE VAZIO (riscado)", "LEAD VÁLIDO.", "você paga por lead válido.", "GOOGLE · REDES · WHATSAPP · REGIÃO + INTENÇÃO"],
+      "assets": ["svg/icone-leads.svg", "png/card-lead-1.png", "png/card-lead-2.png", "png/card-lead-3.png", "svg/marcador-risco.svg", "png/carimbo-lead-valido.png"],
+      "beats": [
+        { "t": 24.5, "acao": "'CLIQUE VAZIO' aparece e é riscado em vermelho" },
+        { "t": 25.3, "acao": "SLAM 'LEAD VÁLIDO.'" },
+        { "t": 25.9, "acao": "Pontos caem no funil; sai uma gota vermelha que vira a 1ª notificação" },
+        { "t": 26.4, "acao": "3 notificações empilham com 'ping' (stagger 8 frames)" },
+        { "t": 27.6, "acao": "Nota manuscrita vermelha se escreve: 'você paga por lead válido.'" }
+      ],
+      "movimento": "Notificações com mola (overshoot leve). Câmera estável.",
+      "transicao_saida": "A última notificação 'abre' e vira a janela do sistema (S08)",
+      "sfx": ["marker strike", "notification ping x3", "pen writing"]
+    },
+    {
+      "id": "s08", "ato": "Parte 2 · A Escala", "inicio": 29.0, "fim": 34.0, "titulo": "04 Sistema: EscaCode",
+      "styleframe": "styleframes/s08.jpg",
+      "vo": "E o sistema certo: sob medida, com IA, feito pra sua empresa — e não o contrário.",
+      "texto_tela": ["04 / SISTEMA — ESCACODE", "O SISTEMA CERTO.", "feito pra sua empresa, e não o contrário.", "CRM · OS · PORTAIS · AUTOMAÇÕES · DASHBOARDS"],
+      "assets": ["png/card-crm.png", "png/carimbo-ia.png", "png/carimbo-lgpd.png", "svg/icone-codigo.svg"],
+      "beats": [
+        { "t": 29.0, "acao": "'</>' do ícone abre e o painel se monta peça por peça (KPIs, pipeline, barras)" },
+        { "t": 30.6, "acao": "Contadores 37 / 18% / 12 sobem; cards do pipeline deslizam até 'Fechado'" },
+        { "t": 31.8, "acao": "Carimbo 'IA' bate (canto superior direito)" },
+        { "t": 32.6, "acao": "Carimbo 'LGPD' bate (canto inferior esquerdo); chips entram" }
+      ],
+      "movimento": "Build em grid com stagger de 3 frames. Barras crescem com ease-out.",
+      "transicao_saida": "Corte no beat para S09, ou direto para S10 se S09 sair",
+      "sfx": ["ui build clicks", "counter ticking", "rubber stamp x2"]
+    },
+    {
+      "id": "s09", "ato": "Parte 2 · A Escala", "inicio": 34.0, "fim": 37.0, "titulo": "05 Campanha: Segredos Políticos", "opcional": true,
+      "styleframe": "styleframes/s09.jpg",
+      "vo": "Até campanha política: anúncio aprovado, corte no ar.",
+      "texto_tela": ["05 / CAMPANHA — SEGREDOS POLÍTICOS", "CAMPANHA NO AR.", "TRÁFEGO PAGO · APROVAÇÃO DE ANÚNCIOS · CORTES"],
+      "assets": ["svg/icone-campanha.svg", "png/celular-corte.png", "png/card-anuncio-aprovado.png"],
+      "beats": [
+        { "t": 34.0, "acao": "Megafone entra; ondas vermelhas pulsam no beat" },
+        { "t": 34.8, "acao": "Celular com corte vertical gira para dentro; legenda do corte digita" },
+        { "t": 35.6, "acao": "Card 'Anúncio aprovado' com check verde" }
+      ],
+      "movimento": "Rápido. Cena curta e removível sem quebrar o ritmo.",
+      "transicao_saida": "Os 5 ícones voam para a formação em círculo (S10)",
+      "sfx": ["crowd murmur short", "success chime"],
+      "nota": "Tema eleitoral: avaliar se entra no master geral. Sem ela o filme tem 44 s."
+    },
+    {
+      "id": "s10", "ato": "Parte 2 · A Escala", "inicio": 37.0, "fim": 42.0, "titulo": "Ecossistema",
+      "styleframe": "styleframes/s10.jpg",
+      "vo": "Desde 2015, mais de três mil clientes. Um grupo só, cinco frentes, tudo conectado.",
+      "texto_tela": ["UM GRUPO.", "CINCO FRENTES.", "DESDE 2015 · +10 ANOS · +3.000 CLIENTES"],
+      "assets": ["svg/icone-memoria.svg", "svg/icone-play.svg", "svg/icone-leads.svg", "svg/icone-codigo.svg", "svg/icone-campanha.svg", "png/carimbo-desde-2015.png (ou 'Grupo EscaEsco')"],
+      "beats": [
+        { "t": 37.0, "acao": "Contadores sobem: 2015, +10, +3.000 (1,2 s)" },
+        { "t": 38.4, "acao": "Ícones encaixam em pentágono; o fio fecha o círculo ligando todos (draw-on)" },
+        { "t": 39.8, "acao": "Carimbo central bate; 'UM GRUPO. CINCO FRENTES.' entra" },
+        { "t": 41.2, "acao": "O círculo começa a girar (rotação lenta, como um carretel)" }
+      ],
+      "movimento": "O círculo vira um carretel: no fim ele gira cada vez mais rápido (prepara o rewind).",
+      "transicao_saida": "Rewind: frames voltam rápido com OSD '◀◀ REW' por 0,4 s e clunk de eject",
+      "sfx": ["counter ticking", "rubber stamp", "cassette rewind", "vhs eject"],
+      "nota": "Números declarados pela empresa: confirmar antes de veicular."
+    },
+    {
+      "id": "s11", "ato": "Assinatura", "inicio": 42.0, "fim": 47.0, "titulo": "Assinatura",
+      "styleframe": "styleframes/s11.jpg",
+      "vo": "EscaEsco. Do rebobinar ao escalar.",
+      "texto_tela": ["▶▶ ESCALAR", "ESCA / ESCO (logo)", "Do rebobinar ao escalar.", "escaesco.com.br · @escaesco"],
+      "assets": ["png/osd-escalar.png", "png/lockup-provisorio.png (trocar pelo logo oficial)", "svg/marcador-sublinhado.svg", "texturas/scanlines.png"],
+      "beats": [
+        { "t": 42.0, "acao": "Preto com scanlines. 'ESCA' e 'ESCO' batem em dois tempos (opcional: 'dois primos, um grupo')" },
+        { "t": 43.2, "acao": "Sublinhado vermelho desenha" },
+        { "t": 43.8, "acao": "'Do rebobinar ao escalar.' se escreve com a VO" },
+        { "t": 45.0, "acao": "URL e @ entram; OSD '▶▶ ESCALAR' pisca; segura até o fim" }
+      ],
+      "movimento": "Quase parado: deixa a assinatura respirar 2 s.",
+      "transicao_saida": "Fim (loop: o último frame casa com o preto do início)",
+      "sfx": ["vhs eject", "low boom", "tape hiss fade"]
+    }
+  ],
+  "cortes": {
+    "15s": ["s01", "s04", "s10", "s11"],
+    "serie_parte_1": { "cenas": ["s01", "s02", "s03", "s04"], "fim": "Cartela: 'Parte 2 amanhã. Segue pra não perder.'" },
+    "serie_parte_2": { "cenas": ["recap 2 s da S03", "s05", "s06", "s07", "s08", "s10", "s11"] },
+    "por_frente": "s01 adaptado + cena da frente (s05..s09) + s11"
+  },
+  "sfx_busca_openverse": ["vhs insert", "tape hiss", "vhs tracking", "tv static", "paper slide", "masking tape", "marker scribble", "rubber stamp", "tape unspool", "tape stop", "notification ping", "counter ticking", "success chime", "cassette rewind", "vhs eject", "whoosh"]
+}

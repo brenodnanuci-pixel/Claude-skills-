@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EscaEsco · storyboard</title>
+<link rel="stylesheet" href="estilo.css">
+<style>
+  body { background: var(--papel) url("../assets/texturas/papel.png") 0 0 / 1080px 1920px; width: 2000px; padding: 70px 70px 60px; color: var(--tinta); }
+  header { display: flex; justify-content: space-between; align-items: flex-end; border-bottom: 4px solid var(--tinta); padding-bottom: 28px; }
+  header h1 { font: 400 150px/.85 "Anton", sans-serif; text-transform: uppercase; }
+  header h1 span { color: var(--rec); }
+  header .lado { text-align: right; }
+  .paleta { display: flex; gap: 10px; margin-top: 18px; justify-content: flex-end; }
+  .paleta i { width: 56px; height: 56px; border-radius: 50%; border: 3px solid var(--tinta); display: block; }
+  .grade { display: grid; grid-template-columns: repeat(6, 1fr); gap: 34px 26px; margin-top: 40px; }
+  .q img { width: 100%; display: block; border: 3px solid var(--tinta); box-shadow: 8px 10px 0 rgba(18,18,18,.18); }
+  .q .meta { display: flex; justify-content: space-between; margin-top: 14px; font: 700 20px/1 "JetBrains Mono", monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .q .meta b { color: var(--rec); }
+  .q h3 { font: 400 34px/1 "Anton", sans-serif; text-transform: uppercase; margin-top: 10px; }
+  .q p { font: italic 400 25px/1.15 "Instrument Serif", serif; margin-top: 8px; }
+  .q.opc img { opacity: .55; }
+  .q.opc h3::after { content: " · opcional"; color: var(--rec); font-size: 22px; }
+  .final { grid-column: span 1; border: 3px dashed var(--tinta); padding: 26px; display: flex; flex-direction: column; justify-content: space-between; }
+  .final h4 { font: 400 54px/.9 "Anton", sans-serif; text-transform: uppercase; }
+  .final p { font: 700 19px/1.5 "JetBrains Mono", monospace; text-transform: uppercase; letter-spacing: .04em; }
+</style>
+</head>
+<body>
+<header>
+  <div>
+    <div class="rotulo"><b>●</b> EscaEsco · Comercial motion 9:16 · 47 s</div>
+    <h1 style="margin-top:18px">A Fita <span>→</span> A Escala</h1>
+  </div>
+  <div class="lado">
+    <div class="serif" style="font-size:64px">Do rebobinar ao escalar.</div>
+    <div class="paleta" id="paleta"></div>
+  </div>
+</header>
+<div class="grade" id="grade"></div>
+<script>
+const tc = (s) => { const m = Math.floor(s / 60), r = (s % 60).toFixed(1).padStart(4, "0"); return `${m}:${r}`; };
+window.montar = (d) => {
+  document.getElementById("paleta").innerHTML = Object.values(d.paleta).map((c) => `<i style="background:${c}"></i>`).join("");
+  const g = document.getElementById("grade");
+  g.innerHTML = d.cenas.map((c) => `
+    <div class="q ${c.opcional ? "opc" : ""}">
+      <img src="../${c.styleframe}">
+      <div class="meta"><b>${c.id}</b><span>${tc(c.inicio)}–${tc(c.fim)}</span></div>
+      <h3>${c.titulo}</h3>
+      <p>“${c.vo}”</p>
+    </div>`).join("") + `
+    <div class="final"><h4>Trilha</h4><p>${d.trilha.estilo}.<br>Parte 1 seca · tape-stop em 0:13 · entra cheia em 0:15,5 · rewind + eject no fim.</p>
+    <h4 style="margin-top:20px">Tipos</h4><p>Anton · Instrument Serif · JetBrains Mono · Inter</p></div>`;
+};
+</script>
+</body>
+</html>
