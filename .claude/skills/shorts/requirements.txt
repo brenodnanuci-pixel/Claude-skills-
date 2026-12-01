@@ -1,4 +1,7 @@
 faster-whisper>=1.0.0
-mediapipe>=0.10.0
+# faster-whisper 1.2 breaks with av>=16 (metadata_errors argument removed)
+av<16
+# mediapipe>=0.10.30 removed mp.solutions, used by compute_reframe.py (needs Python <=3.12)
+mediapipe>=0.10.0,<0.10.30
 numpy>=1.24.0
 opencv-python>=4.8.0

@@ -17,12 +17,18 @@ for **noncommercial use only**.
 - `openverse-sfx/SKILL.md`: added the YAML header (`name`, `description`) that
   Claude Code needs to list the skill.
 - `shorts`: `setup.sh` and `requirements.txt` copied into the skill folder.
+- `shorts/SKILL.md`: also looks for the skill inside this repository, and runs
+  the render from the `remotion` folder so Remotion finds its cached browser.
+- `shorts/requirements.txt`: pins `av<16` and `mediapipe<0.10.30` (newer
+  versions break transcription and face reframing). Use Python 3.12.
 
 ## Dependencies (not installed by Claude Code)
 
-- **shorts:** run `bash .claude/skills/shorts/setup.sh` (Python venv with
-  PyTorch, faster-whisper, mediapipe, opencv; `npm install` for Remotion; needs
-  ffmpeg and jq).
+- **shorts:** in Claude Code cloud sessions, the `claude-skills` environment's
+  setup script installs everything. Elsewhere: create `~/.shorts-skill` with
+  Python 3.12, `pip install -r .claude/skills/shorts/requirements.txt`, then
+  `npm install` and `npx remotion browser ensure` in `.claude/skills/shorts/remotion`.
+  Needs ffmpeg and jq. PyTorch is optional (only used to detect a GPU).
 - **seecut:** ffmpeg, Node ≥ 22, `faster-whisper`, `hyperframes` via npx, and the
   agy (Antigravity) CLI logged in.
 - **openverse-sfx:** network access to `api.openverse.org` and `cdn.freesound.org`.

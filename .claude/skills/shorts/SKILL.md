@@ -30,7 +30,7 @@ Before starting, locate the project root:
 ```bash
 # Try common locations in priority order
 SHORTS_ROOT=""
-for dir in "$HOME/.claude/skills/shorts" "$HOME/.claude/skills/claude-shorts" "$HOME/claude-shorts" "$(pwd)"; do
+for dir in "$(git rev-parse --show-toplevel 2>/dev/null)/.claude/skills/shorts" "$(pwd)/.claude/skills/shorts" "$HOME/.claude/skills/shorts" "$HOME/.claude/skills/claude-shorts" "$HOME/claude-shorts" "$(pwd)"; do
     if [ -f "$dir/SKILL.md" ]; then
         SHORTS_ROOT="$dir"
         break
@@ -235,7 +235,8 @@ Report to user: clips extracted, content type per clip, reframe strategy.
 
 Render all snapped segments with the selected caption style:
 ```bash
-node "$SHORTS_ROOT/remotion/render.mjs" \
+# Run from the remotion folder so Remotion finds the browser cached by setup
+cd "$SHORTS_ROOT/remotion" && node render.mjs \
     --segments $SHORTS_TMP/snapped_segments.json \
     --reframe $SHORTS_TMP/reframe.json \
     --captions $SHORTS_TMP/transcript_cleaned.json \
