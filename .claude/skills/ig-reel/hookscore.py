@@ -28,6 +28,11 @@ Usage
   python3 hookscore.py --hook "I lost $18,000 on one missing contract."
   pbpaste | python3 hookscore.py -
   python3 hookscore.py hooks.txt --json
+  python3 hookscore.py hooks.txt --lang pt   # force Portuguese (default: auto)
+
+Portuguese: each hook is checked in English or Brazilian Portuguese, detected
+per line. The Portuguese word lists are a translation of the English ones, not
+a re-measurement: the AUC figures above were measured on English hooks only.
 """
 
 import argparse
@@ -36,14 +41,16 @@ import re
 import statistics
 import sys
 
-WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
+WORD_RE = re.compile(r"[\w$%'’-]+")
 NUMBER_RE = re.compile(
-    r"\$\s?\d[\d,]*(?:\.\d+)?"                       # money, whole
-    r"|\b\d[\d,]*(?:\.\d+)?\s?"                      # a figure, with or
+    r"(?:R\$|\$)\s?\d[\d,.]*"                         # money: $18,000, R$18.000
+    r"|\b\d[\d,.]*\s?"                                # a figure, with or
     r"(?:%|k\b|x\b|hrs?\b|hours?\b|mins?\b|minutes?\b"  # without a unit
-    r"|days?\b|weeks?\b|months?\b|years?\b)?",
+    r"|days?\b|weeks?\b|months?\b|years?\b"
+    r"|mil\b|reais\b|horas?\b|minutos?\b|dias?\b|semanas?\b"
+    r"|m[eê]s\b|meses\b|anos?\b)?",
     re.IGNORECASE)
-PROPER_RE = re.compile(r"(?<!^)\b[A-Z][a-z]{2,}\b")
+PROPER_RE = re.compile(r"(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}\b")
 HASHTAG_RE = re.compile(r"(?:^|\s)#\w+")
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF☀-➿]")
 
@@ -95,6 +102,87 @@ IMPERATIVES = {
     "never", "always", "don't", "dont", "do", "put", "run", "check",
 }
 
+# Brazilian Portuguese. Same roles as the English sets above.
+SPOKEN_NUMBERS_PT = {
+    "zero", "dois", "duas", "três", "tres", "quatro", "cinco", "seis", "sete",
+    "oito", "nove", "dez", "onze", "doze", "quinze", "vinte", "trinta",
+    "quarenta", "cinquenta", "sessenta", "setenta", "oitenta", "noventa", "cem",
+    "cento", "duzentos", "quinhentos", "mil", "milhão", "milhao", "milhões",
+    "milhoes", "bilhão", "bilhões", "dúzia", "metade", "dobro", "triplo",
+}
+MONEY_WORDS_PT = {
+    "reais", "conto", "contos", "pila", "grana", "faturamento", "faturei",
+    "faturou", "lucro", "lucrei", "salário", "salario", "aluguel", "porcento",
+    "milionário", "milionária", "mensalidade", "boleto", "dívida", "divida",
+}
+STAKES_PT = {
+    "pare", "parei", "parar", "nunca", "jamais", "errado", "errada", "erro",
+    "erros", "errei", "perdi", "perder", "perdendo", "perdeu", "perda", "custou",
+    "custa", "custo", "caro", "quebrei", "quebrado", "quebrou", "falhei",
+    "falhou", "fracasso", "fracassei", "ninguém", "ninguem", "não", "nao", "nem",
+    "larguei", "largar", "demitido", "demitida", "demiti", "apaguei", "apagar",
+    "deletei", "matou", "mata", "matar", "substituiu", "substituí", "cortei",
+    "cortar", "grátis", "gratis", "paguei", "pagar", "cobrei", "cobrar",
+    "contratei", "economizei", "primeiro", "primeira", "primeiros", "primeiras", "proibido", "ilegal",
+    "pior", "odeio", "odiei", "desperdicei", "desperdício", "golpe", "mentira",
+    "menti", "mentem", "verdade", "segredo", "escondido", "roubei", "roubado",
+    "antes", "até", "mas", "exceto", "problema", "risco", "perigo", "cuidado",
+    "alerta", "arrependo", "arrependi", "deveria", "ainda", "já", "só",
+    "apenas", "sem", "versus", "vs", "prejuízo", "multa", "faliu", "falência",
+}
+WEAK_OPENERS_PT = [
+    "então", "entao", "bom", "oi", "olá", "ola", "e aí", "e ai", "gente",
+    "galera", "pessoal", "fala", "bem-vindo", "bem-vindos", "sejam", "hoje",
+    "basicamente", "sinceramente", "olha", "escuta", "tipo", "né", "vamos",
+    "bora", "eu queria", "eu quero", "um dos", "uma das", "você já", "voce ja",
+    "você sabia", "voce sabia", "vocês já", "neste", "nesse", "no vídeo",
+    "a questão", "muita gente", "existe", "existem", "isso é", "como um",
+    "como uma", "se você já", "sabe", "vou", "hum", "é que",
+]
+IMPERATIVES_PT = {
+    "pare", "roube", "rouba", "copie", "copia", "apague", "apaga", "tente",
+    "tenta", "veja", "vê", "assista", "assiste", "leia", "lê", "salve", "salva",
+    "use", "usa", "construa", "faça", "faz", "escreva", "escreve", "mande",
+    "manda", "envie", "pegue", "pega", "comece", "começa", "largue", "larga",
+    "nunca", "sempre", "não", "nao", "coloque", "coloca", "confira", "olhe",
+    "esqueça", "esquece", "cobre", "aprenda", "aprende", "evite", "evita",
+}
+
+LANG = {
+    "en": {"numbers": SPOKEN_NUMBERS, "money": MONEY_WORDS, "stakes": STAKES,
+           "openers": WEAK_OPENERS, "imperatives": IMPERATIVES,
+           "you": r"\b(you|your|you're|youre|yourself)\b",
+           "me": r"\b(i|my|me|we|our)\b"},
+    "pt": {"numbers": SPOKEN_NUMBERS_PT, "money": MONEY_WORDS_PT, "stakes": STAKES_PT,
+           "openers": WEAK_OPENERS_PT, "imperatives": IMPERATIVES_PT,
+           "you": r"\b(você|voce|vocês|voces|vc|vcs|cê|tu|te|teu|tua|teus|tuas|"
+                  r"contigo|seu|sua|seus|suas)\b",
+           "me": r"\b(eu|me|mim|meu|minha|meus|minhas|nós|nosso|nossa|comigo)\b"
+                 r"|\ba gente\b"},
+}
+
+PT_HINTS = {
+    "não", "nao", "você", "voce", "vc", "que", "de", "do", "da", "dos", "das",
+    "é", "eu", "um", "uma", "para", "pra", "com", "os", "meu", "minha", "isso",
+    "esse", "essa", "mais", "como", "por", "se", "mas", "nunca", "ninguém",
+    "quando", "foi", "tem", "seu", "sua", "em", "na", "nas", "ao", "ou", "já",
+    "só", "também", "está", "tá", "pro", "gente",
+}
+EN_HINTS = {
+    "the", "you", "your", "i", "is", "to", "of", "and", "my", "it", "that",
+    "this", "for", "with", "on", "was", "what", "how", "nobody", "never",
+    "don't", "not", "are", "be", "in", "at", "just", "can", "if", "we",
+}
+
+
+def detect_lang(text):
+    """'pt' or 'en', from common words and accents. Ties go to English."""
+    low = [w.lower() for w in WORD_RE.findall(text)]
+    pt = sum(w in PT_HINTS for w in low) + 2 * bool(re.search(r"[ãõçáéíóúâêôà]", text.lower()))
+    en = sum(w in EN_HINTS for w in low)
+    return "pt" if pt > en else "en"
+
+
 DEALBREAKERS = [
     (re.compile(r"(?i)^\s*(?:stop scrolling|don'?t scroll)"),
      "Opens with \"stop scrolling\". Asking for attention proves you have not earned it."),
@@ -102,6 +190,14 @@ DEALBREAKERS = [
      "Video preamble. Delete it and open on the payoff."),
     (re.compile(r"(?i)^\s*(?:hey |hi |what'?s up |welcome )"),
      "Greeting. Nobody came to the feed to be greeted."),
+    (re.compile(r"(?i)^\s*(?:para|pare) de rolar|^\s*n[ãa]o (?:role|passa|pule)\b"),
+     "Abre com \"para de rolar\". Pedir atenção prova que você ainda não ganhou."),
+    (re.compile(r"(?i)\b(?:neste|nesse|no) (?:v[íi]deo|reel)(?: de hoje)?\b|\bvou te (?:mostrar|ensinar)\b"
+                r"|\bvou mostrar pra voc[êe]s\b"),
+     "Preâmbulo de vídeo. Apague e abra direto no que importa."),
+    (re.compile(r"(?i)^\s*(?:oi|ol[áa]|e a[ií]|fala,? (?:galera|gente|pessoal)|bom dia|boa tarde|boa noite"
+                r"|sejam? bem[- ]vind[oa]s?)\b"),
+     "Saudação. Ninguém abriu o feed para ser cumprimentado."),
     (HASHTAG_RE,
      "Hashtag in the hook. Hashtags belong at the bottom of the caption, if anywhere."),
     (EMOJI_RE,
@@ -114,8 +210,8 @@ def clamp(n):
 
 
 def words(text):
-    # "$18,000" is one word when it is spoken, so it is one word here too.
-    return WORD_RE.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
+    # "$18,000" and "R$18.000" are one word when spoken, so one word here too.
+    return WORD_RE.findall(re.sub(r"(?<=\d)[,.](?=\d{3}(?!\d))", "", text))
 
 
 def check_length(text):
@@ -135,12 +231,12 @@ def check_length(text):
     return clamp(score), f"{n} words, {chars} chars, ~{secs:.1f}s spoken (want 5-12 words)"
 
 
-def check_specificity(text):
+def check_specificity(text, L=LANG["en"]):
     """One concrete thing beats three abstract ones."""
     nums = [n.strip() for n in NUMBER_RE.findall(text) if n.strip()]
     propers = set(PROPER_RE.findall(text))
     low = [w.lower().strip("'’") for w in words(text)]
-    spoken = [w for w in low if w in SPOKEN_NUMBERS or w in MONEY_WORDS]
+    spoken = [w for w in low if w in L["numbers"] or w in L["money"]]
     hits = len(nums) + len(propers) + len(spoken)
     score = 15.0 if hits == 0 else clamp(45 + hits * 30)
     found = ", ".join(nums[:2] + sorted(propers)[:2] + spoken[:2])
@@ -148,10 +244,10 @@ def check_specificity(text):
                    " - no number, no name, nothing checkable"))
 
 
-def check_stakes(text):
+def check_stakes(text, L=LANG["en"]):
     """Tension, cost, negation. Something the viewer might lose."""
     w = [x.lower().strip("'’") for x in words(text)]
-    hits = [x for x in w if x in STAKES]
+    hits = [x for x in w if x in L["stakes"]]
     markers = sorted(set(hits))
     if re.search(r"\$\s?\d", text):
         markers.append("a price")
@@ -162,7 +258,7 @@ def check_stakes(text):
     return clamp(score), detail
 
 
-def check_frontload(text):
+def check_frontload(text, L=LANG["en"]):
     """The interesting word cannot be in position nine."""
     w = words(text)
     if not w:
@@ -171,13 +267,14 @@ def check_frontload(text):
     opener = " ".join(low[:2])
     penalty = 0
     hit_opener = None
-    for weak in WEAK_OPENERS:
-        if opener.startswith(weak) or low[0] == weak:
+    for weak in L["openers"]:
+        # Whole words only: "so" is a weak opener, "someone" is not.
+        if (opener + " ").startswith(weak + " ") or low[0] == weak:
             penalty, hit_opener = 30, weak
             break
     payload = None
     for i, token in enumerate(low):
-        if (token in STAKES or token in SPOKEN_NUMBERS or token in MONEY_WORDS
+        if (token in L["stakes"] or token in L["numbers"] or token in L["money"]
                 or NUMBER_RE.match(w[i]) or (i and PROPER_RE.match(w[i]))):
             payload = i
             break
@@ -197,15 +294,15 @@ def check_frontload(text):
     return clamp(base - penalty), detail
 
 
-def check_address(text):
+def check_address(text, L=LANG["en"]):
     """Aimed at one viewer, or floating in the air."""
     low = text.lower()
     w = [x.lower().strip("'’") for x in words(text)]
-    if re.search(r"\b(you|your|you're|youre|yourself)\b", low):
+    if re.search(L["you"], low):
         return 100.0, "speaks to the viewer"
-    if w and w[0] in IMPERATIVES:
+    if w and w[0] in L["imperatives"]:
         return 90.0, f"imperative opener (\"{w[0]}\")"
-    if re.search(r"\b(i|my|me|we|our)\b", low):
+    if re.search(L["me"], low):
         return 70.0, "first person, no viewer named"
     return 35.0, "third person, nobody in the room"
 
@@ -213,13 +310,14 @@ def check_address(text):
 CHECKS = ["LENGTH", "SPECIFICITY", "STAKES", "FRONTLOAD", "ADDRESS"]
 
 
-def run(text):
+def run(text, lang=None):
+    L = LANG[lang if lang in LANG else detect_lang(text)]
     results = {
         "LENGTH": check_length(text),
-        "SPECIFICITY": check_specificity(text),
-        "STAKES": check_stakes(text),
-        "FRONTLOAD": check_frontload(text),
-        "ADDRESS": check_address(text),
+        "SPECIFICITY": check_specificity(text, L),
+        "STAKES": check_stakes(text, L),
+        "FRONTLOAD": check_frontload(text, L),
+        "ADDRESS": check_address(text, L),
     }
     flags = [msg for pattern, msg in DEALBREAKERS if pattern.search(text)]
     scores = [results[c][0] for c in CHECKS]
@@ -273,6 +371,8 @@ def main():
     ap.add_argument("input", nargs="?", default="-", help="file with one hook per line, or -")
     ap.add_argument("--hook", help="score a single hook given on the command line")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--lang", choices=["auto", "en", "pt"], default="auto",
+                    help="language of the hooks (default: detect per line)")
     args = ap.parse_args()
 
     if args.hook:
@@ -286,7 +386,7 @@ def main():
 
     payload = []
     for line in lines:
-        results, overall, verdict, flags = run(line)
+        results, overall, verdict, flags = run(line, args.lang)
         payload.append({
             "hook": line,
             "checks": {k: {"score": round(v[0], 1), "detail": v[1]} for k, v in results.items()},
@@ -301,7 +401,7 @@ def main():
         return
 
     if len(payload) == 1:
-        results, overall, verdict, flags = run(lines[0])
+        results, overall, verdict, flags = run(lines[0], args.lang)
         render_one(lines[0], results, overall, verdict, flags)
     else:
         render_table(sorted(payload, key=lambda r: -r["score"]))

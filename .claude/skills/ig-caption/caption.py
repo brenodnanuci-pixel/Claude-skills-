@@ -35,12 +35,12 @@ HASHTAG_LIMIT = 5        # Instagram's cap per post or reel since 18 Dec 2025,
                          # rather than many generic ones, can improve both your
                          # content's performance and people's experience".
 
-HASHTAG_RE = re.compile(r"(?:^|\s)(#[A-Za-z0-9_]+)")
+HASHTAG_RE = re.compile(r"(?:^|\s)(#\w+)")
 MENTION_RE = re.compile(r"(?:^|\s)(@[A-Za-z0-9_.]+)")
 LINK_RE = re.compile(r"https?://\S+|\bwww\.\S+|\b[a-z0-9-]+\.(?:com|co|io|net|org|ai|app)/\S*",
                      re.IGNORECASE)
 EMOJI_RE = re.compile(r"[\U0001F300-\U0001FAFF☀-➿←-⇿️]")
-CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
+CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}\b", re.MULTILINE)
 
 ASKS = [
     (re.compile(r"(?i)\bcomment (?:the word |\")?[A-Z0-9]{2,}\b"), "comment a keyword"),
@@ -51,11 +51,29 @@ ASKS = [
     (re.compile(r"(?i)\blink in (?:my )?bio\b"), "link in bio"),
     (re.compile(r"(?i)\b(?:swipe|tap) (?:through|left|right|for|to)\b"), "swipe or tap"),
     (re.compile(r"(?i)\btell me\b|\bwhat would you\b|\bwhich one\b"), "answer a question"),
+    # Portuguese. The keyword itself must be in capitals, as in the English one.
+    (re.compile(r"\b(?i:comenta|comente|escreve|escreva|digita|digite)\s+(?i:a palavra\s+|aqui\s+)?"
+                r"[\"“]?[A-ZÀ-Ý0-9]{2,}\b"), "comment a keyword"),
+    (re.compile(r"(?i)\bme (?:chama|manda (?:uma )?mensagem|manda (?:um )?direct)\b"
+                r"|\bchama (?:no|na) (?:direct|dm|inbox)\b|\bmanda (?:um )?direct\b"), "DM me"),
+    (re.compile(r"(?i)\b(?:salva|salve|guarda|guarde) (?:esse|este|isso|o post|pra depois|para depois)\b"),
+     "save this"),
+    (re.compile(r"(?i)\b(?:compartilha|compartilhe|envia|envie|manda|mande) (?:esse|este|isso)\b"
+                r"|\b(?:compartilha|compartilhe) com\b"), "share this"),
+    (re.compile(r"(?i)\bme segue\b|\b(?:segue|siga) (?:o perfil|a gente|pra mais|para mais)\b"),
+     "follow"),
+    (re.compile(r"(?i)\blink na (?:minha )?bio\b|\blink no perfil\b"), "link in bio"),
+    (re.compile(r"(?i)\b(?:arrasta|arraste|desliza|deslize) (?:pro lado|para o lado|pra|para)\b"),
+     "swipe or tap"),
+    (re.compile(r"(?i)\bme (?:conta|diz|fala)\b|\bo que voc[êe] (?:acha|faria)\b|\bqual (?:voc[êe]|vc)\b"),
+     "answer a question"),
 ]
 
 FILLER_TAGS = {"#viral", "#fyp", "#explore", "#explorepage", "#foryou", "#foryoupage",
                "#trending", "#instagood", "#love", "#follow", "#like4like", "#reels",
-               "#reelsinstagram", "#viralreels", "#instadaily"}
+               "#reelsinstagram", "#viralreels", "#instadaily",
+               "#fy", "#explorar", "#viralizar", "#reelsbrasil", "#viralbrasil",
+               "#instabrasil", "#seguidores", "#sigoevolta", "#curtir", "#likes"}
 
 
 def visible_window(text, cut):
@@ -88,7 +106,7 @@ def analyse(text, cut=TRUNCATE, keywords=None):
     emoji = EMOJI_RE.findall(stripped)
     window = visible_window(stripped, cut)
     truncated = chars > cut
-    asks = [name for pattern, name in ASKS if pattern.search(stripped)]
+    asks = list(dict.fromkeys(name for pattern, name in ASKS if pattern.search(stripped)))
     filler = [t for t in tags if t.lower() in FILLER_TAGS]
     keywords = [k.strip() for k in (keywords or []) if k.strip()]
 

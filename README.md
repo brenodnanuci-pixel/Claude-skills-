@@ -30,6 +30,14 @@ for **noncommercial use only**.
   template (`templates/voice.md`) is at `ig-reel/voice-template.md`. Only the
   skills were copied, not the plugin manifest. `ig-human/slop.json`: the
   hashtag-wall fix text said LinkedIn (left over from the sibling repo).
+- `ig-*` **Brazilian Portuguese**: the five tools detect Portuguese and use
+  Portuguese word lists (hook scorer, beat sheet, caption asks, slop lexicon and
+  structural tells in `slop.json` marked `"lang": "pt"`, and a `match_pt`
+  pattern for each of the 26 formulas in `hooks.json`). English output is
+  unchanged, except that the humanizer no longer leaves a stray "!" or "And" on
+  a line whose clauses it deleted, and a weak opener such as "so" no longer
+  matches words that start with it ("someone"). The Portuguese lists are
+  translations and have not been measured on real Portuguese hooks.
 
 ## Dependencies (not installed by Claude Code)
 

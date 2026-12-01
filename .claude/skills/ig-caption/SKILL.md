@@ -17,6 +17,10 @@ python3 caption.py caption.txt
 python3 caption.py caption.txt --keywords "client proposals,agency pricing"
 ```
 
+Portuguese captions work too: it recognises "comenta PALAVRA", "link na bio",
+"salva esse post", "me segue", "me chama no direct" as asks, accented hashtags,
+and R$ amounts as concrete.
+
 It prints the caption the way the feed prints it: the first 125 characters in a
 box, everything else behind the tap. Read that box before you read anything
 else you wrote.

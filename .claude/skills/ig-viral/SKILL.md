@@ -115,6 +115,10 @@ account	followers	median	views	hook
 python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
 ```
 
+Hooks can be in English or Portuguese: each formula in `hooks.json` has a
+`match_pt` pattern next to `match`. The Portuguese patterns are new and have not
+been tested on a real corpus yet, so read the unclassified rows with extra care.
+
 It computes the outlier multiple, names the hook formula using the same 26
 formulas `/ig-reel` writes from, scores each hook with `hookscore.py`, and
 prints what separates the top third from the bottom third.

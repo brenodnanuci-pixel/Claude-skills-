@@ -26,15 +26,23 @@ import json
 import re
 import sys
 
-WORD_RE = re.compile(r"[A-Za-z0-9$%'’-]+")
+WORD_RE = re.compile(r"[\w$%'’-]+")
 SENT_RE = re.compile(r"[^.!?]+[.!?]*")
-CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
+CONCRETE_RE = re.compile(r"\$\s?\d|\b\d[\d,.]*\b|(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}\b", re.MULTILINE)
 STOPWORDS = {
     "the", "a", "an", "and", "or", "but", "if", "of", "to", "in", "on", "for",
     "with", "that", "this", "it", "is", "are", "was", "were", "be", "been",
     "you", "your", "i", "my", "me", "we", "our", "they", "them", "he", "she",
     "so", "just", "not", "no", "do", "did", "does", "have", "has", "had",
     "will", "can", "at", "as", "by", "from", "out", "up", "off", "one", "all",
+    # Portuguese
+    "o", "os", "as", "um", "uma", "uns", "umas", "e", "ou", "mas", "se", "de",
+    "do", "da", "dos", "das", "em", "no", "na", "nos", "nas", "ao", "aos",
+    "para", "pra", "pro", "por", "com", "sem", "que", "isso", "esse", "essa",
+    "este", "esta", "ele", "ela", "eles", "elas", "é", "foi", "era", "ser",
+    "ter", "tem", "você", "voce", "vc", "seu", "sua", "eu", "meu", "minha",
+    "me", "mim", "nós", "a gente", "só", "não", "nao", "já", "mais", "muito",
+    "tá", "tô", "vai", "vou",
 }
 
 HOOK_WINDOW = 3.0        # seconds. Past this, the thumb has already decided.
@@ -43,13 +51,14 @@ ABSTRACT_RUN = 3         # beats in a row with nothing checkable in them.
 
 
 def words(text):
-    # "$18,000" is one word when it is spoken, so it is one word here too.
-    return WORD_RE.findall(re.sub(r"(?<=\d),(?=\d)", "", text))
+    # "$18,000" and "R$18.000" are one word when spoken, so one word here too.
+    return WORD_RE.findall(re.sub(r"(?<=\d)[,.](?=\d{3}(?!\d))", "", text))
 
 
 def pretty(token):
-    """Put the thousands separator back for display."""
-    return re.sub(r"(\d)(?=(\d{3})+$)", r"\1,", token)
+    """Put the thousands separator back for display (a dot after R$)."""
+    sep = "." if token.upper().startswith("R$") else ","
+    return re.sub(r"(\d)(?=(\d{3})+$)", r"\1" + sep, token)
 
 
 def tc(seconds):
@@ -147,8 +156,9 @@ def analyse(raw, wpm=165, target=None):
 
     # Does the last line hand you back to the first one?
     first = {w.lower() for w in words(rows[0]["text"]) if w.lower() not in STOPWORDS}
-    last = {w.lower() for w in words(rows[-1]["text"]) if w.lower() not in STOPWORDS}
-    loop = sorted(pretty(w) for w in first & last)
+    last_words = {w.lower(): w for w in words(rows[-1]["text"])}
+    last = {w for w in last_words if w not in STOPWORDS}
+    loop = sorted(pretty(last_words[w]) for w in first & last)
     if loop:
         notes.append(f"Loops: the last beat repeats \"{', '.join(loop[:3])}\" from the hook. "
                      "Second watches are free reach.")

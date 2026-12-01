@@ -39,6 +39,38 @@ LEX = os.path.join(HERE, "slop.json")
 URL_RE = re.compile(r"https?://\S+|www\.\S+|\S+@\S+\.\S+")
 SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
 
+PT_HINTS = {
+    "não", "nao", "você", "voce", "vc", "que", "de", "do", "da", "dos", "das",
+    "é", "eu", "um", "uma", "para", "pra", "com", "os", "meu", "minha", "isso",
+    "esse", "essa", "mais", "como", "por", "se", "mas", "nunca", "ninguém",
+    "quando", "foi", "tem", "seu", "sua", "em", "na", "nas", "ao", "ou", "já",
+    "só", "também", "está", "tá", "pro", "gente",
+}
+EN_HINTS = {
+    "the", "you", "your", "i", "is", "to", "of", "and", "my", "it", "that",
+    "this", "for", "with", "on", "was", "what", "how", "nobody", "never",
+    "don't", "not", "are", "be", "in", "at", "just", "can", "if", "we",
+}
+
+
+def detect_lang(text):
+    """'pt' or 'en', from common words and accents. Ties go to English."""
+    low = [w.lower() for w in re.findall(r"[\w'’]+", text)]
+    pt = sum(w in PT_HINTS for w in low) + 2 * bool(re.search(r"[ãõçáéíóúâêôà]", text.lower()))
+    en = sum(w in EN_HINTS for w in low)
+    return "pt" if pt > en else "en"
+
+
+def for_lang(entries, lang):
+    """Lexicon entries for one language. No "lang" field means English."""
+    return [e for e in entries if e.get("lang", "en") == lang]
+
+
+def structures_for(lex, lang):
+    """Structural tells. No "lang" field means the pattern is language-free
+    (emoji, hashtags, caps) or English-only by its wording; both always run."""
+    return [s for s in lex["structures"] if s.get("lang", lang) == lang]
+
 
 def load_lexicon(path=LEX):
     with open(path, encoding="utf-8") as fh:
@@ -126,10 +158,10 @@ def _match_case(src, repl):
     return repl
 
 
-def pass_lexical(text, lex):
+def pass_lexical(text, lex, lang="en"):
     """Replace slop words and phrases. Longest first so phrases win."""
     hits = []
-    entries = sorted(lex["phrases"] + lex["words"],
+    entries = sorted(for_lang(lex["phrases"] + lex["words"], lang),
                      key=lambda e: len(e["find"]), reverse=True)
     for entry in entries:
         find = entry["find"]
@@ -145,7 +177,10 @@ def pass_lexical(text, lex):
     # punctuation behind ("system. ." or a line that now opens on a comma),
     # and that reads worse than the slop did.
     text = re.sub(r"[ \t]{2,}", " ", text)
-    text = re.sub(r"(?m)^[ \t]*(?:[,.;:]+[ \t]*)+", "", text)
+    # A line whose two clauses were both deleted keeps only the "and" between
+    # them ("Follow for more and tag someone who needs this!" -> "And!").
+    text = re.sub(r"(?mi)^[ \t]*(?:and|or|e|ou)[ \t]*(?=[!?.]|$)", "", text)
+    text = re.sub(r"(?m)^[ \t]*(?:[,.;:!?]+[ \t]*)+", "", text)
     text = re.sub(r"(?m)^[ \t](?=\S)", "", text)       # one space left by a deletion.
                                                       # Deeper indents are deliberate.
     text = re.sub(r"\s+([,.;:!?])", r"\1", text)
@@ -159,14 +194,14 @@ def pass_lexical(text, lex):
     text = re.sub(r"\n{3,}", "\n\n", text)
     # An em dash that became a comma, followed by a sentence connective, leaves
     # a splice ("is important, also, it's proof"). Promote it to a full stop.
-    text = re.sub(r",\s*(also|so|still|basically|in the end)\s*,\s*",
+    text = re.sub(r",\s*(also|so|still|basically|in the end|também|então|ainda|no fim)\s*,\s*",
                   lambda m: ". " + m.group(1)[0].upper() + m.group(1)[1:] + ", ", text)
     return text, hits
 
 
-def scan_structures(text, lex):
+def scan_structures(text, lex, lang="en"):
     flags = []
-    for s in lex["structures"]:
+    for s in structures_for(lex, lang):
         try:
             pattern = re.compile(s["regex"], re.MULTILINE)
         except re.error:
@@ -196,26 +231,27 @@ def restore_capitals(original, text):
     a deliberately lower-case voice is a style, not an artefact, and shouting
     over it would be exactly the kind of thing this script exists to stop.
     """
-    starts = re.findall(r"(?:^|[.!?]\s+|\n)\s*([A-Za-z])", original)
+    starts = re.findall(r"(?:^|[.!?]\s+|\n)\s*([^\W\d_])", original)
     if not starts or sum(1 for c in starts if c.isupper()) * 2 < len(starts):
         return text
-    return re.sub(r"(?:^|(?<=[.!?] )|(?<=[.!?]\n)|(?<=\n))\s*([a-z])",
+    return re.sub(r"(?:^|(?<=[.!?] )|(?<=[.!?]\n)|(?<=\n))\s*([a-zà-ÿ])",
                   lambda m: m.group(0)[:-1] + m.group(1).upper(), text)
 
 
-def humanize(text, lex):
+def humanize(text, lex, lang=None):
+    lang = lang or detect_lang(text)
     raw_for_case = text
     text, urls = protect_urls(text)
     text, inv = pass_invisible(text, lex)
     text, typo = pass_typographic(text, lex)
-    text, lexi = pass_lexical(text, lex)
+    text, lexi = pass_lexical(text, lex, lang)
     text = restore_capitals(raw_for_case, text)
     text = restore_urls(text, urls)
     return text.strip() + "\n", {
         "invisible": inv,
         "typographic": typo,
         "lexical": lexi,
-        "structures": scan_structures(text, lex),
+        "structures": scan_structures(text, lex, lang),
     }
 
 
