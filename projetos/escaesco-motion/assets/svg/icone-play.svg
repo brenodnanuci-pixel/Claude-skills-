@@ -4,9 +4,9 @@
     <g id="s">
       <circle cx="140" cy="168" r="112" fill="#121212"/>
       <path d="M112 116 L 196 168 L 112 220 Z" fill="#EFE9DF" stroke="#EFE9DF" stroke-width="12" stroke-linejoin="round"/>
-      <rect x="238" y="150" width="22" height="58" rx="4" fill="#E5322D"/>
-      <rect x="268" y="112" width="22" height="96" rx="4" fill="#E5322D"/>
-      <rect x="208" y="180" width="22" height="28" rx="4" fill="#E5322D"/>
+      <rect x="238" y="150" width="22" height="58" rx="4" fill="#FF6201"/>
+      <rect x="268" y="112" width="22" height="96" rx="4" fill="#FF6201"/>
+      <rect x="208" y="180" width="22" height="28" rx="4" fill="#FF6201"/>
     </g>
   </defs>
   <use xlink:href="#s" href="#s" stroke="#FBF8F2" stroke-width="26" stroke-linejoin="round"/>

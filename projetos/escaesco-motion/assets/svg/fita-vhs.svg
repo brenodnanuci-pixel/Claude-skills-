@@ -13,7 +13,7 @@
   <!-- label -->
   <g id="etiqueta">
     <rect x="118" y="80" width="724" height="152" rx="6" fill="#F4EBD6"/>
-    <rect x="118" y="80" width="724" height="16" fill="#E5322D"/>
+    <rect x="118" y="80" width="724" height="16" fill="#FF6201"/>
     <g stroke="#D8CBAE" stroke-width="2">
       <line x1="140" y1="140" x2="820" y2="140"/>
       <line x1="140" y1="178" x2="820" y2="178"/>

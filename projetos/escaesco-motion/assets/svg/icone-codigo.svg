@@ -6,7 +6,7 @@
       <g fill="none" stroke="#EFE9DF" stroke-width="18" stroke-linecap="round" stroke-linejoin="round">
         <path d="M118 120 L 78 160 L 118 200"/><path d="M202 120 L 242 160 L 202 200"/><path d="M174 106 L 146 214"/>
       </g>
-      <rect x="214" y="224" width="40" height="16" fill="#E5322D"/>
+      <rect x="214" y="224" width="40" height="16" fill="#FF6201"/>
     </g>
   </defs>
   <use xlink:href="#s" href="#s" stroke="#FBF8F2" stroke-width="26" stroke-linejoin="round"/>

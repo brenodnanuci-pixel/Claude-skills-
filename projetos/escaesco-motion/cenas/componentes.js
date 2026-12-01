@@ -29,7 +29,7 @@ const C = {
         <g stroke="#eee9e1" stroke-width="2"><line x1="0" y1="40" x2="600" y2="40"/><line x1="0" y1="95" x2="600" y2="95"/><line x1="0" y1="150" x2="600" y2="150"/></g>
         <path d="M0 96 L60 88 L120 98 L180 92 L240 104 L300 112 L360 110 L420 124 L480 130 L540 138 L600 146 V190 H0 Z" fill="#f1eee8"/>
         <path d="M0 96 L60 88 L120 98 L180 92 L240 104 L300 112 L360 110 L420 124 L480 130 L540 138 L600 146" fill="none" stroke="#9b958b" stroke-width="6" stroke-linejoin="round"/>
-        <circle cx="600" cy="146" r="9" fill="#E5322D"/>
+        <circle cx="600" cy="146" r="9" fill="#FF6201"/>
       </svg>
       <div class="rod"><span>Inscritos novos <b>3</b></span><span>Retenção <b>21%</b></span></div>
     </div>`,
@@ -54,7 +54,7 @@ const C = {
       <div style="display:grid;grid-template-columns:1fr 1.45fr;gap:10px 20px;margin-top:24px;white-space:nowrap">
         <div><div style="font:800 68px/1 Inter;letter-spacing:-.04em">1.240</div><div style="font:600 24px/1.4 Inter;color:#777">cliques</div></div>
         <div><div style="font:800 68px/1 Inter;letter-spacing:-.04em">R$ 2.180</div><div style="font:600 24px/1.4 Inter;color:#777">investidos</div></div>
-        <div style="grid-column:1/3;display:flex;align-items:baseline;gap:18px;margin-top:10px"><div id="zeroVendas" style="font:800 120px/1 Inter;letter-spacing:-.04em;color:#E5322D">0</div><div style="font:700 36px/1 Inter">vendas</div></div>
+        <div style="grid-column:1/3;display:flex;align-items:baseline;gap:18px;margin-top:10px"><div id="zeroVendas" style="font:800 120px/1 Inter;letter-spacing:-.04em;color:#FF6201">0</div><div style="font:700 36px/1 Inter">vendas</div></div>
       </div>
     </div>`,
 
@@ -67,7 +67,7 @@ const C = {
 
   cardDigitalizacao: () => `
     <div class="card" style="width:620px">
-      <div class="cab"><span>Lab EscaEsco · São Paulo</span><span class="tag" style="background:#fde9e8;color:#E5322D">● Rec</span></div>
+      <div class="cab"><span>Lab EscaEsco · São Paulo</span><span class="tag" style="background:#fde9e8;color:#FF6201">● Rec</span></div>
       <div style="font:800 46px/1.1 Inter;margin-top:22px;letter-spacing:-.02em">Fita 03 de 12 · VHS</div>
       <div style="display:flex;justify-content:space-between;font:600 24px/1 Inter;color:#777;margin:22px 0 12px"><span>Digitalizando</span><b style="color:#111">87%</b></div>
       <div class="barra"><i style="width:87%"></i></div>
@@ -126,7 +126,7 @@ const C = {
   thumbs: () => `
     <div style="position:relative;width:900px;height:300px">
       <div class="thumb" style="position:absolute;left:0;top:40px;background:#121212;transform:rotate(-4deg)"><span>Como eu<br>comecei</span><em>12:04</em></div>
-      <div class="thumb" style="position:absolute;left:290px;top:0;background:#E5322D;transform:rotate(2deg);z-index:2"><span>Ninguém<br>te conta</span><em>08:37</em></div>
+      <div class="thumb" style="position:absolute;left:290px;top:0;background:#FF6201;transform:rotate(2deg);z-index:2"><span>Ninguém<br>te conta</span><em>08:37</em></div>
       <div class="thumb" style="position:absolute;left:570px;top:56px;background:#2F5BFF;transform:rotate(-1.5deg)"><span>Testei por<br>30 dias</span><em>15:20</em></div>
     </div>`,
 

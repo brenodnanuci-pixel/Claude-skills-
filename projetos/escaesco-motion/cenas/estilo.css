@@ -13,7 +13,7 @@
   --papel: #EFE9DF;
   --papel-claro: #FBF8F2;
   --tinta: #121212;
-  --rec: #E5322D;
+  --rec: #FF6201;
   --fita: #3A2A20;
   --sinal: #2F5BFF;
   --ok: #1FA463;
@@ -61,7 +61,7 @@ body { background: #2a2622; }
 /* ---------- printed cut-outs ---------- */
 .recorte { filter: var(--sombra-recorte); }
 .crepe { position: absolute; width: 230px; height: 66px; background: url("../assets/svg/fita-crepe.svg") center / 100% 100% no-repeat; z-index: 5; }
-.rgb { filter: drop-shadow(7px 0 0 rgba(229, 50, 45, .55)) drop-shadow(-7px 0 0 rgba(47, 91, 255, .5)) drop-shadow(14px 18px 0 rgba(0, 0, 0, .35)); }
+.rgb { filter: drop-shadow(7px 0 0 rgba(255, 98, 1, .55)) drop-shadow(-7px 0 0 rgba(47, 91, 255, .5)) drop-shadow(14px 18px 0 rgba(0, 0, 0, .35)); }
 
 /* ---------- chapter seal ---------- */
 .selo { display: inline-flex; flex-direction: column; gap: 14px; background: var(--rec); color: var(--papel-claro); padding: 34px 44px 30px; }
@@ -138,7 +138,7 @@ body { background: #2a2622; }
 .thumb em { position: absolute; right: 12px; bottom: 12px; background: rgba(0, 0, 0, .8); color: #fff; font: 700 18px/1 "JetBrains Mono", monospace; padding: 5px 8px; border-radius: 6px; font-style: normal; }
 
 /* VHS on-screen display */
-.osd { font: 700 56px/1 "JetBrains Mono", monospace; color: #fff; letter-spacing: .06em; text-shadow: 3px 0 0 rgba(229, 50, 45, .7), -3px 0 0 rgba(47, 91, 255, .7), 0 0 18px rgba(255, 255, 255, .35); }
+.osd { font: 700 56px/1 "JetBrains Mono", monospace; color: #fff; letter-spacing: .06em; text-shadow: 3px 0 0 rgba(255, 98, 1, .7), -3px 0 0 rgba(47, 91, 255, .7), 0 0 18px rgba(255, 255, 255, .35); }
 
 /* counters */
 .contador { text-align: left; }

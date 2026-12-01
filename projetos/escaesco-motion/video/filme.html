@@ -1,0 +1,215 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<title>EscaEsco · filme</title>
+<link rel="stylesheet" href="../cenas/estilo.css">
+<style>
+  html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+  #palco { position: absolute; inset: 0; }
+  #palco > section { position: absolute; left: 0; top: 0; display: none; }
+  .cam { position: absolute; inset: 0; transform-origin: 50% 45%; }
+  .artboard::after { background-size: 1080px 1920px; background-repeat: repeat; background-position: var(--gx, 0) var(--gy, 0); }
+  .artboard.branco { background: #fff; }
+  [data-a^="growy"] { transform-box: fill-box; transform-origin: 50% 100%; }
+  #ov { position: absolute; inset: 0; z-index: 90; pointer-events: none; opacity: 0;
+        background: #6d6d6d url("../assets/texturas/grao.png") 0 0 / 540px 960px repeat; mix-blend-mode: normal; }
+  #ov-trk { position: absolute; left: 0; top: 0; width: 1080px; height: 240px; z-index: 91; opacity: 0; mix-blend-mode: screen; }
+  #ov-osd { position: absolute; left: 72px; top: 250px; z-index: 92; opacity: 0; }
+  .w { display: inline-block; }
+</style>
+</head>
+<body>
+<div id="palco"></div>
+<div id="ov"></div>
+<img id="ov-trk" src="../assets/texturas/tracking.png">
+<div id="ov-osd" class="osd">◀◀ REW</div>
+<script src="../cenas/componentes.js"></script>
+<script>
+const S = "../assets/svg";
+// positioned + animated element
+const AN = (anim, estilo, html, cls = "", extra = "") => `<div class="abs ${cls}" style="${estilo}" data-a="${anim}" ${extra}>${html}</div>`;
+const IMG = (anim, arq, estilo, cls = "") => `<img class="abs ${cls}" src="${S}/${arq}" style="${estilo}" data-a="${anim}">`;
+const MK = {
+  circulo: ["0 0 600 300", ["M70 170 C 52 92, 246 30, 404 44 C 548 58, 594 150, 520 222 C 440 292, 158 292, 78 232 C 34 198, 66 118, 150 92"], 11],
+  seta: ["0 0 420 300", ["M36 262 C 118 214, 226 126, 382 70", "M318 46 L 386 68 L 344 124"], 11],
+  sub: ["0 0 640 90", ["M18 38 C 200 22, 420 50, 622 28", "M70 62 C 250 48, 410 68, 590 54"], 10],
+  risco: ["0 0 620 90", ["M10 52 C 140 40, 220 60, 330 46 S 520 34, 610 40"], 13],
+  x: ["0 0 200 200", ["M34 40 C 80 90, 120 130, 168 172", "M166 32 C 120 84, 82 128, 30 170"], 13],
+};
+// hand-drawn marker that draws itself
+const mk = (nome, anim, estilo) => { const [vb, ds, w] = MK[nome];
+  return `<svg class="abs" style="${estilo};overflow:visible" viewBox="${vb}" preserveAspectRatio="none" data-a="${anim}">${ds.map((d) => `<path d="${d}" fill="none" style="stroke:var(--rec)" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>`).join("")}</svg>`; };
+// magnetic tape ribbon that unspools
+const fio = (d, anim, w = 26) => `<svg class="abs" style="left:0;top:0;overflow:visible" width="1080" height="1920" viewBox="0 0 1080 1920" data-a="${anim}"><g fill="none" stroke-linecap="round"><path d="${d}" stroke="#2E2119" stroke-width="${w}"/><path d="${d}" stroke="#6B5141" stroke-width="3" opacity=".7" transform="translate(0 -6)"/></g></svg>`;
+const topo = (fig) => `<div data-a="fade 0 .3">${C.topo("Grupo EscaEsco · " + fig, "")}</div>`;
+const cred = (txt, t = 0.4) => `<div data-a="fade ${t} .5">${C.credito(txt)}</div>`;
+// stagger helper: replaces each match in an HTML string with an animated version
+const escalona = (html, re, tipo, t0, passo, dur = 0.35) => { let k = 0; return html.replace(re, (m) => m.replace(/^<(\w+)/, `<$1 data-a="${tipo} ${(t0 + passo * k++).toFixed(2)} ${dur}"`)); };
+
+const LOGO = "../assets/logo/grupo-escaesco.jpg";
+// rows of the official logo (percent of the 1081 px square): GRUPO, esca, esco, smile
+const logoParte = (anim, topPct, botPct, origem) =>
+  `<div class="abs" style="left:0;top:0;width:900px;height:900px;transform-origin:50% ${origem}%" data-a="${anim}"><img src="${LOGO}" style="width:900px;height:900px;display:block;clip-path:inset(${topPct}% 0 ${botPct}% 0)"></div>`;
+
+const cenas = {
+  // ================= PARTE 1 · A FITA (stop-motion 12 fps) =================
+  s01: { cls: "", step: 12, html: `
+    ${topo("Fig. 01")}
+    ${AN("up .05 .3", "left:72px;top:262px", `<span class="pilula">Parte 1 de 2 · A Fita</span>`)}
+    ${AN("words @s01a .7", "left:72px;top:372px;font-size:104px", "Sua empresa tem", "serif")}
+    ${AN("slam @s01b .25", "left:66px;top:500px;font-size:286px;transform-origin:40% 60%", "Talento", "display")}
+    ${mk("circulo", "draw @s01c .45", "left:-46px;top:446px;width:1130px;height:400px")}
+    ${AN("slam @s01d .25", "left:72px;top:800px;font-size:212px", "de sobra.", "display")}
+    ${mk("seta", "draw @s01e .3", "left:640px;top:1000px;width:300px;height:214px;transform:rotate(180deg)")}
+    ${AN("stamp @s01f .22", "left:84px;top:1150px;transform:rotate(-5deg)", C.carimbo("E é por isso<br>que travou.").replace('class="carimbo "', 'class="carimbo" style="font-size:112px"'))}
+    ${cred("FIG. 01 — A tese. Toda empresa tem talento. Pouca tem escala.")}` },
+
+  s02: { cls: "escuro scan", step: 12, html: `
+    ${AN("blink 0 1.2", "left:72px;top:250px", `<div class="osd">PLAY ▶</div>`)}
+    ${AN("fade .1 .2", "right:190px;top:250px", `<div class="osd">SP 0:21:07</div>`)}
+    <div class="abs" style="left:90px;top:470px;transform:rotate(-7deg)"><div class="rgb" data-a="drop .05 .55"><div data-a="float 0 9"><div data-a="desat @s02c 1.4">${C.vhs(900, "Natal · 98")}</div></div></div></div>
+    <div class="crepe" style="left:40px;top:452px;transform:rotate(-32deg)" data-a="pop .6 .2"></div>
+    <div class="crepe" style="left:800px;top:400px;transform:rotate(24deg)" data-a="pop .75 .2"></div>
+    <img class="abs" src="../assets/texturas/tracking.png" style="left:0;top:0;width:1080px;height:200px;opacity:.55;mix-blend-mode:screen;z-index:6" data-a="move 0 4" data-from="0,-250" data-to="0,1900">
+    ${AN("up @s02a .35", "left:72px;top:1020px;font-size:168px;color:var(--papel-claro)", "Talento<br>parado", "display")}
+    ${AN("words @s02b 1.4", "left:72px;top:1316px;font-size:70px;color:#d9d1c4", "é memória em fita:<br>some com o tempo.", "serif")}
+    ${cred("FIG. 02 — Fita VHS, 1998. Acervo ilustrativo.", 0.3)}` },
+
+  s03: { cls: "", step: 12, html: `
+    ${topo("Fig. 03")}
+    <div class="abs" style="left:40px;top:236px;transform:rotate(-3deg) scale(.9);transform-origin:0 0" data-a="drop @s03a .45">${C.cardCanalParado()}</div>
+    ${mk("circulo", "draw @s03b .4", "left:470px;top:452px;width:250px;height:150px;z-index:3")}
+    ${AN("wipe @s03b .3", "left:330px;top:604px;transform:rotate(2deg);z-index:6", `<span class="tarja">O canal que não cresce.</span>`)}
+    <div class="abs" style="left:420px;top:676px;transform:rotate(2.5deg) scale(.88);transform-origin:0 0" data-a="drop @s03c .45">${C.cardCliques().replace('id="zeroVendas"', 'id="zeroVendas" data-a="stamp @s03d .2"')}</div>
+    ${mk("circulo", "draw @s03d .4", "left:360px;top:852px;width:310px;height:150px;z-index:3")}
+    ${AN("wipe @s03d .3", "left:50px;top:1030px;transform:rotate(-2deg);z-index:6", `<span class="tarja">O clique que não vira venda.</span>`)}
+    <div class="abs" style="left:70px;top:1120px;transform:scale(.88);transform-origin:0 0">${escalona(C.pilhaSistemas(), /<div class="janela abs"/g, "drop", 0, 0.16, 0.4).replace(/data-a="drop (\d\.\d\d)/g, (m, x) => `data-a="drop @s03e+${x}`)}</div>
+    ${mk("x", "draw @s03f .3", "left:660px;top:1150px;width:140px;height:140px;z-index:4")}
+    ${AN("wipe @s03f .3", "left:200px;top:1384px;transform:rotate(-1deg);z-index:6;white-space:nowrap", `<span class="tarja">O sistema que manda em você.</span>`)}
+    <div class="crepe" style="left:880px;top:680px;transform:rotate(34deg)" data-a="pop @s03c+.4 .2"></div>
+    ${cred("FIG. 03 — As três dores. Valores ilustrativos.")}` },
+
+  // ================= VIRADA =================
+  s04: { cls: "", html: `
+    ${topo("Fig. 04")}
+    ${fio("M-60 240 C 320 80, 860 380, 780 760 S 140 1080, 300 1400 S 1000 1580, 1140 1860", "draw 0 1.1", 30)}
+    ${AN("stamp @s04a .25", "left:150px;top:620px;transform:rotate(-3deg)", C.selo("Parte 2", "de 2 · A Escala"))}
+    ${AN("up @s04b .4", "left:60px;top:1060px;font-size:92px;background:var(--papel-claro);padding:22px 34px 30px;transform:rotate(1deg);box-shadow:10px 14px 0 rgba(18,18,18,.14)", "A EscaEsco nasceu<br>pra puxar essa fita.", "serif")}
+    ${mk("sub", "draw @s04c .4", "left:300px;top:1258px;width:560px;height:80px")}
+    ${cred("FIG. 04 — A virada: a fita vira o fio do filme.", 0.6)}` },
+
+  // ================= PARTE 2 · A ESCALA (fluido) =================
+  s05: { cls: "", html: `
+    ${topo("Fig. 05")}
+    ${AN("fade 0 .3", "left:72px;top:262px", `<span class="rotulo"><b>01</b> / Memória — EscaEsco Digitalização</span>`)}
+    ${AN("slam @s05a .25", "left:72px;top:320px;font-size:146px", "Laboratório", "display")}
+    ${AN("slam @s05b .25", "left:72px;top:446px;font-size:146px", "próprio em SP.", "display")}
+    ${fio("M 270 990 C 300 1130, 380 1120, 410 1030", "draw .5 .5", 20)}
+    <div class="abs recorte" style="left:40px;top:720px;transform:rotate(-10deg)" data-a="left 0 .45"><div data-a="float 0 9">${C.vhs(420, "Natal · 98")}</div></div>
+    <div class="abs" style="left:400px;top:690px;transform:rotate(2deg)" data-a="up .6 .45">${C.cardDigitalizacao()
+      .replace('<b style="color:#111">87%</b>', '<b style="color:#111" data-a="count 1 1.8" data-to="87" data-suf="%">0%</b>')
+      .replace('<i style="width:87%"></i>', '<i data-a="bar 1 1.8" data-to="87"></i>')
+      .replace(/<span>(Limpeza|Captura|Cor|Som)<\/span>/g, (m, w) => `<span data-a="pop ${{ Limpeza: 1.3, Captura: 1.7, Cor: 2.1, Som: 2.5 }[w]} .3">${w}</span>`)
+      .replace('<div class="arquivo">', '<div class="arquivo" data-a="pop 2.9 .35">')}</div>
+    <div class="abs" style="left:72px;top:1240px;display:flex;gap:16px">
+      ${["VHS", "VHS-C", "8mm", "MiniDV", "K7"].map((f, k) => `<span class="formato" style="transform:rotate(${[-3, 2, -1, 3, -2][k]}deg)" data-a="stamp ${(3.2 + k * 0.14).toFixed(2)} .2">${f}</span>`).join("")}
+    </div>
+    ${AN("words 3.7 .8", "left:72px;top:1350px;font-size:60px", "Entrega em MP4, DVD ou pendrive.", "serif")}
+    ${cred("FIG. 05 — Cor e som corrigidos. Envio para todo o Brasil.")}` },
+
+  s06: { cls: "", html: `
+    ${topo("Fig. 06")}
+    ${AN("fade 0 .3", "left:72px;top:262px", `<span class="rotulo"><b>02</b> / Voz — EscaPlay</span>`)}
+    ${AN("slam @s06a .25", "left:72px;top:320px;font-size:150px", "Seu canal,", "display")}
+    ${AN("slam @s06b .25", "left:72px;top:452px;font-size:124px", "com estratégia.", "display")}
+    <div class="abs" style="left:60px;top:610px;transform:rotate(-1.5deg) scale(.94);transform-origin:0 0" data-a="up .5 .45">${C.cardCanalCrescendo()
+      .replace('<span class="grande">184 mil</span>', '<span class="grande" data-a="count .8 1.6" data-to="184" data-suf=" mil">0</span>')
+      .replace('fill="url(#gAzul)"/>', 'fill="url(#gAzul)" data-a="fade 1.2 1"/>')
+      .replace('fill="none" stroke="#2F5BFF" stroke-width="6" stroke-linejoin="round"/>', 'fill="none" stroke="#2F5BFF" stroke-width="6" stroke-linejoin="round" data-a="draw .8 1.6"/>')
+      .replace('<circle cx="600" cy="14" r="10" fill="#2F5BFF"/>', '<circle cx="600" cy="14" r="10" fill="#2F5BFF" data-a="pop 2.3 .3" style="transform-box:fill-box;transform-origin:center"/>')}</div>
+    ${mk("circulo", "draw 2.5 .35", "left:730px;top:722px;width:200px;height:124px;z-index:4")}
+    <div class="abs" style="left:90px;top:1130px;transform:scale(.9);transform-origin:0 0">${escalona(C.thumbs(), /<div class="thumb"/g, "pop", 2.7, 0.15, 0.3)}</div>
+    <div class="abs chips" style="left:72px;top:1410px;width:860px">${escalona('<span class="chip">Planejamento</span><span class="chip">SEO</span><span class="chip">Retenção</span><span class="chip cheio">Monetização</span>', /<span class="chip/g, "pop", 3.3, 0.12, 0.25)}</div>
+    ${cred("FIG. 06 — Crescer, marca e receita. Valores ilustrativos.")}` },
+
+  s07: { cls: "", html: `
+    ${topo("Fig. 07")}
+    ${AN("fade 0 .3", "left:72px;top:262px", `<span class="rotulo"><b>03</b> / Cliente — EscaEsco Leads</span>`)}
+    ${AN("up @s07a .3", "left:72px;top:320px;font-size:128px;color:var(--cinza)", "Clique vazio", "display")}
+    ${mk("risco", "draw @s07b .3", "left:50px;top:350px;width:760px;height:110px")}
+    ${AN("slam @s07c .25", "left:72px;top:450px;font-size:172px", "Lead válido.", "display")}
+    ${fio("M 180 1010 C 200 1120, 280 1180, 330 1120", "draw 1.5 .45", 18)}
+    <div class="abs" style="left:40px;top:760px;width:270px;transform:rotate(-6deg)" data-a="pop 1.1 .35"><img src="${S}/icone-leads.svg" style="width:100%" class="recorte"></div>
+    ${AN("right 1.8 .4", "left:340px;top:740px;transform:rotate(-1deg)", C.notif("MS", "#2F5BFF", "Mariana S.", "Zona Norte/SP · quer orçamento hoje", "agora"))}
+    ${AN("right 2.15 .4", "left:370px;top:900px;transform:rotate(1.5deg)", C.notif("CR", "#FF6201", "Carlos R.", "Guarulhos · via WhatsApp", "2 min"))}
+    ${AN("right 2.5 .4", "left:350px;top:1060px;transform:rotate(-.5deg)", C.notif("AP", "#121212", "Ana P.", "Santo André · pediu visita", "5 min"))}
+    ${AN("words 2.9 .9", "left:80px;top:1240px;font-size:76px;transform:rotate(-4deg)", "você paga por lead válido.", "serif rec")}
+    <div class="abs chips" style="left:72px;top:1400px;width:880px">${escalona('<span class="chip">Google</span><span class="chip">Redes</span><span class="chip">WhatsApp</span><span class="chip cheio">Região + intenção</span>', /<span class="chip/g, "pop", 3.4, 0.12, 0.25)}</div>
+    ${cred("FIG. 07 — Campanha, página e automação. Nomes fictícios.")}` },
+
+  s08: { cls: "", html: `
+    ${topo("Fig. 08")}
+    ${AN("fade 0 .3", "left:72px;top:262px", `<span class="rotulo"><b>04</b> / Sistema — EscaCode</span>`)}
+    ${AN("slam @s08a .25", "left:72px;top:320px;font-size:196px", "O sistema", "display")}
+    ${AN("slam @s08b .25", "left:72px;top:489px;font-size:196px", "certo.", "display")}
+    ${AN("words @s08c 1.2", "left:72px;top:670px;font-size:68px", "feito pra sua empresa,<br>e não o contrário.", "serif")}
+    <div class="abs" style="left:70px;top:836px;transform:rotate(1deg) scale(.9);transform-origin:0 0" data-a="up .7 .45">${escalona(C.cardCRM()
+      .replace('<b>37</b>', '<b data-a="count 1.1 1.2" data-to="37">0</b>')
+      .replace('<b style="color:#1FA463">18%</b>', '<b style="color:#1FA463" data-a="count 1.2 1.2" data-to="18" data-suf="%">0%</b>')
+      .replace('<b>12</b>', '<b data-a="count 1.3 1.2" data-to="12">0</b>')
+      .replace(/<rect /g, '<rect data-a="growy GROW .4" '), /<div class="col/g, "pop", 1.3, 0.12, 0.3)
+      .replace(/GROW/g, () => { window._g = (window._g ?? -1) + 1; return (1.6 + window._g * 0.06).toFixed(2); })}</div>
+    ${AN("stamp @s08d .22", "left:790px;top:640px;transform:rotate(12deg);z-index:6", C.carimbo("IA<small>no código</small>", "redondo"))}
+    ${AN("stamp @s08e .22", "left:16px;top:1170px;transform:rotate(-10deg);z-index:6", C.carimbo("LGPD<small>conforme</small>", "redondo"))}
+    <div class="abs chips" style="left:72px;top:1418px;width:940px;flex-wrap:nowrap">${escalona('<span class="chip">CRM</span><span class="chip">OS</span><span class="chip">Portais</span><span class="chip">Automações</span><span class="chip cheio">Dashboards</span>', /<span class="chip/g, "pop", 3.4, 0.1, 0.25)}</div>
+    ${cred("FIG. 08 — Do diagnóstico ao sistema. Valores ilustrativos.")}` },
+
+  s10: { cls: "", html: `
+    ${topo("Fig. 10")}
+    ${AN("slam @s10c .25", "left:72px;top:258px;font-size:150px", "Um grupo.", "display")}
+    ${AN("slam @s10d .25", "left:72px;top:392px;font-size:112px", "Cinco frentes.", "display rec")}
+    <div class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 910px" data-a="spin @s10e 2">
+      <svg class="abs" style="left:0;top:0" width="1080" height="1920"><g fill="none"><circle cx="540" cy="910" r="300" stroke="#2E2119" stroke-width="22" data-a="draw @s10c 1.1" transform="rotate(-90 540 910)"/></g></svg>
+      ${[["icone-memoria", 540, 610, "Memória"], ["icone-play", 825, 817, "YouTube"], ["icone-leads", 716, 1153, "Leads"], ["icone-codigo", 364, 1153, "Sistemas"], ["icone-campanha", 255, 817, "Campanhas"]]
+        .map(([a, x, y, r], k) => AN(`pop @s10c+${(0.2 + k * 0.18).toFixed(2)} .35`, `left:${x - 100}px;top:${y - 100}px;width:200px;text-align:center`, `<img src="${S}/${a}.svg" style="width:200px" class="recorte"><div class="rotulo" style="font-size:22px;margin-top:6px;background:var(--papel);display:inline-block;padding:4px 8px">${r}</div>`)).join("")}
+      ${AN("stamp @s10c+1.3 .22", "left:425px;top:795px;transform:rotate(-8deg)", C.carimbo("Grupo<small>EscaEsco</small>", "redondo"))}
+    </div>
+    <div class="abs" style="left:72px;top:1290px;display:flex;gap:60px">
+      <div class="contador" data-a="up @s10a .3"><small>desde</small><b style="font-size:124px" data-a="count @s10a 1" data-from="1990" data-to="2015" data-raw="1">1990</b></div>
+      <div class="contador" data-a="up @s10a+.2 .3"><small>anos</small><b style="font-size:124px" data-a="count @s10a+.2 1" data-to="10" data-pre="+">+0</b></div>
+      <div class="contador" data-a="up @s10b .3"><small>clientes</small><b style="font-size:124px" class="rec" data-a="count @s10b 1.1" data-to="3000" data-pre="+">+0</b></div>
+    </div>
+    ${cred("FIG. 10 — Números declarados pela empresa: confirmar.")}` },
+
+  // ================= ASSINATURA (logo oficial) =================
+  s11: { cls: "branco", html: `
+    ${AN("fade .2 .3", "left:72px;top:250px", `<span class="mono rec" style="font-size:30px;font-weight:700">▶▶ escalar</span>`)}
+    <div class="abs" style="left:90px;top:330px;width:900px;height:900px">
+      ${logoParte("up .15 .35", 16, 72, 22)}
+      ${logoParte("slam @s11a .25", 27, 48, 39)}
+      ${logoParte("slam @s11b .25", 50.5, 26.5, 63)}
+      ${logoParte("wipe @s11c .5", 73.4, 13, 80)}
+    </div>
+    ${AN("words @s11d 1", "left:0;width:1080px;top:1240px;font-size:104px;text-align:center;color:#3F3F3F", "Do rebobinar ao escalar.", "serif")}
+    ${AN("fade @s11e .5", "left:0;width:1080px;top:1400px;text-align:center;color:#3F3F3F", `<span class="mono" style="font-size:34px;font-weight:700">escaesco.com.br · @escaesco</span>`)}` },
+};
+
+// "@cue" (+offset) times come from FILME.cues, so the animation follows the voice.
+window.montarFilme = (filme) => {
+  const palco = document.getElementById("palco");
+  palco.insertAdjacentHTML("beforeend", C.filtros());
+  for (const c of filme.cenas) {
+    const def = cenas[c.id];
+    let html = def.html.replace(/@(s\d\d[a-z])(\+([\d.]+))?/g, (m, k, _, off) => {
+      if (!(k in filme.cues)) throw new Error("cue ausente: " + k);
+      return (filme.cues[k] + (off ? +off : 0)).toFixed(2);
+    });
+    palco.insertAdjacentHTML("beforeend", `<section class="artboard ${def.cls}" data-id="${c.id}" ${def.step ? `data-step="${def.step}"` : ""}><div class="cam">${html}</div></section>`);
+  }
+  return window.iniciar(filme);
+};
+</script>
+<script src="motor.js"></script>
+</body>
+</html>

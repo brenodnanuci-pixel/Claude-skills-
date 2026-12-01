@@ -1,2 +1,4 @@
 node_modules/
 .remotion/
+projetos/escaesco-motion/video/saida/still-*.jpg
+projetos/escaesco-motion/video/saida/*.f32

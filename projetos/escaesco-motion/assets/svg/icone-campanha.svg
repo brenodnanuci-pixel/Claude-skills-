@@ -4,7 +4,7 @@
     <g id="s">
       <path d="M48 130 H108 L214 64 V256 L108 190 H48 Z" fill="#121212"/>
       <path d="M86 196 L104 262 H136 L124 196 Z" fill="#121212"/>
-      <g fill="none" stroke="#E5322D" stroke-width="14" stroke-linecap="round">
+      <g fill="none" stroke="#FF6201" stroke-width="14" stroke-linecap="round">
         <path d="M244 124 C 262 142, 262 178, 244 196"/><path d="M272 96 C 306 132, 306 188, 272 224"/>
       </g>
     </g>
