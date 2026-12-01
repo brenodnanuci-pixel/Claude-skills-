@@ -33,7 +33,7 @@ for c in F["cenas"]:
     entrada = src / f"{lid}.wav" if (src / f"{lid}.wav").exists() else OUT / f"{lid}.wav"
     segs, _ = asr.transcribe(str(entrada), language="pt", word_timestamps=True)
     ws = [(w.word.strip(), w.start, w.end) for s in segs for w in s.words]
-    primeira = chave(c["texto"].split()[0])
+    primeira = chave(c["vo"].get("primeira") or c["texto"].split()[0])
     k0 = next((i for i, w in enumerate(ws) if chave(w[0]).startswith(primeira[:3]) or primeira.startswith(chave(w[0])[:3] or "#")), 0)
     ini = max(0.0, ws[k0][1] - 0.06) if ws else 0.0
     fim = ws[-1][2] + 0.25 if ws else None

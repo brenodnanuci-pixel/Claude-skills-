@@ -73,7 +73,7 @@ const cenas = {
     <div class="crepe" style="left:800px;top:400px;transform:rotate(24deg)" data-a="pop .75 .2"></div>
     <img class="abs" src="../assets/texturas/tracking.png" style="left:0;top:0;width:1080px;height:200px;opacity:.55;mix-blend-mode:screen;z-index:6" data-a="move 0 4" data-from="0,-250" data-to="0,1900">
     ${AN("up @s02a .35", "left:72px;top:1020px;font-size:168px;color:var(--papel-claro)", "Talento<br>parado", "display")}
-    ${AN("words @s02b 1.4", "left:72px;top:1316px;font-size:70px;color:#d9d1c4", "é memória em fita:<br>some com o tempo.", "serif")}
+    ${AN("words @s02b 1.6", "left:72px;top:1316px;font-size:70px;color:#d9d1c4", "é memória em fita:<br>some com o tempo.", "serif")}
     ${cred("FIG. 02 — Fita VHS, 1998. Acervo ilustrativo.", 0.3)}` },
 
   s03: { cls: "", step: 12, html: `
@@ -153,7 +153,7 @@ const cenas = {
     ${AN("fade 0 .3", "left:72px;top:262px", `<span class="rotulo"><b>04</b> / Sistema — EscaCode</span>`)}
     ${AN("slam @s08a .25", "left:72px;top:320px;font-size:196px", "O sistema", "display")}
     ${AN("slam @s08b .25", "left:72px;top:489px;font-size:196px", "certo.", "display")}
-    ${AN("words @s08c 1.2", "left:72px;top:670px;font-size:68px", "feito pra sua empresa,<br>e não o contrário.", "serif")}
+    ${AN("words @s08c 2.4", "left:72px;top:670px;font-size:68px", "feito pra sua empresa,<br>e não o contrário.", "serif")}
     <div class="abs" style="left:70px;top:836px;transform:rotate(1deg) scale(.9);transform-origin:0 0" data-a="up .7 .45">${escalona(C.cardCRM()
       .replace('<b>37</b>', '<b data-a="count 1.1 1.2" data-to="37">0</b>')
       .replace('<b style="color:#1FA463">18%</b>', '<b style="color:#1FA463" data-a="count 1.2 1.2" data-to="18" data-suf="%">0%</b>')
@@ -170,10 +170,10 @@ const cenas = {
     ${AN("slam @s10c .25", "left:72px;top:258px;font-size:150px", "Um grupo.", "display")}
     ${AN("slam @s10d .25", "left:72px;top:392px;font-size:112px", "Cinco frentes.", "display rec")}
     <div class="abs" style="left:0;top:0;width:1080px;height:1920px;transform-origin:540px 910px" data-a="spin @s10e 2">
-      <svg class="abs" style="left:0;top:0" width="1080" height="1920"><g fill="none"><circle cx="540" cy="910" r="300" stroke="#2E2119" stroke-width="22" data-a="draw @s10c 1.1" transform="rotate(-90 540 910)"/></g></svg>
+      <svg class="abs" style="left:0;top:0" width="1080" height="1920"><g fill="none"><circle cx="540" cy="910" r="300" stroke="#2E2119" stroke-width="22" data-a="draw .3 1.4" transform="rotate(-90 540 910)"/></g></svg>
       ${[["icone-memoria", 540, 610, "Memória"], ["icone-play", 825, 817, "YouTube"], ["icone-leads", 716, 1153, "Leads"], ["icone-codigo", 364, 1153, "Sistemas"], ["icone-campanha", 255, 817, "Campanhas"]]
-        .map(([a, x, y, r], k) => AN(`pop @s10c+${(0.2 + k * 0.18).toFixed(2)} .35`, `left:${x - 100}px;top:${y - 100}px;width:200px;text-align:center`, `<img src="${S}/${a}.svg" style="width:200px" class="recorte"><div class="rotulo" style="font-size:22px;margin-top:6px;background:var(--papel);display:inline-block;padding:4px 8px">${r}</div>`)).join("")}
-      ${AN("stamp @s10c+1.3 .22", "left:425px;top:795px;transform:rotate(-8deg)", C.carimbo("Grupo<small>EscaEsco</small>", "redondo"))}
+        .map(([a, x, y, r], k) => AN(`pop ${(0.6 + k * 0.3).toFixed(2)} .35`, `left:${x - 100}px;top:${y - 100}px;width:200px;text-align:center`, `<img src="${S}/${a}.svg" style="width:200px" class="recorte"><div class="rotulo" style="font-size:22px;margin-top:6px;background:var(--papel);display:inline-block;padding:4px 8px">${r}</div>`)).join("")}
+      ${AN("stamp @s10c .22", "left:425px;top:795px;transform:rotate(-8deg)", C.carimbo("Grupo<small>EscaEsco</small>", "redondo"))}
     </div>
     <div class="abs" style="left:72px;top:1290px;display:flex;gap:60px">
       <div class="contador" data-a="up @s10a .3"><small>desde</small><b style="font-size:124px" data-a="count @s10a 1" data-from="1990" data-to="2015" data-raw="1">1990</b></div>
