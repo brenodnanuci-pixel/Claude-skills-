@@ -38,6 +38,11 @@ for **noncommercial use only**.
   a line whose clauses it deleted, and a weak opener such as "so" no longer
   matches words that start with it ("someone"). The Portuguese lists are
   translations and have not been measured on real Portuguese hooks.
+- `ig-viral`: `swipe.py` reports in Portuguese when most hooks are, reads counts
+  as Instagram shows them ("12,5 mil", "1,2 mi", "12.5K", "412.000"; before,
+  "12.5K" became 125) and accepts a Portuguese header. New `ytshorts.py` turns
+  YouTube Shorts listings and original-language captions (`pt-orig`) into
+  rows for `swipe.py`. `hooks.json` has a Portuguese name (`name_pt`) per formula.
 
 ## Dependencies (not installed by Claude Code)
 
@@ -58,5 +63,7 @@ for **noncommercial use only**.
 - **ig-\*:** Python 3 only, no packages, no network. The skills read and write
   `~/.claude/instagram/` (`voice.md`, `swipe.md`, `log.md`); in cloud sessions
   that folder is lost when the container is reclaimed, so keep `voice.md`
-  somewhere durable and paste it back. `ig-viral` needs a browser tool and,
-  optionally, `yt-dlp`.
+  somewhere durable and paste it back. `ig-viral` needs a browser tool for
+  Instagram, and `pip install yt-dlp` plus access to `www.youtube.com` for the
+  YouTube Shorts path. From a cloud session YouTube sometimes asks to confirm
+  you are not a bot; then run those commands on your own computer.

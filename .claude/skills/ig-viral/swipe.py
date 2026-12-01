@@ -19,10 +19,16 @@ with a header line naming the columns:
 If you only have `followers`, leave median out and the script says so.
 `hook` is the first line of the reel, spoken or on screen, in their words.
 
+Counts can be written the way Instagram and YouTube show them: 412000,
+412.000, 412,000, 12.5K, 1.2M, or in Portuguese 12,5 mil and 1,2 mi. The header
+can be in Portuguese too: conta, seguidores, mediana, views (or visualizações),
+gancho.
+
 Usage
   python3 swipe.py captured.tsv
   python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
   python3 swipe.py captured.tsv --json
+  python3 swipe.py captured.tsv --lang pt   # report in Portuguese (default: auto)
 """
 
 import argparse
@@ -39,8 +45,79 @@ WORD_RE = re.compile(r"[\w$%'’-]+")
 try:                                              # optional: score the hooks too
     sys.path.insert(0, os.path.join(HERE, "..", "ig-reel"))
     from hookscore import run as score_hook       # noqa: E402
+    from hookscore import detect_lang             # noqa: E402
 except Exception:                                 # ig-viral copied on its own
     score_hook = None
+    detect_lang = None
+
+COLUMNS = {"conta": "account", "perfil": "account", "seguidores": "followers",
+           "mediana": "median", "visualizações": "views", "visualizacoes": "views",
+           "gancho": "hook"}
+SCALE = {"k": 1e3, "mil": 1e3, "m": 1e6, "mi": 1e6, "mm": 1e6, "milhão": 1e6,
+         "milhao": 1e6, "milhões": 1e6, "milhoes": 1e6, "b": 1e9, "bi": 1e9,
+         "bilhão": 1e9, "bilhões": 1e9}
+
+T = {
+    "en": {"head": "SWIPE FILE  ·  {n} reels  ·  {acc} accounts  ·  baseline: {base}",
+           "median": "account median", "followers": "follower count",
+           "working": "WHAT IS WORKING IN THIS BATCH",
+           "top": "  top third by outlier:  ",
+           "score": "  median hook score:     top {t:.0f}  vs bottom {b:.0f}",
+           "words": "  median hook length:    top {t} words  vs bottom {b} words",
+           "uncl": "  unclassified:          {u} of {n}. Read those by hand, they are where "
+                   "a formula you do not have yet is hiding.",
+           "caveat": "\n  A hand-collected batch is evidence, not proof. Twelve reels shows you "
+                     "nothing;\n  forty across six accounts shows you something. Collect more "
+                     "before you believe it.\n",
+           "unnamed": "unclassified",
+           "md_title": "# Swipe file",
+           "md_sub": "{n} reels across {acc} accounts. Ranked by multiple over {base}.",
+           "md_views": "- views: {v}  baseline: {b}",
+           "md_score": "- hook score: {s}  words: {w}",
+           "md_hook": "- hook: \"{h}\""},
+    "pt": {"head": "SWIPE FILE  ·  {n} reels  ·  {acc} contas  ·  base: {base}",
+           "median": "mediana da conta", "followers": "número de seguidores",
+           "working": "O QUE ESTÁ FUNCIONANDO NESTE LOTE",
+           "top": "  terço de cima:          ",
+           "score": "  nota mediana do gancho: em cima {t:.0f}  vs embaixo {b:.0f}",
+           "words": "  tamanho mediano:        em cima {t} palavras  vs embaixo {b} palavras",
+           "uncl": "  sem fórmula:            {u} de {n}. Leia esses um por um: é ali que "
+                   "está a fórmula que você ainda não tem.",
+           "caveat": "\n  Um lote coletado à mão é indício, não prova. Doze reels não mostram "
+                     "nada;\n  quarenta em seis contas mostram alguma coisa. Colete mais antes "
+                     "de acreditar.\n",
+           "unnamed": "sem fórmula",
+           "md_title": "# Swipe file",
+           "md_sub": "{n} reels em {acc} contas. Ordenados pelo múltiplo sobre a {base}.",
+           "md_views": "- views: {v}  base: {b}",
+           "md_score": "- nota do gancho: {s}  palavras: {w}",
+           "md_hook": "- gancho: \"{h}\""},
+}
+
+
+def parse_count(text):
+    """'412.000', '412,000', '12,5 mil', '12.5K', '1,2 mi' -> int. None if empty."""
+    t = (text or "").strip().lower().replace("\u00a0", " ")
+    m = re.match(r"^([\d.,]+)\s*([a-zçãõ]+)?", t)
+    if not m:
+        return None
+    num, unit = m.group(1), (m.group(2) or "").rstrip(".")
+    if unit in SCALE:
+        # "12,5 mil" and "12.5K": the one separator is a decimal point.
+        if num.count(",") + num.count(".") == 1:
+            return int(round(float(num.replace(",", ".")) * SCALE[unit]))
+        num = re.sub(r"[.,]", "", num)
+        return int(num) * int(SCALE[unit]) if num else None
+    digits = re.sub(r"[^\d]", "", num)
+    return int(digits) if digits else None
+
+
+def fmt(n, lang):
+    s = f"{n:,}"
+    return s.replace(",", ".") if lang == "pt" else s
+
+
+NAMES_PT = {}
 
 
 def load_formulas(path):
@@ -50,6 +127,7 @@ def load_formulas(path):
         return None
     by_id = {h["id"]: h for h in d["hooks"]}
     order = d.get("classify_order") or sorted(by_id)
+    NAMES_PT.update({h["id"]: h.get("name_pt", h["name"]) for h in d["hooks"]})
     # English and Portuguese patterns for the same formula, either one names it.
     def pattern(h):
         alts = [h["match"]] + ([h["match_pt"]] if h.get("match_pt") else [])
@@ -72,7 +150,7 @@ def read_rows(path):
     lines = [l for l in raw.splitlines() if l.strip() and not l.lstrip().startswith("#")]
     if not lines:
         return []
-    head = [c.strip().lower() for c in lines[0].split("\t")]
+    head = [COLUMNS.get(c.strip().lower(), c.strip().lower()) for c in lines[0].split("\t")]
     if "views" in head and "hook" in head:
         cols, body = head, lines[1:]
     else:
@@ -83,13 +161,9 @@ def read_rows(path):
         if len(cells) < len(cols):
             cells += [""] * (len(cols) - len(cells))
         r = dict(zip(cols, [c.strip() for c in cells]))
-        try:
-            r["views"] = int(re.sub(r"[^\d]", "", r.get("views", "")) or 0)
-        except ValueError:
-            continue
+        r["views"] = parse_count(r.get("views", "")) or 0
         for k in ("followers", "median"):
-            digits = re.sub(r"[^\d]", "", r.get(k, "") or "")
-            r[k] = int(digits) if digits else None
+            r[k] = parse_count(r.get(k, ""))
         if r["views"] and r.get("hook"):
             rows.append(r)
     return rows
@@ -133,45 +207,58 @@ def analyse(rows, formulas):
     }
 
 
-def render(a, out=sys.stdout):
-    head = (f"SWIPE FILE  ·  {a['n']} reels  ·  {a['accounts']} accounts  ·  "
-            f"baseline: {a['baseline']}")
+def name(r, lang):
+    """Formula name in the report's language."""
+    if not r["formula_id"]:
+        return T[lang]["unnamed"]
+    return NAMES_PT.get(r["formula_id"], r["formula"]) if lang == "pt" else r["formula"]
+
+
+def pick_lang(rows, wanted):
+    if wanted in T:
+        return wanted
+    if not detect_lang:
+        return "en"
+    pt = sum(detect_lang(r["hook"]) == "pt" for r in rows)
+    return "pt" if pt * 2 > len(rows) else "en"
+
+
+def render(a, lang="en", out=sys.stdout):
+    t = T[lang]
+    base = t["median"] if a["baseline"] == "account median" else t["followers"]
+    head = t["head"].format(n=a["n"], acc=a["accounts"], base=base)
     print("\n" + head, file=out)
     print("=" * max(len(head), 78), file=out)
     for r in a["reels"]:
         mult = f"{r['outlier']:.1f}x" if r["outlier"] else "   ?"
         score = f"{r['hook_score']:.0f}" if r["hook_score"] is not None else " -"
         fid = f"#{r['formula_id']:<2}" if r["formula_id"] else "-  "
-        print(f"  {mult:>7}  hook {score:>3}  {fid} {r['formula'][:22]:<22} "
-              f"{r.get('account', '')[:16]:<16} {r['views']:>9,}", file=out)
+        print(f"  {mult:>7}  hook {score:>3}  {fid} {name(r, lang)[:22]:<22} "
+              f"{r.get('account', '')[:16]:<16} {fmt(r['views'], lang):>9}", file=out)
         print(f"           \"{r['hook'][:96]}\"", file=out)
     print("-" * max(len(head), 78), file=out)
-    print("WHAT IS WORKING IN THIS BATCH", file=out)
+    print(t["working"], file=out)
     if a["top_formulas"]:
-        print("  top third by outlier:  "
-              + ", ".join(f"{n} x{c}" for n, c in a["top_formulas"][:4]), file=out)
+        names = {r["formula"]: name(r, lang) for r in a["reels"]}
+        print(t["top"] + ", ".join(f"{names.get(n, n)} x{c}" for n, c in a["top_formulas"][:4]),
+              file=out)
     if a["top_hook_score"] is not None:
-        print(f"  median hook score:     top {a['top_hook_score']:.0f}  "
-              f"vs bottom {a['bottom_hook_score']:.0f}", file=out)
-    print(f"  median hook length:    top {a['top_words']} words  "
-          f"vs bottom {a['bottom_words']} words", file=out)
-    print(f"  unclassified:          {a['unclassified']} of {a['n']}. Read those by hand, "
-          "they are where a formula you do not have yet is hiding.", file=out)
-    print("\n  A hand-collected batch is evidence, not proof. Twelve reels shows you "
-          "nothing;\n  forty across six accounts shows you something. Collect more before "
-          "you believe it.\n", file=out)
+        print(t["score"].format(t=a["top_hook_score"], b=a["bottom_hook_score"]), file=out)
+    print(t["words"].format(t=a["top_words"], b=a["bottom_words"]), file=out)
+    print(t["uncl"].format(u=a["unclassified"], n=a["n"]), file=out)
+    print(t["caveat"], file=out)
 
 
-def to_markdown(a):
-    lines = ["# Swipe file", "",
-             f"{a['n']} reels across {a['accounts']} accounts. "
-             f"Ranked by multiple over {a['baseline']}.", ""]
+def to_markdown(a, lang="en"):
+    t = T[lang]
+    base = t["median"] if a["baseline"] == "account median" else t["followers"]
+    lines = [t["md_title"], "", t["md_sub"].format(n=a["n"], acc=a["accounts"], base=base), ""]
     for r in a["reels"]:
         mult = f"{r['outlier']:.1f}x" if r["outlier"] else "?"
-        lines += [f"## {mult}  {r['formula']}  ({r.get('account', '')})",
-                  f"- views: {r['views']:,}  baseline: {r['baseline']:,}",
-                  f"- hook score: {r['hook_score']}  words: {r['words']}",
-                  f"- hook: \"{r['hook']}\"", ""]
+        lines += [f"## {mult}  {name(r, lang)}  ({r.get('account', '')})",
+                  t["md_views"].format(v=fmt(r["views"], lang), b=fmt(r["baseline"], lang)),
+                  t["md_score"].format(s=r["hook_score"], w=r["words"]),
+                  t["md_hook"].format(h=r["hook"]), ""]
     return "\n".join(lines) + "\n"
 
 
@@ -181,6 +268,8 @@ def main():
     ap.add_argument("--hooks", default=HOOKS, help="path to ig-reel/hooks.json")
     ap.add_argument("--out", help="also write the swipe file as markdown here")
     ap.add_argument("--json", action="store_true")
+    ap.add_argument("--lang", choices=["auto", "en", "pt"], default="auto",
+                    help="language of the report (default: the language most hooks are in)")
     args = ap.parse_args()
 
     rows = read_rows(args.input)
@@ -190,6 +279,7 @@ def main():
         sys.exit(2)
     formulas = load_formulas(args.hooks)
     a = analyse(rows, formulas)
+    lang = pick_lang(rows, args.lang)
     if not formulas:
         print("note: hooks.json not found, formulas not named. Pass --hooks.", file=sys.stderr)
     if score_hook is None:
@@ -198,11 +288,11 @@ def main():
     if args.json:
         print(json.dumps(a, indent=2, ensure_ascii=False))
     else:
-        render(a)
+        render(a, lang)
     if args.out:
         path = os.path.expanduser(args.out)
         os.makedirs(os.path.dirname(path), exist_ok=True)
-        open(path, "w", encoding="utf-8").write(to_markdown(a))
+        open(path, "w", encoding="utf-8").write(to_markdown(a, lang))
         print(f"wrote {path}", file=sys.stderr)
 
 

@@ -15,11 +15,19 @@ description: >-
 The research skill. Everything else in this pack writes; this one goes and
 looks. Run it monthly, not daily. Formulas last a season.
 
-One tool lives in this folder and it runs:
+Two tools live in this folder and they run:
 
 ```bash
 python3 swipe.py captured.tsv --out ~/.claude/instagram/swipe.md
+python3 ytshorts.py rows shorts/*.json --subs shorts/subs > captured.tsv   # YouTube Shorts
 ```
+
+**In Portuguese.** When the user creates in Portuguese, pick Brazilian
+accounts, keep the hooks in Portuguese exactly as said, and write the report
+and "your version" hooks in Portuguese. `swipe.py` reports in Portuguese when
+most hooks are (`--lang pt` forces it), reads counts as Instagram shows them in
+Portuguese ("12,5 mil", "1,2 mi", "412.000") and accepts a Portuguese header
+(`conta  seguidores  mediana  views  gancho`).
 
 ## The one idea that makes this worth doing
 
@@ -87,20 +95,31 @@ count, which is the thing this skill exists to stop.
 **When Instagram will not show you enough:** the same hook grammar runs on
 YouTube Shorts, where view counts and transcripts are public and no login is
 involved. It is a legitimate second corpus, and the spoken hook is easier to
-get:
+get. `ytshorts.py` does the bookkeeping (needs `pip install yt-dlp`):
 
 ```bash
-# view counts for a channel's shorts
+# 1. view counts for each channel's Shorts, one request per channel
+mkdir -p shorts/subs
 python3 -m yt_dlp --flat-playlist --playlist-end 40 -J \
-  "https://www.youtube.com/@HANDLE/shorts" > channel.json
+  "https://www.youtube.com/@HANDLE/shorts" > shorts/HANDLE.json
 
-# the spoken first line of one short, from its auto-captions
-python3 -m yt_dlp --skip-download --write-auto-subs --sub-langs "en.*" \
-  --sub-format json3 -o hook "https://www.youtube.com/watch?v=VIDEO_ID"
+# 2. the spoken first line of the top 4 and bottom 4 of each channel
+python3 ytshorts.py pick shorts/*.json --n 4 > urls.txt
+python3 -m yt_dlp --skip-download --write-auto-subs --sub-langs "pt-orig" \
+  --sub-format json3 --sleep-requests 2 -o "shorts/subs/%(id)s" -a urls.txt
+
+# 3. rows for swipe.py: median per channel, hook = words before 3.0 seconds
+python3 ytshorts.py rows shorts/*.json --subs shorts/subs > captured.tsv
 ```
 
-Take every caption word with a timestamp under 3.0 seconds. That is the hook,
-as said, not as written.
+`pt-orig` is the track YouTube transcribed from the video's own Portuguese
+audio; for English channels use `en-orig`. Do not use `pt.*`: on an English
+video, `pt` is a machine translation, a hook nobody said. Shorts with no speech
+have no captions and drop out, which is normal; expect about half.
+
+From a cloud session YouTube sometimes answers "Sign in to confirm you're not
+a bot". Do not retry in a loop and never pass the user's cookies: wait, try
+once more later, or have the user run the same commands on their own computer.
 
 ## Step 3: rank it
 
