@@ -33,6 +33,10 @@ for **noncommercial use only**.
   Needs ffmpeg and jq. PyTorch is optional (only used to detect a GPU).
 - **seecut:** in cloud sessions the `claude-skills` environment installs zsh,
   faster-whisper, playwright-core, the agy CLI and HyperFrames, and sets
-  `JIANJI_CHROME`. **agy still needs a Google sign-in in every new session:** run
-  `agy` once, choose Google OAuth, open the link and paste the code back.
+  `JIANJI_CHROME`. agy authenticates with `GEMINI_API_KEY` (set in the
+  environment's variables; host `generativelanguage.googleapis.com` allowed). The
+  models available with an API key may differ from `gemini-4-hydrogen`: check
+  with `agy -p "OK" --model x` (the error lists valid models) and update
+  `agy_judge.py`, `agy_read.sh` and `preflight.sh`. Without a key, run `agy`
+  once, choose Google OAuth, open the link and paste the code back.
 - **openverse-sfx:** network access to `api.openverse.org` and `cdn.freesound.org`.
