@@ -19,6 +19,8 @@ for **noncommercial use only**.
 - `shorts`: `setup.sh` and `requirements.txt` copied into the skill folder.
 - `shorts/SKILL.md`: also looks for the skill inside this repository, and runs
   the render from the `remotion` folder so Remotion finds its cached browser.
+- `seecut/scripts` (`agy_judge.py`, `agy_read.sh`, `preflight.sh`): agy model
+  `gemini-3.8-flash-high` no longer exists; now `--model gemini-4-hydrogen --effort high`.
 - `shorts/requirements.txt`: pins `av<16` and `mediapipe<0.10.30` (newer
   versions break transcription and face reframing). Use Python 3.12.
 
@@ -29,6 +31,8 @@ for **noncommercial use only**.
   Python 3.12, `pip install -r .claude/skills/shorts/requirements.txt`, then
   `npm install` and `npx remotion browser ensure` in `.claude/skills/shorts/remotion`.
   Needs ffmpeg and jq. PyTorch is optional (only used to detect a GPU).
-- **seecut:** ffmpeg, Node ≥ 22, `faster-whisper`, `hyperframes` via npx, and the
-  agy (Antigravity) CLI logged in.
+- **seecut:** in cloud sessions the `claude-skills` environment installs zsh,
+  faster-whisper, playwright-core, the agy CLI and HyperFrames, and sets
+  `JIANJI_CHROME`. **agy still needs a Google sign-in in every new session:** run
+  `agy` once, choose Google OAuth, open the link and paste the code back.
 - **openverse-sfx:** network access to `api.openverse.org` and `cdn.freesound.org`.

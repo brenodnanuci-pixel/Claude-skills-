@@ -8,5 +8,5 @@ F="$1"; Q="$2"; T="${3:-540}"
 D=$(mktemp -d -t jianji_read); cp "$F" "$D/"; N=$(basename "$F")
 AGY=$(command -v agy || echo ~/.local/bin/agy)
 cd "$D" && perl -e "alarm $((T+60)); exec @ARGV" "$AGY" -p "看 @$N 。$Q
-直接凭观看作答，禁止启动任何后台 OCR/转录/采样子任务，不要读取其它文件。" --new-project --add-dir . --model gemini-3.8-flash-high --dangerously-skip-permissions --print-timeout ${T}s
+直接凭观看作答，禁止启动任何后台 OCR/转录/采样子任务，不要读取其它文件。" --new-project --add-dir . --model gemini-4-hydrogen --effort high --dangerously-skip-permissions --print-timeout ${T}s
 RC=$?; rm -rf "$D"; exit $RC

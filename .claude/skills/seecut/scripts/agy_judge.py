@@ -98,7 +98,7 @@ def run_agy(mode, workdir, timeout):
     if px:
         env.update(https_proxy=px, http_proxy=px, HTTPS_PROXY=px, HTTP_PROXY=px, no_proxy='localhost,127.0.0.1')
     prompt = open(os.path.join(SKILL, PROMPTS[mode]), encoding='utf-8').read() + '\n只根据本目录里的视频文件作答，不要读取、列出或搜索任何其他文件。'
-    cmd = [AGY, '-p', prompt, '--new-project', '--add-dir', '.', '--model', 'gemini-3.8-flash-high',
+    cmd = [AGY, '-p', prompt, '--new-project', '--add-dir', '.', '--model', 'gemini-4-hydrogen', '--effort', 'high',
            '--json-schema', os.path.join(SKILL, SCHEMAS[mode]), '--output-format', 'json',
            '--dangerously-skip-permissions', '--print-timeout', f'{timeout}s']
     try:
