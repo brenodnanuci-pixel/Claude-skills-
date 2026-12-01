@@ -18,16 +18,19 @@ from f5_tts.api import F5TTS
 LINHAS = {
     "s02": "talento parado é igual memória em fita: some com o tempo.",
     "s03": "o canal que não cresce. o clique que não vira venda. o sistema que manda em você.",
-    "s04": "a esca esco nasceu pra puxar essa fita.",
+    "s04": "a esca, ésco, nasceu pra puxar essa fita.",
     "s05": "primeiro, a memória: laboratório próprio em são paulo, do vê agá ésse ao eme pê quatro.",
     "s06": "depois, a voz: canal no iutúbi com estratégia, identidade e monetização.",
     "s07": "então, o cliente: campanha que entrega lid válido, não clique vazio.",
     "s08": "e o sistema certo: sob medida, com i á, feito pra sua empresa. e não o contrário.",
     "s10": "desde dois mil e quinze, mais de três mil clientes. um grupo só, cinco frentes, tudo conectado.",
-    "s11": "esca esco. do rebobinar ao escalar.",
+    "s11": "esca, ésco. do rebobinar, ao escalar.",
 }
 
 ckpt, ref, ref_text, out = sys.argv[1:5]
+SO = sys.argv[5].split(",") if len(sys.argv) > 5 else list(LINHAS)  # optional subset of line ids
+import soundfile as sf  # noqa: E402
+REF_DUR = sf.info(ref).duration
 out = Path(out); out.mkdir(parents=True, exist_ok=True)
 tts = F5TTS(model="F5TTS_Base", ckpt_file=ckpt, device="cpu")
 
@@ -36,11 +39,12 @@ asr = WhisperModel("small", device="cpu", compute_type="int8")
 norm = lambda s: re.sub(r"[^a-záàâãéêíóôõúç ]", "", s.lower()).split()
 
 takes = {}
-for lid, txt in LINHAS.items():
+takes = json.loads((out / "takes.json").read_text()) if (out / "takes.json").exists() else {}
+for lid, txt in [(k, LINHAS[k]) for k in SO]:
     best = None
-    for seed in (11, 29):
+    for seed in (11, 29, 47):
         f = out / f"{lid}-seed{seed}.wav"
-        tts.infer(ref_file=ref, ref_text=ref_text, gen_text=txt, nfe_step=32, speed=0.9,
+        tts.infer(ref_file=ref, ref_text=ref_text, gen_text=txt, nfe_step=32, fix_duration=REF_DUR + 0.35 + len(txt) / 12.5,
                   seed=seed, file_wave=str(f), remove_silence=False)
         segs, info = asr.transcribe(str(f), language="pt")
         heard = " ".join(s.text for s in segs)
