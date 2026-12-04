@@ -55,7 +55,7 @@ else:
 JY = os.environ.get('JIANYING_HEADLESS_ROOT', '<未设置>')
 ok(f'剪映草稿引擎（{JY}）→ 交剪映分层草稿') if os.path.isfile(os.path.join(JY, 'engine', 'jy14_headless.py')) else warn('没有剪映草稿引擎（可选）→ 只交成片(带音效) + 分层工程包')
 SD = os.path.expanduser(os.environ.get('JIANJI_SFX_DIR', '~/Downloads/音效'))
-ok(f'音效库 {SD}（{len(os.listdir(SD))} 个）') if os.path.isdir(SD) else warn(f'音效库 {SD} 不存在 → 设 JIANJI_SFX_DIR；自己的库先跑 scripts/sfx_ledger.py 建台账')
+ok(f'音效库 {SD}（{len(os.listdir(SD))} 个）') if os.path.isdir(SD) else warn(f'本机音效库 {SD} 不存在 → 正常：音效按 SKILL.md 第 7 步从 Openverse 下载到工程 sons/')
 if len(sys.argv) > 1:
     B = sys.argv[1]
     ok('project.json') if os.path.isfile(os.path.join(B, 'project.json')) else bad(f'{B}/project.json（配置契约见 references/07）')

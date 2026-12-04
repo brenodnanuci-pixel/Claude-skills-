@@ -49,6 +49,9 @@ faster_whisper(small) 词级转写 → `seg_words.json`，转一次就沉淀。�
 （代理：`export JIANJI_PROXY=http://127.0.0.1:1087` 或按本机 VPN 端口。agy_judge 退出码 2=无结果、3=agy 要重新登录或账号地区不支持→停下找用户。check 默认超时 300s、pair 540s，被截断会自动加长重试。）
 
 ## 7 · 音效（`references/09-音效规范.md`）
+0. **音效一律从 Openverse 取（用户规定，优先于 09 里"本机音效库/没有库就跳过"）**：按每个落点的 kind 想英文关键词（hook→ding/chime、whoosh→whoosh/swoosh、pop→pop、impact→thud/hit、ding→ding、page→page turn、click→click、error→error buzz、correct→correct、money→coin），
+   `curl "https://api.openverse.org/v1/audio/?q=<词>&license_type=commercial&page_size=20"`，按 duration 挑短的（≤2s），把 `url` 下载到工程目录 `sons/`（文件名用英文+kind，如 `whoosh_1.mp3`）；每个文件在 `sons/creditos.txt` 记一行 `文件名 | license`，license 是 `by` 系列的再附 `attribution`。遇 429 降频重试。
+   然后 `python3 scripts/sfx_ledger.py sons --out sons/台账.json`，下面第 2 步一律加 `--ledger sons/台账.json --sfx-dir sons`，`sfx_choices.json` 里的 `sfx` 写 `sons/` 里的文件名。开头 0.5 秒内的 `hook` 照常必须有。交付时把 `sons/creditos.txt` 一起交，并在报告里列出需署名的音效。
 1. 从 `jianying/layers/manifest.json` 的 `events`（先跑第 8 步的 `jianying_layers.mjs`）+ SHOTBOOK 语义挑落点，写 `sfx_choices.json`（有音效库时，开头 0.5 秒内必须有一个 `hook`；没有音效库就跳过音效，报告里写明，别合成占位音）。
 2. `python3 scripts/sfx.py plan --choices sfx_choices.json --voice jianying/layers/原声.m4a --words seg_words.json --fps <帧率> --duration <秒> --out sfx_plan.json` → 有 ⚠ 就改 choices 重跑（压字可在 choices 里给该条写 `"gain_db": -3`）。
 3. 有剪映引擎：音效只进剪映草稿（第 8 步 `--sfx`），成片只带原声。**没有剪映引擎：`python3 scripts/sfx.py mix --plan sfx_plan.json --video 成片.mp4 --out 成片_带音效.mp4`**，交带音效的成片。
