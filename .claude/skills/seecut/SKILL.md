@@ -60,7 +60,8 @@ faster_whisper(small) 词级转写 → `seg_words.json`，转一次就沉淀。�
 ## 8 · 分层工程包 → 剪映分层草稿（`references/10-剪映分层工程.md`；剪映引擎可选，没装就交分层工程包 + plan，跳过第 3 步）
 1. `node scripts/jianying_layers.mjs build` → 纸底 / 人像分状态视频 / 信息层透明 PNG / 原声 / 候选事件。
 2. `python3 scripts/jianying_plan.py jianying/layers/manifest.json --name "<片名>_分层工程" --out jianying/plan.json --sfx sfx_plan.json --preview jianying/preview.mp4` → 预览和成片同时间点抽帧对比。
-3. jianying-draft 引擎 build → verify-build → publish（剪映主程序须退出；先备份 root_meta_info.json；publish 后核对首页 +1、原有条目未变）。
+3. **CapCut（用户用的是 Windows 国际版 CapCut，优先这条）**：先关掉 CapCut，`py -3.12 scripts/capcut_draft.py jianying/plan.json`（在工程根目录跑，sfx 的 `sons/` 相对路径按当前目录解析；默认写到 `%LOCALAPPDATA%\CapCut\User Data\Projects\com.lveditor.draft`，CapCut 设置里草稿位置不同就加 `--drafts <路径>`；重名加 `--replace`）→ 让用户重开 CapCut，首页出现「<片名>_分层工程」。音效轨直接在草稿里，成片可只带原声。需要 `pip install pyJianYingDraft`。
+4. （可选，Mac 剪映中文版）jianying-draft 引擎 build → verify-build → publish（剪映主程序须退出；先备份 root_meta_info.json；publish 后核对首页 +1、原有条目未变）。
 
 ## 9 · 交付
 - `~/Downloads/<片名>_vN.mp4`（渲染成片，全分辨率；有剪映引擎时只带原声，没有时带音效）+ 分层工程包（`jianying/`）+（有剪映引擎时）剪映首页「<片名>_分层工程」草稿（带音效轨）。ffmpeg 预览若也放出来，文件名注明"非剪映原生导出"。

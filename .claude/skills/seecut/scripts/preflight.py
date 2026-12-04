@@ -52,6 +52,10 @@ if shutil.which('hyperframes'): ok('hyperframes CLI（全局）')
 else:
     rc, out = run([NPX, '-y', 'hyperframes@latest', '--version'], env=env)
     ok(f'hyperframes CLI（npx，{out.strip()}）→ 用 npx -y hyperframes@latest catalog/add') if rc == 0 else bad('hyperframes CLI 不可用（npx 也失败：查网络/代理）→ 官方组件库用不了，先修再开工')
+try:
+    import pyJianYingDraft  # noqa: F401
+    ok('pyJianYingDraft → 可直接出 CapCut 分层草稿（scripts/capcut_draft.py）')
+except ImportError: warn(f'没有 pyJianYingDraft（可选，出 CapCut 草稿用）：{sys.executable} -m pip install pyJianYingDraft')
 JY = os.environ.get('JIANYING_HEADLESS_ROOT', '<未设置>')
 ok(f'剪映草稿引擎（{JY}）→ 交剪映分层草稿') if os.path.isfile(os.path.join(JY, 'engine', 'jy14_headless.py')) else warn('没有剪映草稿引擎（可选）→ 只交成片(带音效) + 分层工程包')
 SD = os.path.expanduser(os.environ.get('JIANJI_SFX_DIR', '~/Downloads/音效'))

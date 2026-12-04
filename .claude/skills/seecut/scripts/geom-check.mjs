@@ -3,7 +3,7 @@
 // 打标契约(见 references/07): data-check="box"|"bg" · data-anchor=目标id · data-word=关键词 + data-t=该词起始秒
 //                         人像外框 #<person_wrap_id>；project.json 里 steady=各信息拍稳态秒, spring=[[选择器,入场秒],...]
 //                         face_rect=[x0,y0,x1,y1]：脸在人像外框里的位置（0-1 比例，抽源片帧量一次），有人像时必填（挡脸检查用）
-import path from 'path';
+import path from 'path'; import { pathToFileURL } from 'url';
 import { loadProject, chromium, chromePath, watchdog } from './_common.mjs';
 const buildDir=process.argv[2]; if(!buildDir){console.error('用法: node geom-check.mjs <build目录>');process.exit(2);}
 const P=loadProject(buildDir);
@@ -13,7 +13,7 @@ const C={N:P.N,FPS:P.fps,W:P.width,H:P.height,STEP:2,STEADY:P.steady,TL:P.timeli
   FACE:P.face_rect||null,FACE_MAX:P.face_max??0.08,MIN_COVER:P.min_cover??0.18,EMPTY_MAX:P.empty_max??1.5};
 const b=await chromium(P.B).launch({headless:true,executablePath:chromePath()});
 const pg=await (await b.newContext({viewport:{width:P.width,height:P.height},deviceScaleFactor:1})).newPage();
-await pg.goto('file://'+path.join(P.B,P.html),{waitUntil:'load',timeout:30000});
+await pg.goto(pathToFileURL(path.join(P.B,P.html)).href,{waitUntil:'load',timeout:30000});
 await pg.evaluate(()=>document.fonts&&document.fonts.ready).catch(()=>{});
 await new Promise(r=>setTimeout(r,400));
 const R=await pg.evaluate((C)=>{

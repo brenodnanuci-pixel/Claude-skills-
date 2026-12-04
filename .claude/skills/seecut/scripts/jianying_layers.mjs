@@ -5,7 +5,7 @@
 //   嵌套的 data-layer 子元素会在截父元素时自动隐藏（各自单独成段）
 //   人像：#<person_wrap_id>（外框，含卡化边框/圆角）里放 <img id=person_img_id>；纸底/噪点等背景不打标
 // 原理与坑（2-4.1 一线实测）：剪映引擎不收 alpha 视频 → 信息层用透明 PNG + 不透明度关键帧；关键帧要求素材从头开始 → 人像按状态切成独立视频。
-import fs from 'fs'; import path from 'path'; import { execFileSync } from 'child_process';
+import fs from 'fs'; import path from 'path'; import { pathToFileURL } from 'url'; import { execFileSync } from 'child_process';
 import { loadProject, chromium, chromePath, watchdog } from './_common.mjs';
 const [, , buildDir, outArg] = process.argv;
 if (!buildDir) { console.error('用法: node jianying_layers.mjs <build目录> [输出目录]'); process.exit(2); }
@@ -20,13 +20,13 @@ const NP = fs.existsSync(PD) ? fs.readdirSync(PD).filter(f => /^p\d+\.jpg$/.test
 
 const b = await chromium(P.B).launch({ headless: true, executablePath: chromePath() });
 const pg = await (await b.newContext({ viewport: { width: W, height: H }, deviceScaleFactor: 1 })).newPage();
-await pg.goto('file://' + path.join(P.B, P.html), { waitUntil: 'load', timeout: 30000 });
+await pg.goto(pathToFileURL(path.join(P.B, P.html)).href, { waitUntil: 'load', timeout: 30000 });
 await pg.evaluate(() => document.fonts && document.fonts.ready).catch(() => {});
 await new Promise(r => setTimeout(r, 400));
 const setT = async (i) => pg.evaluate(async ({ t, tl, pid, src }) => {
   window.__timelines[tl].time(t);
   const im = document.getElementById(pid); if (im && src) { im.src = src; try { await im.decode(); } catch (e) {} }
-}, { t: i / FPS, tl: P.timeline, pid: P.person_img_id, src: NP ? 'file://' + path.join(PD, 'p' + pad(Math.min(i + 1, NP)) + '.jpg') : null });
+}, { t: i / FPS, tl: P.timeline, pid: P.person_img_id, src: NP ? pathToFileURL(path.join(PD, 'p' + pad(Math.min(i + 1, NP)) + '.jpg')).href : null });
 
 // 1) 一次 evaluate 扫完全部帧：每个 data-layer 元素 + 人像外框的有效不透明度与 bbox
 const scan = await pg.evaluate(({ N, FPS, W, H, tl, pw }) => {
