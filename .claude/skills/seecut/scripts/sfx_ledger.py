@@ -57,7 +57,7 @@ def listen(path):
     q = ('这是短视频剪辑用的一个音效文件。只输出一行 JSON（不要其它文字）：{"听感":"一句话描述音色","类别":"从[pop/whoosh/impact/ding/page/click/error/correct/money/hook/梗/氛围/other]选一",'
          '"适合配":["2-3个画面动作"],"口播科普适用度":"常用/偶尔/慎用"}')
     try:
-        out = subprocess.run(['zsh', os.path.join(skill, 'agy_read.sh'), path, q, '180'], capture_output=True, text=True, timeout=260).stdout
+        out = subprocess.run([sys.executable, os.path.join(skill, 'agy_read.py'), path, q, '180'], capture_output=True, text=True, timeout=260).stdout
         m = re.search(r'\{.*"听感".*\}', out, re.S)
         return json.loads(m.group(0)) if m else {}
     except Exception:

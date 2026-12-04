@@ -1,5 +1,5 @@
 // 共用：读工程配置 project.json、定位 playwright-core 与无头 Chrome。
-import fs from 'fs'; import path from 'path'; import os from 'os'; import { createRequire } from 'module';
+import fs from 'fs'; import path from 'path'; import os from 'os'; import { createRequire } from 'module'; import { fileURLToPath } from 'url';
 export function loadProject(buildDir){
   const B=path.resolve(buildDir); const f=path.join(B,'project.json');
   if(!fs.existsSync(f)) throw new Error(`缺 ${f}（见 references/07 §配置契约）`);
@@ -9,16 +9,16 @@ export function loadProject(buildDir){
   P.N=Math.round(P.fps*P.duration); return P;
 }
 export function chromium(buildDir){
-  for(const base of [path.resolve(buildDir), path.resolve(buildDir,'build'), path.dirname(new URL(import.meta.url).pathname)]){
+  for(const base of [path.resolve(buildDir), path.resolve(buildDir,'build'), path.dirname(fileURLToPath(import.meta.url))]){
     try{ return createRequire(path.join(base,'package.json'))('playwright-core').chromium; }catch(e){}
   }
   throw new Error(`找不到 playwright-core：在工程目录执行 npm i playwright-core（别用 sudo）`);
 }
 export function chromePath(){
   if(process.env.JIANJI_CHROME) return process.env.JIANJI_CHROME;
-  for(const root of [path.join(os.homedir(),'Library/Caches/ms-playwright'),path.join(os.homedir(),'.cache/ms-playwright')])  // mac / Linux
+  for(const root of [path.join(os.homedir(),'Library/Caches/ms-playwright'),path.join(os.homedir(),'.cache/ms-playwright'),path.join(process.env.LOCALAPPDATA||'','ms-playwright')])  // mac / Linux / Windows
   if(fs.existsSync(root)) for(const d of fs.readdirSync(root).filter(x=>x.startsWith('chromium_headless_shell')).sort().reverse()){
-    for(const sub of fs.readdirSync(path.join(root,d))) for(const exe of ['chrome-headless-shell','headless_shell']){ const p=path.join(root,d,sub,exe); if(fs.existsSync(p)) return p; }  // mac 叫 chrome-headless-shell，Linux 是 chrome-linux/headless_shell
+    for(const sub of fs.readdirSync(path.join(root,d))) for(const exe of ['chrome-headless-shell','headless_shell','chrome-headless-shell.exe','headless_shell.exe']){ const p=path.join(root,d,sub,exe); if(fs.existsSync(p)) return p; }  // mac 叫 chrome-headless-shell，Linux 是 chrome-linux/headless_shell
   }
   return undefined; // 交给 playwright 默认
 }

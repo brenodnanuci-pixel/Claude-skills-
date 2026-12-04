@@ -7,6 +7,8 @@ description: 网感口播精剪（v3.4）：口播视频加动效，自动剪成
 
 把口播粗剪 + 素材，剪成"网感口播精剪风格"动效样片：数字人/真人口播打底，把画面让给高密度信息层（**真实证据** + chip/卡/大字 + 手作质感 + 弹簧动效），人像按"对你说露、给你看藏"调度。**你（执行窗）自己跑完整循环，交两份东西给用户终审：渲染成片（原声，不混音效）+ 剪映分层草稿（带音效轨）。长任务每 15 分钟往 runlog 写一行进度。等后台任务一律用 `zsh scripts/wait_for.sh <日志> <ASCII完成标记> <超时秒>`，禁止手写 until/while 循环（Round2-4.4 手写循环空转 10 小时）。**
 
+> **Windows**：没有 zsh，`zsh scripts/X.sh` 一律换成 `py -3.12 scripts/X.py`（preflight / agy_read / wait_for 都有同名 .py，参数相同）；`python3` 换成 `py -3.12`；`npm`/`npx` 在 PowerShell 用 `npm.cmd`/`npx.cmd`；`export K=V` 换成 `$env:K="V"`。代理 JIANJI_PROXY 只在需要翻墙时设。
+
 ## 0 · 开工前（必做）
 1. **读** `references/00-总纲.md`（16 条，全 skill 最高规则；其它文件与它冲突时以它为准并在报告里指出）+ `references/08-避坑SOP.md`（渲染铁律）。
 2. **预检**：`export JIANJI_PROXY=http://127.0.0.1:1087` 后 `zsh scripts/preflight.sh` —— 必需项缺失就先装或报告用户，别跑到一半才发现。hyperframes CLI 走 npx，是必需项（官方组件库靠它）。
