@@ -15,8 +15,8 @@ Claude Code session (cloud, desktop or mobile) opened with this repository.
 
 - `instagram` (`.claude/agents/instagram.md`): one agent that routes every
   Instagram request to the right `ig-*` skill, chains them (viral → plan →
-  reel/carousel → caption), and runs every text through `ig-human`. Writes
-  only, never posts. Start a session as this agent with
+  reel/carousel → caption), and runs every text through `ig-human`. Posts a
+  Reel only through `ig-publish`, after the user approves it. Start a session as this agent with
   `claude --agent instagram`, or ask Claude to "use the instagram agent".
 
 Each skill keeps its original license file in its folder. `seecut` is licensed
@@ -68,6 +68,12 @@ for **noncommercial use only**.
   `agy_judge.py`, `agy_read.sh` and `preflight.sh`. Without a key, run `agy`
   once, choose Google OAuth, open the link and paste the code back.
 - **openverse-sfx:** network access to `api.openverse.org` and `cdn.freesound.org`.
+- **ig-publish** (written for this repo): publishes an approved Reel through
+  the Instagram Graph API (Facebook Login, resumable upload). Needs a
+  Professional account linked to a Facebook Page and `IG_USER_ID` /
+  `IG_ACCESS_TOKEN` in `~/.claude/instagram/.env`; see
+  `.claude/skills/ig-publish/setup.md`. Network access to `graph.facebook.com`
+  and `rupload.facebook.com`.
 - **ig-\*:** Python 3 only, no packages, no network. The skills read and write
   `~/.claude/instagram/` (`voice.md`, `swipe.md`, `log.md`); in cloud sessions
   that folder is lost when the container is reclaimed, so keep `voice.md`
