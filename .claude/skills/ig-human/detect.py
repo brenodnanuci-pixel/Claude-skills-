@@ -31,13 +31,21 @@ import unicodedata
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 LEX = os.path.join(HERE, "slop.json")
+sys.path.insert(0, HERE)
+from humanize import detect_lang, for_lang, structures_for  # noqa: E402
 
 SENT_RE = re.compile(r"[^.!?\n]+[.!?]*")
-WORD_RE = re.compile(r"[A-Za-z']+")
-CONTRACTIONS = re.compile(r"\b\w+'(?:s|t|re|ve|ll|d|m)\b", re.IGNORECASE)
-PRONOUNS = re.compile(r"\b(i|me|my|mine|we|us|our|you|your)\b", re.IGNORECASE)
+WORD_RE = re.compile(r"[A-Za-zÀ-ÖØ-öø-ÿ']+")
+# Spoken Portuguese has no apostrophes; its contractions are "pra", "tá",
+# "né". They do the same job as "don't" here: they read as said, not written.
+CONTRACTIONS = re.compile(r"\b\w+'(?:s|t|re|ve|ll|d|m)\b"
+                          r"|\b(?:pra|pro|pras|pros|tá|tô|tava|tamo|né|cê|vc|vcs|tb|tbm|pq|num|numa)\b",
+                          re.IGNORECASE)
+PRONOUNS = re.compile(r"\b(i|me|my|mine|we|us|our|you|your"
+                      r"|eu|mim|meu|minha|meus|minhas|nós|nosso|nossa|você|voce|vocês|voces"
+                      r"|seu|sua|seus|suas|te|teu|tua|comigo|contigo|a gente)\b", re.IGNORECASE)
 NUMBERS = re.compile(r"\b\d[\d,.]*%?\b|\$\d")
-PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-Z][a-z]{2,}\b", re.MULTILINE)
+PROPER = re.compile(r"(?<![.!?]\s)(?<!^)\b[A-ZÀ-Ý][a-zà-ÿ]{2,}\b", re.MULTILINE)
 
 
 def clamp(n):
@@ -88,7 +96,7 @@ def check_slop(text, lex):
     if not w:
         return 50.0, "empty"
     hits, found = 0, []
-    for entry in lex["words"] + lex["phrases"]:
+    for entry in for_lang(lex["words"] + lex["phrases"], detect_lang(text)):
         pattern = re.compile(r"\b" + re.escape(entry["find"]).replace(r"\ ", r"\s+") + r"\b",
                              re.IGNORECASE)
         n = len(pattern.findall(text))
@@ -128,7 +136,7 @@ def check_voice(text, lex):
     person = len(PRONOUNS.findall(text)) * per100
     tells = 0
     names = []
-    for s in lex["structures"]:
+    for s in structures_for(lex, detect_lang(text)):
         try:
             n = len(re.compile(s["regex"], re.MULTILINE).findall(text))
         except re.error:

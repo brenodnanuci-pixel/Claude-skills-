@@ -22,6 +22,17 @@ python3 hookscore.py --hook "one line"      # score a single one
 python3 beats.py script.txt --target 30     # timed beat sheet before you shoot
 ```
 
+**Portuguese.** Both tools read Brazilian Portuguese as well as English.
+`hookscore.py` detects the language per line (`--lang pt` forces it), with
+Portuguese word lists for stakes, numbers, weak openers and who is being
+addressed, and Portuguese dealbreakers ("para de rolar", "neste vídeo",
+"oi gente"). Those lists are a translation, not a re-measurement: the AUC
+figures were measured on English hooks. When the user writes in Portuguese,
+write the hooks, script and on-screen text in Portuguese, adapting the
+formulas in `hooks.json` rather than translating the examples word for word.
+Portuguese words are longer, so time the user reading one script and pass
+`--wpm`.
+
 ## Before you write
 
 1. Read `~/.claude/instagram/voice.md` if it exists. That is the user's voice

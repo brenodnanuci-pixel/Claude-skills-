@@ -20,6 +20,15 @@ python3 detect.py draft.txt                    # score it, five checks
 python3 detect.py before.txt after.txt         # prove the delta
 ```
 
+**Portuguese.** `slop.json` also has a Brazilian Portuguese block (entries
+marked `"lang": "pt"`): ChatGPT-isms like "alavancar", "crucial", "é importante
+ressaltar que", "no mundo acelerado de hoje", the Instagram set ("para de
+rolar", "me segue pra mais", "marca alguém que precisa ver isso"), and
+Portuguese structural tells ("Não é só X, é Y", "Além disso", triads with "e").
+The language is detected per text, so English entries never touch Portuguese
+text and the other way round. `detect.py` counts "pra", "tá", "né" and "a gente"
+as the spoken contractions Portuguese has instead of apostrophes.
+
 Both read `slop.json`: 154 stock words and phrases with plain-English
 replacements, 18 invisible character classes, 11 typographic substitutions and
 16 structural tells. The last block of each list is Instagram-specific, the

@@ -1,6 +1,6 @@
 {
   "version": "1.0",
-  "note": "26 hook formulas for Reels. A Reel has two hooks that fire at the same time and they are not the same sentence: the first thing you say, and the first thing on screen. The spoken hook has about two seconds. The on-screen hook has about one, because it is read before it is heard. Every formula here carries a template, a filled example, the on-screen version, what it is for, and the way it usually gets ruined. Each formula also carries a `match` regex, so the same vocabulary can name a hook found in the wild and not only write a new one. Walk them in `classify_order`, which is most specific first, case-insensitive.",
+  "note": "26 hook formulas for Reels. A Reel has two hooks that fire at the same time and they are not the same sentence: the first thing you say, and the first thing on screen. The spoken hook has about two seconds. The on-screen hook has about one, because it is read before it is heard. Every formula here carries a template, a filled example, the on-screen version, what it is for, and the way it usually gets ruined. Each formula also carries a `match` regex, so the same vocabulary can name a hook found in the wild and not only write a new one. Walk them in `classify_order`, which is most specific first, case-insensitive. match_pt is the same formula as spoken in Brazilian Portuguese; it is a translation, not yet tested against real Portuguese hooks.",
   "rules": [
     "Write the spoken line and the on-screen line separately. On screen is the shorter, blunter one, six words or fewer, no punctuation it does not need.",
     "No setup. The video starts at the sentence you would normally reach at second six.",
@@ -13,262 +13,314 @@
     {
       "id": 1,
       "name": "Cost Confession",
+      "name_pt": "Confissão de Custo",
       "template": "{Specific amount} is what {one mistake} cost me.",
       "example": "$18,000 is what one missing clause cost me.",
       "on_screen": "$18,000 MISTAKE",
       "best_for": "Trust, fast. People finish the videos where you are the one who looks bad.",
       "trap": "A fake cost. 'It cost me my peace of mind' is not a number and everybody can hear that.",
-      "match": "\\$\\s?\\d[\\d,]*\\s+(?:is|was) what\\b|\\bcost (?:me|us|him|her|them)\\b|\\blost\\b[^.!?]{0,20}\\$\\s?\\d"
+      "match": "\\$\\s?\\d[\\d,]*\\s+(?:is|was) what\\b|\\bcost (?:me|us|him|her|them)\\b|\\blost\\b[^.!?]{0,20}\\$\\s?\\d",
+      "match_pt": "R\\$\\s?\\d[\\d.,]*(?:\\s?mil)?\\s+(?:foi|é) (?:o que|quanto)\\b|\\bme custou\\b|\\bcustou (?:caro|R\\$)|\\bperdi\\b[^.!?]{0,25}R\\$\\s?\\d"
     },
     {
       "id": 2,
       "name": "Negative Command",
+      "name_pt": "Ordem Negativa",
       "template": "Stop {common action}. Do {alternative} instead.",
       "example": "Stop posting three times a day. Post twice and reply to every comment for an hour.",
       "on_screen": "STOP POSTING DAILY",
       "best_for": "Saves and arguments. The imperative gets attention that a statement does not.",
       "trap": "Telling people to stop doing something nobody does. The habit has to be one the viewer recognises in themselves.",
-      "match": "^\\s*(?:stop|quit|never|don'?t|dont|please)\\b[^.!?]{0,30}\\b(?:do|be|make|buy|use|start|say|post|send|take|charge)?\\b|\\b(?:do not|don'?t|dont|never) (?:do|be|make|buy|use|start|say|post|take)\\b|\\bquit your\\b"
+      "match": "^\\s*(?:stop|quit|never|don'?t|dont|please)\\b[^.!?]{0,30}\\b(?:do|be|make|buy|use|start|say|post|send|take|charge)?\\b|\\b(?:do not|don'?t|dont|never) (?:do|be|make|buy|use|start|say|post|take)\\b|\\bquit your\\b",
+      "match_pt": "^\\s*(?:pare|para de|chega de|nunca|jamais|larg(?:ue|a)|esque[çc]a|esquece)\\b|^\\s*n[ãa]o (?:fa[çz]a|compre|use|poste|comece|cobre|mande|seja|aceite)\\b|\\bpare de\\b"
     },
     {
       "id": 3,
       "name": "Nobody Tells You",
+      "name_pt": "Ninguém Te Conta",
       "template": "Nobody tells you that {uncomfortable truth about the thing they want}.",
       "example": "Nobody tells you that your first 30 reels are supposed to flop.",
       "on_screen": "YOUR FIRST 30 WILL FLOP",
       "best_for": "New audiences. It positions you as the person who says the quiet part.",
       "trap": "Picking a truth everybody already says. If the comments are agreeing before you finish, it was not a secret.",
-      "match": "\\b(?:nobody|no one|nobody ever)\\s+(?:ever\\s+)?(?:tells|told|talks|talked|says|said|mentions|teaches)\\b|\\bwhat (?:nobody|no one) (?:tells|says)\\b"
+      "match": "\\b(?:nobody|no one|nobody ever)\\s+(?:ever\\s+)?(?:tells|told|talks|talked|says|said|mentions|teaches)\\b|\\bwhat (?:nobody|no one) (?:tells|says)\\b",
+      "match_pt": "\\b(?:ningu[ée]m|nenhum \\w+)\\s+(?:nunca\\s+)?(?:te\\s+|vai te\\s+)?(?:conta|contou|fala|falou|diz|disse|ensina|ensinou|comenta|mostra)\\b|\\bo que ningu[ée]m (?:te )?(?:conta|fala|diz)\\b"
     },
     {
       "id": 4,
       "name": "The Replacement",
+      "name_pt": "A Substituição",
       "template": "{This thing} replaced {expensive thing} for {price}.",
       "example": "This $12 tool replaced the editor I was paying $2,000 a month.",
       "on_screen": "$2,000 -> $12",
       "best_for": "Demos and tool videos. The price gap does the work.",
       "trap": "Overstating the replacement. If it replaced 60% of the job, say 60%, or the comments will say it for you.",
-      "match": "\\breplaced?\\b[^.!?]*\\$\\s?\\d|\\$\\s?\\d[^.!?]*\\breplaced?\\b|\\binstead of (?:paying|hiring)\\b"
+      "match": "\\breplaced?\\b[^.!?]*\\$\\s?\\d|\\$\\s?\\d[^.!?]*\\breplaced?\\b|\\binstead of (?:paying|hiring)\\b",
+      "match_pt": "\\bsubstitu(?:i|iu|í|ir)\\b[^.!?]*R\\$\\s?\\d|R\\$\\s?\\d[^.!?]*\\bsubstitu|\\bem vez de (?:pagar|contratar)\\b"
     },
     {
       "id": 5,
       "name": "Time Collapse",
+      "name_pt": "Tempo Encolhido",
       "template": "This used to take me {long time}. It now takes {short time}.",
       "example": "Proposals used to take me five hours. They take twenty minutes now.",
       "on_screen": "5 HOURS -> 20 MIN",
       "best_for": "Process videos where the payoff is speed. Reads instantly on screen.",
       "trap": "A ratio nobody believes. 40 hours to 4 seconds gets treated as a lie even when it is true.",
-      "match": "\\bused to take\\b|\\bnow (?:it )?(?:only )?takes?\\b|\\btakes? (?:me )?\\d+\\s*(?:sec|second|min|minute|hour|hr)"
+      "match": "\\bused to take\\b|\\bnow (?:it )?(?:only )?takes?\\b|\\btakes? (?:me )?\\d+\\s*(?:sec|second|min|minute|hour|hr)",
+      "match_pt": "\\b(?:levava|demorava|gastava)\\b|\\bagora (?:s[óo] )?(?:leva|demora)\\b|\\b(?:leva|levo|demora|demoro) (?:s[óo] )?\\d+\\s*(?:seg|segundos?|min|minutos?|horas?|h)\\b"
     },
     {
       "id": 6,
       "name": "The Receipt",
+      "name_pt": "O Comprovante",
       "template": "I {did thing} for {N days}. Here are the actual numbers.",
       "example": "I posted one reel a day for 60 days. Here is what it did to my DMs.",
       "on_screen": "60 DAYS. REAL NUMBERS.",
       "best_for": "Experiments. Pairs with a screen recording of the real dashboard, which is the whole value.",
       "trap": "Not showing the screen. A numbers video with no screen recording is a numbers claim.",
-      "match": "\\bi\\s+\\w+(?:ed)?\\s+[^.!?]{0,30}\\bfor\\s+\\d+\\s+(?:days?|weeks?|months?|years?)\\b|\\bhere (?:are|is) (?:the|my)\\b[^.!?]*\\bnumbers\\b|\\bwe(?:'ll| will)? do \\$\\s?\\d"
+      "match": "\\bi\\s+\\w+(?:ed)?\\s+[^.!?]{0,30}\\bfor\\s+\\d+\\s+(?:days?|weeks?|months?|years?)\\b|\\bhere (?:are|is) (?:the|my)\\b[^.!?]*\\bnumbers\\b|\\bwe(?:'ll| will)? do \\$\\s?\\d",
+      "match_pt": "\\b(?:fiz|testei|postei|usei|tentei|passei)\\b[^.!?]{0,30}\\bpor\\s+\\d+\\s+(?:dias?|semanas?|meses|m[êe]s|anos?)\\b|\\b(?:aqui est[ãa]o|esses s[ãa]o|olha) (?:os|meus) n[úu]meros\\b"
     },
     {
       "id": 7,
       "name": "Wrong Way, Right Way",
+      "name_pt": "Jeito Errado, Jeito Certo",
       "template": "You are doing {thing} wrong, and it is not your fault. {The fix}.",
       "example": "You are writing captions wrong, and it is not your fault. Instagram hides everything after line one.",
       "on_screen": "YOUR CAPTIONS ARE CUT",
       "best_for": "Teaching. The 'not your fault' half stops it reading as an insult, which is what kills this one.",
       "trap": "Skipping the absolution. 'You are doing it wrong' on its own makes people leave rather than learn.",
-      "match": "\\b(?:big(?:gest)?|common|the) mistake\\b|\\bmistake (?:that|people|i)\\b|\\byou'?(?:re| are) doing\\b[^.!?]*\\bwrong\\b|\\bdoing (?:it|this) wrong\\b"
+      "match": "\\b(?:big(?:gest)?|common|the) mistake\\b|\\bmistake (?:that|people|i)\\b|\\byou'?(?:re| are) doing\\b[^.!?]*\\bwrong\\b|\\bdoing (?:it|this) wrong\\b",
+      "match_pt": "\\b(?:maior|principal|o) erro\\b|\\berro (?:que|comum)\\b|\\bvoc[êe] (?:est[áa]|t[áa]) fazendo\\b[^.!?]*\\berrado\\b|\\bfazendo (?:isso )?errado\\b"
     },
     {
       "id": 8,
       "name": "Insider Leak",
+      "name_pt": "Vazamento de Dentro",
       "template": "I spent {N years} {inside the thing}. Here is what we never said out loud.",
       "example": "I spent six years selling agency retainers. Here is what we never put in the proposal.",
       "on_screen": "6 YEARS INSIDE",
       "best_for": "Authority without a credential slide. Works only if the years are real.",
       "trap": "Promising a secret and delivering the brochure. The comments are merciless about this one.",
-      "match": "\\bi (?:spent|worked|ran|was|have been)\\b[^.!?]*\\b\\d+\\s*\\+?\\s*years?\\b|\\bwe never (?:told|said|showed)\\b|\\bnobody (?:puts|tells you about)\\b|\\bi (?:sell|sold|run)\\b[^.!?]*\\$\\s?\\d"
+      "match": "\\bi (?:spent|worked|ran|was|have been)\\b[^.!?]*\\b\\d+\\s*\\+?\\s*years?\\b|\\bwe never (?:told|said|showed)\\b|\\bnobody (?:puts|tells you about)\\b|\\bi (?:sell|sold|run)\\b[^.!?]*\\$\\s?\\d",
+      "match_pt": "\\b(?:passei|trabalhei|fiquei)\\b[^.!?]*\\b\\d+\\s*\\+?\\s*anos?\\b|\\btrabalh(?:o|ei) (?:h[áa]|por)\\s+\\d+\\s+anos?\\b|\\bnunca (?:contamos|falamos|mostramos)\\b|\\b(?:vendo|vendi)\\b[^.!?]*R\\$\\s?\\d"
     },
     {
       "id": 9,
       "name": "The Steal",
+      "name_pt": "Rouba Isso",
       "template": "Steal this {artifact}. It took me {time} to get right.",
       "example": "Steal this four-line follow-up. It took me two years and a lot of dead leads.",
       "on_screen": "STEAL THIS",
       "best_for": "Saves and sends, which are the two metrics that move reach the most.",
       "trap": "The artifact not being on screen. If they cannot screenshot it, there is nothing to steal.",
-      "match": "^\\s*steal\\b|\\bsteal (?:this|these|my)\\b|^\\s*(?:here'?s|this is) (?:the|my) (?:exact|literal)\\b"
+      "match": "^\\s*steal\\b|\\bsteal (?:this|these|my)\\b|^\\s*(?:here'?s|this is) (?:the|my) (?:exact|literal)\\b",
+      "match_pt": "^\\s*(?:rouba|roube|copia|copie)\\b|\\b(?:rouba|roube|copia|copie) (?:esse|essa|este|esta|isso|meu|minha)\\b|^\\s*(?:aqui est[áa]|esse [ée]) (?:o|a|meu|minha) (?:exat[oa]|mesm[oa])\\b"
     },
     {
       "id": 10,
       "name": "If This, Then Watch",
+      "name_pt": "Se For Você, Assista",
       "template": "If you {specific situation}, this {short time} fixes it.",
       "example": "If your reels get views and no followers, the next 40 seconds fix it.",
       "on_screen": "VIEWS BUT NO FOLLOWERS?",
       "best_for": "Qualifying hard. Fewer people stay, and the ones who do are the ones who buy.",
       "trap": "A situation so broad it qualifies nobody. 'If you want to grow' is not a situation.",
-      "match": "^\\s*if (?:you|i|we|your|my|they)\\b"
+      "match": "^\\s*if (?:you|i|we|your|my|they)\\b",
+      "match_pt": "^\\s*se (?:voc[êe]|vc|eu|a gente|n[óo]s|seu|sua|tu|meu|minha)\\b"
     },
     {
       "id": 11,
       "name": "Numbered With A Favourite",
+      "name_pt": "Lista Com Favorito",
       "template": "{N} {things} that {outcome}. Number {k} is the one nobody uses.",
       "example": "Five caption edits that double saves. Number four is the one nobody does.",
       "on_screen": "5 EDITS. #4 IS THE ONE.",
       "best_for": "Retention through the middle: naming a favourite gives people a reason to stay past three.",
       "trap": "N above seven. Nobody believes you have nine good ones, and you do not.",
-      "match": "^\\s*(?:here are\\s+)?\\d+\\s+\\w+|\\bnumber \\d+\\b|\\b(?:three|four|five|seven|ten)\\s+\\w+\\s+(?:every|that|you)\\b"
+      "match": "^\\s*(?:here are\\s+)?\\d+\\s+\\w+|\\bnumber \\d+\\b|\\b(?:three|four|five|seven|ten)\\s+\\w+\\s+(?:every|that|you)\\b",
+      "match_pt": "^\\s*(?:aqui v[ãa]o\\s+|s[ãa]o\\s+)?\\d+\\s+\\w+|\\bn[úu]mero \\d+\\b|\\b(?:tr[êe]s|quatro|cinco|sete|dez)\\s+\\w+\\s+(?:que|pra|para)\\b"
     },
     {
       "id": 12,
       "name": "The Objection",
+      "name_pt": "A Objeção",
       "template": "\"{Objection they actually say}.\" Fine. Here is the version that works anyway.",
       "example": "\"I don't want to be on camera.\" Fine. Here is the faceless version that still sells.",
       "on_screen": "\"I HATE BEING ON CAMERA\"",
       "best_for": "Selling to the people who already said no once.",
       "trap": "Inventing the objection. Pull it verbatim from a DM or a comment, including the bad grammar.",
-      "match": "^\\s*[\\\"“'][^\\\"”']{5,120}[\\\"”'][,.]?\\s*(?:fine|ok|okay|sure|right|here)"
+      "match": "^\\s*[\\\"“'][^\\\"”']{5,120}[\\\"”'][,.]?\\s*(?:fine|ok|okay|sure|right|here)",
+      "match_pt": "^\\s*[\\\"“'][^\\\"”']{5,120}[\\\"”'][,.]?\\s*(?:ok|beleza|t[áa]|tudo bem|certo|justo|aqui)"
     },
     {
       "id": 13,
       "name": "Before And After, On Screen",
+      "name_pt": "Antes e Depois",
       "template": "{Show the old thing}. {Show the new thing}. {One sentence on the lever}.",
       "example": "This was my profile in March. This is it now. I changed the name field, nothing else.",
       "on_screen": "MARCH  /  NOW",
       "best_for": "Anything visual. The cut between the two frames is the hook, the words are secondary.",
       "trap": "Three levers. Name one thing that changed or the transformation stops being believable.",
-      "match": "\\b(?:this|that) was\\b[^.!?]*[.!?]\\s*(?:this|that) is\\b|\\bbefore\\b[^.!?]*\\bafter\\b|\\bi (?:look|looked) back at\\b"
+      "match": "\\b(?:this|that) was\\b[^.!?]*[.!?]\\s*(?:this|that) is\\b|\\bbefore\\b[^.!?]*\\bafter\\b|\\bi (?:look|looked) back at\\b",
+      "match_pt": "\\b(?:isso|esse|essa) era\\b[^.!?]*[.!?]\\s*(?:isso|esse|essa) [ée]\\b|\\bantes\\b[^!?\\n]{0,80}\\b(?:depois|hoje|agora)\\b|\\bolhando pra tr[áa]s\\b|\\b(?:tava|era|estava|ficava) assim\\b"
     },
     {
       "id": 14,
       "name": "The Callout",
+      "name_pt": "O Chamado",
       "template": "{Specific group}, this is the one you have been ignoring.",
       "example": "Photographers charging under $2,000: this is the pricing page you have been avoiding.",
       "on_screen": "PHOTOGRAPHERS UNDER $2K",
       "best_for": "Cutting a broad audience down to the one that converts. Send rate goes up because people tag each other.",
       "trap": "A group so large it is not a callout. 'Entrepreneurs' is not a group.",
-      "match": "^\\s*(?:every|all|any)\\s+\\w+|^\\s*[a-z][\\w ]{2,28}(?:ers|ists|ors|ants)\\b\\s*[,:]|^\\s*for (?:viewers|people|anyone|those|everyone)\\b|^\\s*(?:attention|listen up)\\b"
+      "match": "^\\s*(?:every|all|any)\\s+\\w+|^\\s*[a-z][\\w ]{2,28}(?:ers|ists|ors|ants)\\b\\s*[,:]|^\\s*for (?:viewers|people|anyone|those|everyone)\\b|^\\s*(?:attention|listen up)\\b",
+      "match_pt": "^\\s*(?:todo|toda|todos|todas|qualquer)\\s+\\w+|^\\s*(?:pra|para) (?:quem|voc[êe]s? que|todo mundo que)\\b|^\\s*aten[çc][ãa]o\\b"
     },
     {
       "id": 15,
       "name": "The Flop Record",
+      "name_pt": "Histórico de Flops",
       "template": "My first {N} {attempts} did nothing. Here is what changed on {N+1}.",
       "example": "My first 47 reels averaged 300 views. Number 48 did 400,000. One thing was different.",
       "on_screen": "47 FLOPS, THEN THIS",
       "best_for": "People at the start, which is most of the audience. High comment rate.",
       "trap": "Making the change sound like luck. If the answer is 'I got lucky', there is no video.",
-      "match": "\\bmy first\\s+\\d+\\b|\\bfirst\\s+\\d+\\s+(?:reels?|videos?|posts?|clients?|months?)\\b"
+      "match": "\\bmy first\\s+\\d+\\b|\\bfirst\\s+\\d+\\s+(?:reels?|videos?|posts?|clients?|months?)\\b",
+      "match_pt": "\\b(?:meus|minhas) primeir[oa]s\\s+\\d+\\b|\\bprimeir[oa]s\\s+\\d+\\s+(?:reels?|v[íi]deos?|posts?|clientes?|meses)\\b"
     },
     {
       "id": 16,
       "name": "The Verbatim Question",
+      "name_pt": "A Pergunta Literal",
       "template": "\"{Question exactly as it was asked}\" - I get this every week.",
       "example": "\"How do I post consistently without hating it?\" I get this one every week.",
       "on_screen": "ASKED EVERY WEEK",
       "best_for": "Search. A question typed the way people type it is what Instagram search is matching against.",
       "trap": "Tidying the question up. The value is that it is in their words, typos and all.",
-      "match": "^\\s*[\\\"“']?(?:how|what|what'?s|why|when|where|who|which|can|should|do|does|did|is|are|have you|would you)\\b[^?]{3,110}\\?"
+      "match": "^\\s*[\\\"“']?(?:how|what|what'?s|why|when|where|who|which|can|should|do|does|did|is|are|have you|would you)\\b[^?]{3,110}\\?",
+      "match_pt": "^\\s*[\\\"“']?(?:como|o que|por ?qu[eê]|quando|onde|quem|qual|quais|d[áa] pra|posso|devo|vale a pena|voc[êe] (?:j[áa]|acha|sabe))\\b[^?]{3,110}\\?"
     },
     {
       "id": 17,
       "name": "Head To Head",
+      "name_pt": "Cara a Cara",
       "template": "{A} versus {B}. I ran both for {time} and one of them was not close.",
       "example": "Carousels versus reels. I ran both for 90 days and it was not close.",
       "on_screen": "CAROUSELS vs REELS",
       "best_for": "Comments. People arrive already holding an opinion, which is the point.",
       "trap": "Refusing to pick. A comparison with a diplomatic ending is a video with no ending.",
-      "match": "\\b(?:vs\\.?|versus)\\b|\\bdifferences? between\\b|\\b(?:a|the) or (?:b|the)\\b"
+      "match": "\\b(?:vs\\.?|versus)\\b|\\bdifferences? between\\b|\\b(?:a|the) or (?:b|the)\\b",
+      "match_pt": "\\b(?:vs\\.?|versus)\\b|\\bdiferen[çc]as? entre\\b"
     },
     {
       "id": 18,
       "name": "Cold Open Demo",
+      "name_pt": "Demo Sem Introdução",
       "template": "{Start mid-action, already doing the thing.} Watch what this does.",
       "example": "Watch what happens when I paste a competitor's caption into this.",
       "on_screen": "WATCH THIS",
       "best_for": "Screen recordings and anything with a visible result. No setup at all, the hand is already moving.",
       "trap": "A result that takes twelve seconds to arrive. If the payoff is slow, cut to it and show the wait afterwards.",
-      "match": "^\\s*watch (?:what|this|me)\\b|^\\s*(?:let me|lemme) show you\\b|^\\s*repeat after me\\b"
+      "match": "^\\s*watch (?:what|this|me)\\b|^\\s*(?:let me|lemme) show you\\b|^\\s*repeat after me\\b",
+      "match_pt": "^\\s*(?:olha|olhe|veja|v[êe]|assiste|assista) (?:isso|s[óo]|o que|como|esse|essa)\\b|^\\s*deixa eu te mostrar\\b|^\\s*repete comigo\\b"
     },
     {
       "id": 19,
       "name": "The Deadline",
+      "name_pt": "O Prazo",
       "template": "{Thing} changes on {date}. Do {action} before then.",
       "example": "Your top nine grid crops change the second you post a reel. Fix the covers first.",
       "on_screen": "BEFORE YOU POST AGAIN",
       "best_for": "Urgency that is real. Platform changes, seasonal windows, policy updates.",
       "trap": "Manufactured urgency. One fake deadline and every future one is discounted.",
-      "match": "\\bbefore (?:you|it|they|the)\\b[^.!?]*\\b(?:change|changes|end|ends|close|closes|expires|goes)\\b|\\bchanges on\\b|\\bby 20\\d\\d\\b"
+      "match": "\\bbefore (?:you|it|they|the)\\b[^.!?]*\\b(?:change|changes|end|ends|close|closes|expires|goes)\\b|\\bchanges on\\b|\\bby 20\\d\\d\\b",
+      "match_pt": "\\bantes (?:que|de)\\b[^.!?]*\\b(?:mud[ae]|acab[ae]|fech[ae]|expir[ae]|sa[ií])\\b|\\bmuda (?:em|no dia|dia)\\b|\\bat[ée] (?:o fim de )?20\\d\\d\\b"
     },
     {
       "id": 20,
       "name": "Permission",
+      "name_pt": "Permissão",
       "template": "You do not need {the thing everyone says you need}.",
       "example": "You do not need a niche. You need one person you can name.",
       "on_screen": "YOU DON'T NEED A NICHE",
       "best_for": "Relief. Very high save rate, because it removes a blocker rather than adding a task.",
       "trap": "Removing the blocker and putting nothing in its place. The second half is the whole video.",
-      "match": "\\byou (?:do not|don'?t|dont) need\\b|\\bstop (?:trying to|worrying about)\\b"
+      "match": "\\byou (?:do not|don'?t|dont) need\\b|\\bstop (?:trying to|worrying about)\\b",
+      "match_pt": "\\b(?:voc[êe]|vc) n[ãa]o precisa\\b|\\bpare de (?:tentar|se preocupar)\\b"
     },
     {
       "id": 21,
       "name": "Mid-Sentence Start",
+      "name_pt": "Começo no Meio",
       "template": "{...and that is when {the turn}.}",
       "example": "...and that is when the client asked for the money back. Three days after approving it.",
       "on_screen": "HE ASKED FOR A REFUND",
       "best_for": "Stories. Starting mid-scene makes the viewer feel they arrived late, which is a reason to stay.",
       "trap": "Never going back to fill in the gap. Deliver the setup by second eight or it reads as a mistake.",
-      "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:and (?:that'?s|that is|then) when|so (?:he|she|they) (?:said|asked))\\b|^\\s*(?:uh|um)\\b"
+      "match": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:and (?:that'?s|that is|then) when|so (?:he|she|they) (?:said|asked))\\b|^\\s*(?:uh|um)\\b",
+      "match_pt": "^\\s*(?:\\.\\.\\.|…)|^\\s*(?:e (?:foi|a[ií]) (?:a[ií] )?que|a[ií] (?:ele|ela|eles) (?:falou|disse|perguntou))\\b|^\\s*(?:tipo|n[ée])\\b"
     },
     {
       "id": 22,
       "name": "Contrarian Flip",
+      "name_pt": "Inversão do Ditado",
       "template": "{Well-known saying, inverted.}",
       "example": "Nice guys finish first.",
       "on_screen": "NICE GUYS FINISH FIRST",
       "best_for": "Comments. The viewer has to stop and check whether they misheard you.",
       "trap": "Flipping a saying nobody says. The original has to be a reflex, or the inversion is just a sentence.",
-      "match": "^\\s*[A-Za-z][\\w' ]{2,34}\\b(?:finish|finishes|win|wins|lose|loses|beats?|is|are)\\s+(?:first|last|dead|wrong|right|better|overrated|underrated)\\b"
+      "match": "^\\s*[A-Za-z][\\w' ]{2,34}\\b(?:finish|finishes|win|wins|lose|loses|beats?|is|are)\\s+(?:first|last|dead|wrong|right|better|overrated|underrated)\\b",
+      "match_pt": "^\\s*[A-Za-zÀ-ÿ][\\wÀ-ÿ' ]{2,34}\\b(?:chega|chegam|ganha|ganham|perde|perdem|vence|vencem|[ée]|s[ãa]o)\\s+(?:primeiro|por [úu]ltimo|mort[oa]s?|errad[oa]s?|cert[oa]s?|melhor(?:es)?|superestimad[oa]s?|subestimad[oa]s?|mentira)\\b"
     },
     {
       "id": 23,
       "name": "The Statistic",
+      "name_pt": "A Estatística",
       "template": "{N}% of {group} {surprising fact}.",
       "example": "33% of high school graduates never read another book.",
       "on_screen": "33% NEVER READ AGAIN",
       "best_for": "Sends. A number a person can repeat at dinner gets sent to somebody.",
       "trap": "A statistic you cannot source. Say where it came from in the video or do not use it.",
-      "match": "^\\s*\\d[\\d,.]*\\s?%|\\b\\d[\\d,.]*\\s?%\\s+of\\b"
+      "match": "^\\s*\\d[\\d,.]*\\s?%|\\b\\d[\\d,.]*\\s?%\\s+of\\b",
+      "match_pt": "^\\s*\\d[\\d,.]*\\s?%|\\b\\d[\\d,.]*\\s?%\\s+d(?:e|os|as|o|a)\\b"
     },
     {
       "id": 24,
       "name": "The Reveal",
+      "name_pt": "A Revelação",
       "template": "This is the new {thing}.",
       "example": "This is the new Sony point and shoot, and it fixes the one thing I hated.",
       "on_screen": "THE NEW ONE",
       "best_for": "Anything physical or visual. The object is the hook and the words are captions on it.",
       "trap": "Holding the thing up without saying what it changes. A reveal with no stake is an advert.",
-      "match": "^\\s*(?:so,?\\s+)?(?:this|these|here) (?:is|are)\\s+(?:the\\s+)?(?:new|my new)\\b|^\\s*(?:so,?\\s+)?this (?:new|tiny|little)\\b|^\\s*this \\w+ has (?:the|a)\\b"
+      "match": "^\\s*(?:so,?\\s+)?(?:this|these|here) (?:is|are)\\s+(?:the\\s+)?(?:new|my new)\\b|^\\s*(?:so,?\\s+)?this (?:new|tiny|little)\\b|^\\s*this \\w+ has (?:the|a)\\b",
+      "match_pt": "^\\s*(?:ent[ãa]o,?\\s+)?(?:esse|essa|este|esta|isso|esses|essas|aqui) (?:[ée]|s[ãa]o|est[áa])\\s+(?:o |a |os |as )?(?:nov[oa]s?|meu novo|minha nova)\\b|^\\s*(?:esse|essa) (?:\\w+ )?(?:novo|nova|pequeno|pequena)\\b"
     },
     {
       "id": 25,
       "name": "Someone Else's Result",
+      "name_pt": "Resultado de Outra Pessoa",
       "template": "There was one {person} who {outcome} in {time}.",
       "example": "There was one creator who grew a million subscribers in a single month.",
       "on_screen": "1M SUBS IN ONE MONTH",
       "best_for": "Proof when the user does not have their own number yet. Third-person is allowed if it is true.",
       "trap": "No name and no link. An anonymous miracle is a rumour.",
-      "match": "\\bthere (?:was|is) (?:one|a|this)\\b|\\b(?:one|a) (?:guy|girl|creator|student|founder|kid|client|friend) (?:i know |who |that )(?:\\w+ed|grew|made|built|went|took|got|hit)\\b|\\bwe had a new\\b"
+      "match": "\\bthere (?:was|is) (?:one|a|this)\\b|\\b(?:one|a) (?:guy|girl|creator|student|founder|kid|client|friend) (?:i know |who |that )(?:\\w+ed|grew|made|built|went|took|got|hit)\\b|\\bwe had a new\\b",
+      "match_pt": "\\b(?:tinha|tem|teve) (?:um|uma|esse|essa)\\s+\\w+\\s+que\\b|\\b(?:um|uma) (?:cara|menina|mina|criador|criadora|aluno|aluna|fundador|fundadora|cliente|amigo|amiga) (?:que|meu|minha)\\b"
     },
     {
       "id": 26,
       "name": "The Superlative",
+      "name_pt": "O Superlativo",
       "template": "The {fastest / biggest / only} {thing} is {the answer}.",
       "example": "The fastest way to get confident is to build evidence you cannot argue with.",
       "on_screen": "THE FASTEST WAY",
       "best_for": "One-claim videos with no story attached. It is the most common shape in the wild and the easiest to write badly.",
       "trap": "A superlative with a soft answer. If the second half is 'consistency', you have said nothing and the comments will tell you.",
-      "match": "^\\s*(?:the\\s+)?(?:fastest|quickest|best|worst|biggest|greatest|easiest|hardest|only|number one|#1|most important)\\s+\\w+|\\bthe (?:fastest|best|worst|biggest|greatest|only) way to\\b"
+      "match": "^\\s*(?:the\\s+)?(?:fastest|quickest|best|worst|biggest|greatest|easiest|hardest|only|number one|#1|most important)\\s+\\w+|\\bthe (?:fastest|best|worst|biggest|greatest|only) way to\\b",
+      "match_pt": "^\\s*(?:o |a |os |as )?(?:jeito|forma|maneira) mais (?:r[áa]pid[oa]|f[áa]cil|barat[oa])\\b|^\\s*(?:o|a)\\s+(?:melhor|pior|maior|[úu]nic[oa]|mais important[e])\\s+\\w+|\\b(?:o|a) (?:melhor|pior|[úu]nic[oa]) (?:jeito|forma|maneira) de\\b"
     }
   ],
   "classify_order": [
