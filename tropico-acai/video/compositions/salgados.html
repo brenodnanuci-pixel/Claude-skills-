@@ -1,0 +1,67 @@
+<template>
+  <style>
+@font-face{font-family:'Anton';src:url('assets/fonts/anton.woff2') format('woff2');}
+@font-face{font-family:'ISerif';font-style:italic;src:url('assets/fonts/iserif-italic.woff2') format('woff2');}
+@font-face{font-family:'Space Mono';font-weight:400;src:url('assets/fonts/spacemono.woff2') format('woff2');}
+@font-face{font-family:'Space Mono';font-weight:700;src:url('assets/fonts/spacemono-bold.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-weight:400;src:url('assets/fonts/inter.woff2') format('woff2');}
+@font-face{font-family:'Inter';font-weight:700;src:url('assets/fonts/inter-bold.woff2') format('woff2');}
+
+#root{position:absolute;inset:0;color:#1A1614;font-family:'Space Mono',monospace;}
+.hdr{position:absolute;left:120px;top:296px;font:700 21px 'Space Mono';letter-spacing:.08em;color:#1A1614;opacity:.8}
+.foot{position:absolute;left:120px;right:192px;top:1232px;border-top:1.5px solid rgba(26,22,20,.35);padding-top:8px;font:400 16px 'Space Mono';letter-spacing:.06em;color:rgba(26,22,20,.55)}
+.sec{position:absolute;left:120px;top:342px;font:700 22px 'Space Mono';letter-spacing:.1em;color:#4B1F5E}
+.title{position:absolute;left:116px;font-family:'Anton';font-size:156px;line-height:.92;letter-spacing:-.01em;text-transform:uppercase;color:#1A1614}
+.kick{position:absolute;font-family:'ISerif';font-style:italic;font-size:62px;line-height:1.05;color:#1A1614}
+.card{position:absolute;background:#fff;padding:14px 14px 46px;box-shadow:0 18px 40px rgba(0,0,0,.28)}
+.card .media{position:relative;display:block;width:100%;overflow:hidden}
+.card .media video,.card .media img{display:block;width:100%;height:100%;object-fit:cover}
+.card .cap{position:absolute;left:16px;bottom:12px;font:400 15px 'Space Mono';color:#555;letter-spacing:.05em}
+.tape{position:absolute;width:150px;height:44px;background:rgba(243,233,200,.78);box-shadow:0 1px 3px rgba(0,0,0,.12)}
+.chips{position:absolute;display:flex;flex-direction:column;gap:14px;align-items:flex-start}
+.chip{border:3px solid #1A1614;border-radius:40px;padding:8px 20px;font:700 21px 'Space Mono';letter-spacing:.04em;text-transform:uppercase;background:#ECE3D3}
+.chip.on{background:#1A1614;color:#F6EEDF}
+.full{position:absolute;left:0;top:0;width:1080px;height:1920px;object-fit:cover}
+.big{position:absolute;left:0;right:0;text-align:center;font-family:'Anton';font-size:215px;line-height:.9;color:#fff;text-shadow:0 8px 40px rgba(0,0,0,.55),0 2px 6px rgba(0,0,0,.5)}
+svg.mark{position:absolute;overflow:visible}
+svg.mark path{fill:none;stroke:#F2B705;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
+</style>
+  <div id="root" data-composition-id="salgados" data-width="1080" data-height="1920" data-layout-allow-overlap>
+<div class="hdr" data-layout-ignore>● TRÓPICO AÇAÍ · FIG. 06</div>
+<div class="foot" data-layout-ignore>FIG. 06 — LANCHONETES · PADARIAS · VITRINES</div>
+<div id="salgados-sec" class="sec">03 / SALGADOS — VITRINE</div>
+<div id="salgados-title" class="title" style="top:388px;font-size:156px">VITRINE<br>CHEIA.</div>
+<div id="salgados-card" class="card" style="left:132px;top:720px;width:400px;height:500px">
+  <div class="media" style="height:440px"><video id="salgados-card-m" class="clip" src="assets/footage/f_frito.mp4" muted playsinline data-start="0" data-duration="3.55" data-media-start="0"></video></div>
+  <div class="cap" data-layout-ignore>AMOSTRA 04 — SALGADOS</div>
+  <div class="tape" style="left:-44px;top:-14px;transform:rotate(-38deg)"></div>
+  <div class="tape" style="right:-44px;top:-14px;transform:rotate(36deg)"></div>
+</div>
+<div id="salgados-chips" class="chips" style="left:575px;top:790px"><div class="chip">COXINHA</div><div class="chip">ESFIHA</div><div class="chip">PÃO DE QUEIJO</div><div class="chip on">PACOTE C/ 10</div></div>
+<div id="salgados-order" style="position:absolute;left:560px;top:1080px;width:330px;background:#fff;border-radius:18px;padding:16px 18px;box-shadow:0 12px 30px rgba(0,0,0,.2);font-family:Inter">
+  <div style="display:flex;gap:10px;align-items:center"><span style="background:#2E9E5B;color:#fff;font:700 13px Inter;padding:3px 8px;border-radius:6px">NOVO PEDIDO</span><span style="font:400 14px Inter;color:#777">agora</span></div>
+  <div style="font:700 22px Inter;margin-top:8px">Lanchonete · Centro</div>
+  <div style="font:400 18px Inter;color:#444">5 pct coxinha · 1 balde pão de queijo</div>
+  <div style="font:700 15px Inter;color:#2E9E5B;margin-top:6px">✓ entrega rápida em Ubatuba</div>
+</div>
+<video id="salgados-ins" class="clip full" src="assets/footage/f_batata.mp4" muted playsinline data-start="3.55" data-duration="1.05" data-media-start="2.0" style="z-index:20"></video>
+
+  </div>
+  <script>
+    const tl = gsap.timeline({ paused: true });
+    const draw = (sel, at, d = 0.5) => { tl.set(sel, { opacity: 0 }, 0); tl.set(sel, { opacity: 1 }, at); tl.fromTo(sel, { strokeDashoffset: 1 }, { strokeDashoffset: 0, duration: d, ease: "power2.inOut", immediateRender: false }, at); };
+    const rise = (sel, at, d = 0.38) => tl.fromTo(sel, { opacity: 0, y: 40, filter: "blur(8px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: d, ease: "power3.out" }, at);
+    const slap = (sel, at, rot) => tl.fromTo(sel, { opacity: 0, scale: 0.9, rotation: rot + 7 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.42, ease: "back.out(1.5)" }, at);
+    const pop = (sel, at, st = 0.09) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)", stagger: st }, at);
+    const kb = (sel, at, d, s0 = 1.0, s1 = 1.14) => tl.fromTo(sel, { scale: s0 }, { scale: s1, duration: d, ease: "none" }, at);
+    tl.set({}, {}, 4.6);
+
+    rise("#salgados-sec", 0.0, 0.3);
+    rise("#salgados-title", 0.08);
+    slap("#salgados-card", 0.3, -2.5);
+    pop("#salgados-chips .chip", 0.9, 0.16);
+    slap("#salgados-order", 1.7, 2);
+
+    window.__timelines["salgados"] = tl;
+  </script>
+</template>

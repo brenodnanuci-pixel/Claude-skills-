@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="assets/lib/gsap.min.js"></script>
+    <style>
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { margin: 0; width: 1080px; height: 1920px; overflow: hidden; background: #ECE3D3; }
+      #root { position: relative; width: 1080px; height: 1920px; }
+      #paper { position: absolute; left: 0; top: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="43.7" data-width="1080" data-height="1920">
+      <img id="paper" class="clip" src="assets/img/paper.jpg" data-start="0" data-duration="43.7" data-track-index="0" />
+      <div id="gancho" data-composition-id="gancho" data-composition-src="compositions/gancho.html" data-start="0.0" data-duration="5.4" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="copo" data-composition-id="copo" data-composition-src="compositions/copo.html" data-start="5.4" data-duration="2.0" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="foodporn" data-composition-id="foodporn" data-composition-src="compositions/foodporn.html" data-start="7.4" data-duration="4.4" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="distribuidora" data-composition-id="distribuidora" data-composition-src="compositions/distribuidora.html" data-start="11.8" data-duration="3.7" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="acai" data-composition-id="acai" data-composition-src="compositions/acai.html" data-start="15.5" data-duration="4.6" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="polpas" data-composition-id="polpas" data-composition-src="compositions/polpas.html" data-start="20.1" data-duration="4.5" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="salgados" data-composition-id="salgados" data-composition-src="compositions/salgados.html" data-start="24.6" data-duration="4.6" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="cozinha" data-composition-id="cozinha" data-composition-src="compositions/cozinha.html" data-start="29.2" data-duration="4.5" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="tigela" data-composition-id="tigela" data-composition-src="compositions/tigela.html" data-start="33.7" data-duration="5.2" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <div id="fim" data-composition-id="fim" data-composition-src="compositions/fim.html" data-start="38.9" data-duration="4.8" data-track-index="1" data-width="1080" data-height="1920" style="z-index:2"></div>
+      <audio id="bgm" class="clip" src="sons/trilha_corte.wav" data-start="0" data-duration="43.7" data-track-index="6" data-volume="0.55" data-fade-in="0.3" data-fade-out="1.5"></audio>
+      <audio id="sfx0" class="clip" src="sons/whoosh2.mp3" data-start="5.28" data-duration="0.84" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="sfx1" class="clip" src="sons/whoosh.mp3" data-start="7.28" data-duration="0.522449" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="sfx2" class="clip" src="sons/whoosh2.mp3" data-start="11.68" data-duration="0.84" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="sfx3" class="clip" src="sons/whoosh.mp3" data-start="15.38" data-duration="0.522449" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="sfx4" class="clip" src="sons/whoosh2.mp3" data-start="19.98" data-duration="0.84" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="sfx5" class="clip" src="sons/whoosh.mp3" data-start="24.48" data-duration="0.522449" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="sfx6" class="clip" src="sons/whoosh2.mp3" data-start="29.08" data-duration="0.84" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="sfx7" class="clip" src="sons/whoosh.mp3" data-start="33.58" data-duration="0.522449" data-track-index="7" data-volume="0.3"></audio>
+      <audio id="sfx8" class="clip" src="sons/impacto.mp3" data-start="38.9" data-duration="2.66449" data-track-index="7" data-volume="0.35"></audio>
+      <audio id="sfx9" class="clip" src="sons/pop.mp3" data-start="16.4" data-duration="0.522449" data-track-index="7" data-volume="0.25"></audio>
+      <audio id="sfx10" class="clip" src="sons/pop.mp3" data-start="21.0" data-duration="0.522449" data-track-index="7" data-volume="0.25"></audio>
+      <audio id="sfx11" class="clip" src="sons/pop.mp3" data-start="25.5" data-duration="0.522449" data-track-index="7" data-volume="0.25"></audio>
+      <audio id="sfx12" class="clip" src="sons/pop.mp3" data-start="30.1" data-duration="0.522449" data-track-index="7" data-volume="0.25"></audio>
+      <audio id="sfx13" class="clip" src="sons/pop.mp3" data-start="2.8" data-duration="0.522449" data-track-index="7" data-volume="0.25"></audio>
+      <audio id="sfx14" class="clip" src="sons/pop.mp3" data-start="34.65" data-duration="0.522449" data-track-index="7" data-volume="0.25"></audio>
+    </div>
+    <script>
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = gsap.timeline({ paused: true });
+    </script>
+  </body>
+</html>

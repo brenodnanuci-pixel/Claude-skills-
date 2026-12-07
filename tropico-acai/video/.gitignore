@@ -1,0 +1,4 @@
+.hyperframes/
+# Pexels footage (96 MB): re-download from IDs in sons/creditos.txt
+assets/footage/
+node_modules/
