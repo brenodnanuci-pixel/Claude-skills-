@@ -39,7 +39,7 @@ svg.mark path{fill:none;stroke:#F2B705;stroke-width:9;stroke-linecap:round;strok
 </div>
 <div id="acai-chips" class="chips" style="left:575px;top:790px"><div class="chip">COPO 400 ML</div><div class="chip">POTE 1 L · 2 L</div><div class="chip on">BALDE 5 L · 10 L</div></div>
 <div id="acai-seal" style="position:absolute;left:690px;top:540px;width:190px;height:190px;border-radius:50%;border:5px solid #F2B705;color:#B27F00;display:flex;align-items:center;justify-content:center;text-align:center;font:400 28px Anton;line-height:1.02">NATURAL<br>BANANA<br>MORANGO</div>
-<div id="acai-ins" class="clip" data-start="3.55" data-duration="1.05" style="position:absolute;inset:0;overflow:hidden;z-index:20"><img id="acai-ins-i" class="full" src="assets/img/p_7936986.jpg"></div>
+<div id="acai-ins" class="clip" data-start="4.34" data-duration="1.05" style="position:absolute;inset:0;overflow:hidden;z-index:20"><img id="acai-ins-i" class="full" src="assets/img/p_7936986.jpg"></div>
 
   </div>
   <script>
@@ -49,14 +49,14 @@ svg.mark path{fill:none;stroke:#F2B705;stroke-width:9;stroke-linecap:round;strok
     const slap = (sel, at, rot) => tl.fromTo(sel, { opacity: 0, scale: 0.9, rotation: rot + 7 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.42, ease: "back.out(1.5)" }, at);
     const pop = (sel, at, st = 0.09) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)", stagger: st }, at);
     const kb = (sel, at, d, s0 = 1.0, s1 = 1.14) => tl.fromTo(sel, { scale: s0 }, { scale: s1, duration: d, ease: "none" }, at);
-    tl.set({}, {}, 4.6);
+    tl.set({}, {}, 5.39);
 
     rise("#acai-sec", 0.0, 0.3);
     rise("#acai-title", 0.08);
     slap("#acai-card", 0.3, -2.5);
     pop("#acai-chips .chip", 0.9, 0.16);
-    kb("#acai-card-m", 0, 3.55, 1.0, 1.12);
-    kb("#acai-ins-i", 3.55, 1.05, 1.1, 1.22);
+    kb("#acai-card-m", 0, 4.34, 1.0, 1.12);
+    kb("#acai-ins-i", 4.34, 1.05, 1.1, 1.22);
     slap("#acai-seal", 1.6, -12);
 
     window.__timelines["acai"] = tl;

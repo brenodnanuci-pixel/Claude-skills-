@@ -40,10 +40,10 @@ svg.mark path{fill:none;stroke:#F2B705;stroke-width:9;stroke-linecap:round;strok
     const slap = (sel, at, rot) => tl.fromTo(sel, { opacity: 0, scale: 0.9, rotation: rot + 7 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.42, ease: "back.out(1.5)" }, at);
     const pop = (sel, at, st = 0.09) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)", stagger: st }, at);
     const kb = (sel, at, d, s0 = 1.0, s1 = 1.14) => tl.fromTo(sel, { scale: s0 }, { scale: s1, duration: d, ease: "none" }, at);
-    tl.set({}, {}, 2.0);
+    tl.set({}, {}, 2.09);
 
     rise("#p-title", 0.0, 0.32);
-    draw("#p-x path", 1.25, 0.3);
+    draw("#p-x path", 1.34, 0.3);
 
     window.__timelines["copo"] = tl;
   </script>

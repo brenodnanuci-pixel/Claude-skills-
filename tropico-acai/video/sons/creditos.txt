@@ -11,3 +11,6 @@ trilha_bossa.mp3 | Lounge Bossa Nova | ImATaco | licença: by 4.0 | https://free
 IMAGENS E VÍDEOS — Pexels (Licença Pexels: uso comercial livre, atribuição não obrigatória)
 Vídeos: https://www.pexels.com/video/{id}/ — 8802381, 7929045, 7931719, 5935119, 8676941, 8093560, 14065650, 2922562, 4131833, 5436163, 7656423
 Fotos:  https://www.pexels.com/photo/{id}/ — 14167805, 37789425, 7671668, 8805084, 7936986, 15048305, 25856933, 6823362, 6637835, 17597421
+
+NARRAÇÃO
+voz/narracao_full.mp3 (e cortes voz/*.wav) — ElevenLabs, voz "Daniel Mercer - Velvet FM & Corporate" (voz de biblioteca), modelo eleven_v4, gerada na conta do usuário. Uso comercial conforme o plano ElevenLabs da conta.

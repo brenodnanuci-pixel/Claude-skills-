@@ -34,7 +34,7 @@ svg.mark path{fill:none;stroke:#F2B705;stroke-width:9;stroke-linecap:round;strok
 <div id="g-title" class="title" style="top:555px;font-size:158px;line-height:1">TRÓPICO<br>AÇAÍ.</div>
 <svg id="g-circle" class="mark" style="left:70px;top:700px;width:470px;height:200px" viewBox="0 0 100 60" preserveAspectRatio="none"><path pathLength="1" stroke-dasharray="1" d="M58 4 C 26 1, 3 12, 4 30 C 5 49, 34 58, 60 56 C 86 54, 98 42, 96 27 C 94 12, 74 3, 44 6"/></svg>
 <div id="g-card" class="card" style="left:150px;top:895px;width:360px;height:360px">
-  <div class="media" style="height:300px"><video id="g-card-m" class="clip" src="assets/footage/f_hook.mp4" muted playsinline data-start="0" data-duration="5.4" data-media-start="0"></video></div>
+  <div class="media" style="height:300px"><video id="g-card-m" class="clip" src="assets/footage/f_hook.mp4" muted playsinline data-start="0" data-duration="7.17" data-media-start="0"></video></div>
   <div class="cap" data-layout-ignore>AMOSTRA 01 — AÇAÍ NA TIGELA</div>
   <div class="tape" style="left:-44px;top:-14px;transform:rotate(-38deg)"></div>
   <div class="tape" style="right:-44px;top:-14px;transform:rotate(36deg)"></div>
@@ -50,7 +50,7 @@ svg.mark path{fill:none;stroke:#F2B705;stroke-width:9;stroke-linecap:round;strok
     const slap = (sel, at, rot) => tl.fromTo(sel, { opacity: 0, scale: 0.9, rotation: rot + 7 }, { opacity: 1, scale: 1, rotation: rot, duration: 0.42, ease: "back.out(1.5)" }, at);
     const pop = (sel, at, st = 0.09) => tl.fromTo(sel, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.28, ease: "back.out(2)", stagger: st }, at);
     const kb = (sel, at, d, s0 = 1.0, s1 = 1.14) => tl.fromTo(sel, { scale: s0 }, { scale: s1, duration: d, ease: "none" }, at);
-    tl.set({}, {}, 5.4);
+    tl.set({}, {}, 7.17);
 
     tl.fromTo("#g-tag", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.1);
     rise("#g-kick", 0.1, 0.35);
@@ -58,7 +58,7 @@ svg.mark path{fill:none;stroke:#F2B705;stroke-width:9;stroke-linecap:round;strok
     draw("#g-circle path", 1.6, 0.55);
     slap("#g-card", 0.3, -3);
     draw("#g-arrow path", 2.4, 0.45);
-    slap("#g-stamp", 2.8, -6);
+    slap("#g-stamp", 3.5, -6);
 
     window.__timelines["gancho"] = tl;
   </script>

@@ -1,5 +1,5 @@
 # Gera index.html + compositions/*.html (estilo "Armazém Miolo", adaptado ao Trópico Açaí).
-# Sem narração: o tempo de cada cena vem de DUR. Rode de novo após mudar algo: python3 build.py
+# Com narração: cada cena dura o que sua fala pede (mínimo em BASE). Rode de novo após mudar algo: python3 build.py
 import json, subprocess, os, pathlib, math
 
 ROOT = pathlib.Path(__file__).parent
@@ -9,8 +9,21 @@ def dur(p):
     return float(subprocess.check_output(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", p]).decode().strip())
 
 # ---- linha do tempo (segundos por cena) -------------------------------------
-DUR = [("gancho", 5.4), ("copo", 2.0), ("foodporn", 4.4), ("distribuidora", 3.7), ("acai", 4.6),
-       ("polpas", 4.5), ("salgados", 4.6), ("cozinha", 4.5), ("tigela", 5.2), ("fim", 4.8)]
+# Narração: uma tomada do ElevenLabs (sons/voz/narracao_full.mp3), cortada por cena.
+# VCUT = início de cada fala (s) no arquivo, tirado dos timestamps de palavra.
+VCUT = [0.0, 6.62, 8.16, 11.16, 14.88, 19.72, 22.06, 24.26, 27.38, 32.02, 35.24]
+V_LEAD = 0.2  # a fala entra 0.2 s depois do corte da cena
+BASE = [("gancho", 5.4), ("copo", 2.0), ("foodporn", 4.4), ("distribuidora", 3.7), ("acai", 4.6),
+        ("polpas", 4.5), ("salgados", 4.6), ("cozinha", 4.5), ("tigela", 5.2), ("fim", 4.8)]
+(ROOT / "sons/voz").mkdir(exist_ok=True)
+VLEN, DUR = {}, []
+for i, (sid, d) in enumerate(BASE):
+    a, b = VCUT[i], VCUT[i + 1]
+    out = f"sons/voz/{sid}.wav"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-ss", str(a), "-to", str(b), "-i", "sons/voz/narracao_full.mp3",
+                    "-af", "afade=t=in:d=0.02,areverse,afade=t=in:d=0.04,areverse", out], check=True)
+    VLEN[sid] = dur(out)
+    DUR.append((sid, round(max(d, V_LEAD + VLEN[sid] + 0.35), 2)))
 scenes, t = [], 0.0
 for sid, d in DUR:
     scenes.append((sid, round(t, 3), round(t + d, 3)))
@@ -119,7 +132,7 @@ js = f"""
     draw("#g-circle path", 1.6, 0.55);
     slap("#g-card", 0.3, -3);
     draw("#g-arrow path", 2.4, 0.45);
-    slap("#g-stamp", 2.8, -6);
+    slap("#g-stamp", 3.5, -6);
 """
 files["gancho"] = scene("gancho", D, body, js)
 
@@ -137,7 +150,7 @@ files["copo"] = scene("copo", D, body, js)
 
 # ---------------------------------------------------------------- 3 FOODPORN (cremoso / gelado / crocante)
 D = D_OF["foodporn"]
-a, b, c, c2 = 0, 1.25, 2.4, 3.6
+a, b, c, c2 = 0, 1.45, 2.25, 3.5
 body = f"""{full("fp-v1", "f_cremoso", a, b - a, 2.0)}
 {full("fp-v2", "p_15048305", b, round(c - b, 3))}
 {full("fp-v3", "p_14167805", c, round(c2 - c, 3))}
@@ -308,7 +321,10 @@ for k, (sid, a, b) in enumerate(scenes[1:], 1):
     sfx.append(("impacto", a, 0.35) if sid == "fim" else (takes[k % 2], max(0, a - 0.12), 0.3))
 for sid in ("acai", "polpas", "salgados", "cozinha"):
     sfx.append(("pop", start[sid] + 0.9, 0.25))
-sfx += [("pop", start["gancho"] + 2.8, 0.25), ("pop", start["tigela"] + 0.95, 0.25)]
+sfx += [("pop", start["gancho"] + 3.5, 0.25), ("pop", start["tigela"] + 0.95, 0.25)]
+voice_html = "\n".join(
+    f'      <audio id="voz-{sid}" class="clip" src="sons/voz/{sid}.wav" data-start="{round(a + V_LEAD, 3)}" data-duration="{VLEN[sid]}" data-track-index="8" data-volume="1"></audio>'
+    for sid, a, _ in scenes)
 sfx_html = "\n".join(
     f'      <audio id="sfx{j}" class="clip" src="sons/{f}.mp3" data-start="{round(st,3)}" data-duration="{dur(f"sons/{f}.mp3")}" data-track-index="7" data-volume="{vol}"></audio>'
     for j, (f, st, vol) in enumerate(sfx))
@@ -332,6 +348,7 @@ index = f"""<!doctype html>
 {hosts}
       <audio id="bgm" class="clip" src="sons/trilha_corte.wav" data-start="0" data-duration="{TOTAL}" data-track-index="6" data-volume="BGM_VOL" data-fade-in="0.3" data-fade-out="1.5"></audio>
 {sfx_html}
+{voice_html}
     </div>
     <script>
       window.__timelines = window.__timelines || {{}};
@@ -340,7 +357,7 @@ index = f"""<!doctype html>
   </body>
 </html>
 """
-BGM_VOL = 0.55
+BGM_VOL = 0.12  # trilha por baixo da voz
 (ROOT / "index.html").write_text(index.replace("BGM_VOL", str(BGM_VOL)), encoding="utf-8")
 json.dump({"total": TOTAL, "scenes": scenes}, open("timing.json", "w"), indent=1)
 assert abs(TOTAL - sum(d for _, d in DUR)) < 0.01

@@ -27,10 +27,10 @@ svg.mark{position:absolute;overflow:visible}
 svg.mark path{fill:none;stroke:#F2B705;stroke-width:9;stroke-linecap:round;stroke-linejoin:round}
 </style>
   <div id="root" data-composition-id="foodporn" data-width="1080" data-height="1920" data-layout-allow-overlap>
-<video id="fp-v1" class="clip full" src="assets/footage/f_cremoso.mp4" muted playsinline data-start="0" data-duration="1.25" data-media-start="2.0" style="z-index:20"></video>
-<div id="fp-v2" class="clip" data-start="1.25" data-duration="1.15" style="position:absolute;inset:0;overflow:hidden;z-index:20"><img id="fp-v2-i" class="full" src="assets/img/p_15048305.jpg"></div>
-<div id="fp-v3" class="clip" data-start="2.4" data-duration="1.2" style="position:absolute;inset:0;overflow:hidden;z-index:20"><img id="fp-v3-i" class="full" src="assets/img/p_14167805.jpg"></div>
-<video id="fp-v4" class="clip full" src="assets/footage/f_bowl.mp4" muted playsinline data-start="3.6" data-duration="0.8" data-media-start="1.0" style="z-index:20"></video>
+<video id="fp-v1" class="clip full" src="assets/footage/f_cremoso.mp4" muted playsinline data-start="0" data-duration="1.45" data-media-start="2.0" style="z-index:20"></video>
+<div id="fp-v2" class="clip" data-start="1.45" data-duration="0.8" style="position:absolute;inset:0;overflow:hidden;z-index:20"><img id="fp-v2-i" class="full" src="assets/img/p_15048305.jpg"></div>
+<div id="fp-v3" class="clip" data-start="2.25" data-duration="1.25" style="position:absolute;inset:0;overflow:hidden;z-index:20"><img id="fp-v3-i" class="full" src="assets/img/p_14167805.jpg"></div>
+<video id="fp-v4" class="clip full" src="assets/footage/f_bowl.mp4" muted playsinline data-start="3.5" data-duration="0.9" data-media-start="1.0" style="z-index:20"></video>
 <div id="fp-w1" class="big" style="top:1010px;z-index:30;opacity:0">CREMOSO.</div>
 <div id="fp-w2" class="big" style="top:1010px;z-index:30;opacity:0">GELADO.</div>
 <div id="fp-w3" class="big" style="top:1010px;z-index:30;opacity:0">CROCANTE.</div>
@@ -50,11 +50,11 @@ svg.mark path{fill:none;stroke:#F2B705;stroke-width:9;stroke-linecap:round;strok
       tl.fromTo(sel, { opacity: 0, scale: 1.25 }, { opacity: 1, scale: 1, duration: 0.22, ease: "power4.out" }, at);
       tl.to(sel, { opacity: 0, duration: 0.01 }, out);
     };
-    word("#fp-w1", 0.3, 1.23);
-    word("#fp-w2", 1.37, 2.38);
-    word("#fp-w3", 2.52, 3.58);
-    kb("#fp-v2-i", 1.25, 1.15, 1.05, 1.2);
-    kb("#fp-v3-i", 2.4, 1.2, 1.25, 1.08);
+    word("#fp-w1", 0.3, 1.43);
+    word("#fp-w2", 1.5699999999999998, 2.23);
+    word("#fp-w3", 2.37, 3.48);
+    kb("#fp-v2-i", 1.45, 0.8, 1.05, 1.2);
+    kb("#fp-v3-i", 2.25, 1.25, 1.25, 1.08);
     tl.fromTo("#fp-lbl", { opacity: 0 }, { opacity: 1, duration: 0.2 }, 0.05);
 
     window.__timelines["foodporn"] = tl;
