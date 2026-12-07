@@ -57,7 +57,7 @@ EL = {
     'marca': '<div class="marca"></div>',
     # 1. gancho
     'b1_tit_a': ctr(1095, t('Um cantinho chamado', 58)),
-    'b1_tit_b': ctr(1165, t('São José do Norte', 92, 'var(--terra)')),
+    'b1_tit_b': ctr(1165, t('São José do Norte', 76, 'var(--terra)')),
     **{f'b1_chip{i}': linha(1300, B1, i, wrap=True) for i in range(4)},
     # 2. virada
     'b2_txt': ctr(1000, t('só que essa areia<br>tem titânio', 62, 'var(--creme)', SOMBRA)),
