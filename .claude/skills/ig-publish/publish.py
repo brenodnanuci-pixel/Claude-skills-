@@ -19,7 +19,7 @@ MAX_BYTES = 300 * 1024 * 1024  # Reels limit is 300 MB
 def load_env():
     env = STATE / ".env"
     if env.exists():
-        for line in env.read_text().splitlines():
+        for line in env.read_text(encoding="utf-8-sig").splitlines():
             if "=" in line and not line.lstrip().startswith("#"):
                 k, v = line.split("=", 1)
                 os.environ.setdefault(k.strip(), v.strip().strip('"'))
@@ -69,7 +69,7 @@ def main(argv=None):
     ap.add_argument("--confirm", action="store_true", help="publica de verdade")
     a = ap.parse_args(argv)
 
-    caption = a.caption_file.read_text().strip() if a.caption_file else a.caption
+    caption = a.caption_file.read_text(encoding="utf-8-sig").strip() if a.caption_file else a.caption
     if not a.video.is_file():
         sys.exit(f"Vídeo não encontrado: {a.video}")
     size = a.video.stat().st_size
@@ -103,7 +103,7 @@ def main(argv=None):
     print(f"Publicado: {link or mid}")
 
     STATE.mkdir(parents=True, exist_ok=True)
-    with open(STATE / "log.md", "a") as f:
+    with open(STATE / "log.md", "a", encoding="utf-8") as f:
         f.write(f"- {datetime.now():%Y-%m-%d %H:%M} REEL publicado {link or mid} | {caption.splitlines()[0] if caption else ''}\n")
 
 
