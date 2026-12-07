@@ -1,0 +1,8 @@
+Perguntei pra um editor quanto ele ganha.
+Quanto você cobra por vídeo?
+Resposta do editor, com o valor.
+E quantos vídeos por mês?
+Resposta do editor, com o número.
+O que te fez cobrar mais?
+Resposta do editor.
+Comenta EDITOR que eu mando como ele começou.
