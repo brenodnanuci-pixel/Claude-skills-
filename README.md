@@ -11,6 +11,14 @@ Claude Code session (cloud, desktop or mobile) opened with this repository.
 | `ponytail` (+ `ponytail-review`, `-audit`, `-debt`, `-gain`, `-help`) | "Lazy senior dev" mode: smallest change that solves the task; reviews and audits for over-engineering. Skills only, without the plugin's hooks | [DietrichGebert/ponytail](https://github.com/DietrichGebert/ponytail) | MIT |
 | `ig-reel`, `ig-viral`, `ig-caption`, `ig-carousel`, `ig-story`, `ig-profile`, `ig-plan`, `ig-human`, `ig-comment`, `ig-reply`, `ig-dm`, `ig-repurpose`, `ig-audit` | Instagram agent: Reel scripts with scored hooks and beat sheets, niche research, captions, carousels, stories, profile score, weekly plan, comments/replies/DMs, repurposing, audits, and a humanizer. Writes only, never posts | [Jakeschincariol/instagram-agent-skill](https://github.com/Jakeschincariol/instagram-agent-skill) | MIT |
 
+## Agents
+
+- `instagram` (`.claude/agents/instagram.md`): one agent that routes every
+  Instagram request to the right `ig-*` skill, chains them (viral → plan →
+  reel/carousel → caption), and runs every text through `ig-human`. Writes
+  only, never posts. Start a session as this agent with
+  `claude --agent instagram`, or ask Claude to "use the instagram agent".
+
 Each skill keeps its original license file in its folder. `seecut` is licensed
 for **noncommercial use only**.
 
