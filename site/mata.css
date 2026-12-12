@@ -47,7 +47,7 @@
 .project-lorenzi .cor-tag { background: var(--ipe); }
 
 /* Clientes sobre a estampa Saruê */
-.clients-list { background: url("assets/estampa-sarue.svg") 0 0/220px; }
+.clients-list { background: url("assets/ilus/estampa-sarue.webp") 0 0/260px; }
 .clients-list li { background: rgba(255,250,243,.88); }
 
 /* FAQ: + vira folha */
@@ -87,3 +87,24 @@
   .sarue-peek, .vagalume { animation: none; }
   .mata-layer { transform: none !important; }
 }
+
+/* Ilustrações do Gemini (assets/ilus) no lugar dos vetores provisórios */
+.mata-layer { height: auto; }
+.mata-layer.l1 { width: 280px; left: -150px; top: 60px; rotate: 0deg; opacity: 1; }
+.mata-layer.l2 { width: 220px; left: -60px; bottom: -30px; top: auto; rotate: 0deg; scale: 1 -1; opacity: .7; }
+.mata-layer.l3 { width: 290px; right: -60px; top: 80px; rotate: 0deg; scale: -1 1; }
+.sarue-peek { width: 120px; height: auto; top: -64px; }
+.service-symbol { width: 96px; height: 84px; }
+.service-symbol .bicho { width: 100%; height: 100%; object-fit: contain; }
+.bromelia { width: 38%; height: auto; }
+.vagalume { height: auto; }
+.serra { height: auto; aspect-ratio: 1800 / 256; object-fit: cover; }
+.sarue-sono { width: 140px; height: auto; top: -70px; }
+.sarue-aponta { display: block; width: 110px; margin: -10px auto 4px; }
+.whatsapp-float img { width: 40px; height: 40px; object-fit: contain; }
+.abertura img { width: 170px; animation: anda 1.6s ease-in-out both; }
+@media (max-width: 620px) {
+  .mata-layer.l1 { width: 170px; left: -60px; } .mata-layer.l3 { width: 160px; right: -60px; top: 40px; }
+  .sarue-peek { width: 90px; top: -48px; } .sarue-sono { width: 100px; top: -50px; }
+}
+@media (min-width: 621px) { .services .service-card .service-symbol { width: 190px; height: 170px; } }
