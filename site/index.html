@@ -16,10 +16,37 @@
   <link rel="icon" href="assets/sarue-simbolo.jfif">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="mata.css">
 </head>
 <body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+  <defs>
+    <!-- Costela-de-adão -->
+    <symbol id="m-monstera" viewBox="0 0 120 140"><path fill="currentColor" d="M60 136C58 110 57 96 52 84 34 92 14 86 6 70l20-4L4 54c2-14 12-24 26-28l10 16 2-26C52 8 66 4 78 8L74 34l14-20c12 6 20 18 22 32L88 52l24 4c-2 16-12 28-28 32-10 2-20 0-26-4 4 14 5 30 4 52z"/><path fill="none" stroke="var(--leaf-vein,rgba(255,255,255,.25))" stroke-width="1.4" d="M60 132C58 100 60 70 72 30"/></symbol>
+    <!-- Samambaia -->
+    <symbol id="m-fern" viewBox="0 0 60 160"><g fill="currentColor"><path d="M30 158C29 110 31 60 36 4" stroke="currentColor" stroke-width="2.4" fill="none"/><path d="M31 140c-12-2-22-8-26-16 12 0 21 5 26 12zm0-18c-12-3-20-10-24-18 11 1 20 7 24 14zm1-20c-11-3-18-10-21-17 10 1 18 7 21 14zm1-20C23 79 17 72 15 66c9 1 15 7 18 13zm1-19c-8-3-13-9-15-15 8 1 13 6 15 12zm1-18c-6-3-10-8-11-13 6 1 10 5 11 10zM31 136c11-4 19-11 22-19-11 1-19 7-22 15zm1-19c10-4 17-11 19-18-10 1-17 7-19 14zm1-20c9-4 15-10 17-17-9 1-15 7-17 13zm1-20c8-4 13-10 14-16-8 2-13 7-14 12zm1-19c6-3 10-8 11-14-6 2-10 6-11 11zm1-18c5-3 8-7 9-12-5 2-8 5-9 9z"/></g></symbol>
+    <!-- Bromélia -->
+    <symbol id="m-bromelia" viewBox="0 0 120 110"><g fill="currentColor"><path d="M60 108C40 96 14 92 2 70c20 4 38 14 52 30zM60 108C80 96 106 92 118 70c-20 4-38 14-52 30zM58 106C40 84 22 62 20 34c16 20 30 44 40 70zM62 106c18-22 36-44 38-72-16 20-30 44-40 70zM60 104C52 78 50 50 56 22c8 26 10 54 4 82z"/></g><g fill="var(--bromelia)"><path d="M60 86c-8-14-8-30 0-46 8 16 8 32 0 46z"/><path d="M52 74c-10-6-14-16-12-28 10 6 14 16 12 28zM68 74c10-6 14-16 12-28-10 6-14 16-12 28z"/></g></symbol>
+    <!-- Saruê (gambá-de-orelha-preta) -->
+    <symbol id="m-sarue" viewBox="0 0 160 90"><path fill="none" stroke="#3a2a22" stroke-width="5" stroke-linecap="round" d="M30 60C14 62 6 52 10 40c4-10 16-8 16 0 0 5-6 6-8 2"/><ellipse cx="72" cy="58" rx="42" ry="24" fill="#8d8178"/><ellipse cx="72" cy="64" rx="32" ry="15" fill="#b9aea3"/><path fill="#ece3d6" d="M104 44c18-6 38 2 50 14-8 6-22 8-36 6-10-2-16-10-14-20z"/><path fill="#2b2019" d="M108 46c6-10 16-10 20-4l-6 12z"/><circle cx="133" cy="52" r="3" fill="#1b1410"/><circle cx="154" cy="58" r="3.4" fill="#d58b8b"/><path fill="none" stroke="#2b2019" stroke-width="1.4" d="M120 50c4-2 9-2 12 0"/><g fill="#3a2a22"><rect x="44" y="74" width="9" height="12" rx="4"/><rect x="88" y="74" width="9" height="12" rx="4"/></g></symbol>
+    <!-- Saruê dormindo -->
+    <symbol id="m-sarue-sleep" viewBox="0 0 120 70"><path fill="none" stroke="#3a2a22" stroke-width="4" stroke-linecap="round" d="M14 40c-10 6-8 22 6 22"/><ellipse cx="60" cy="40" rx="44" ry="22" fill="#8d8178"/><path fill="#ece3d6" d="M78 30c14-4 30 4 34 14-12 6-30 4-38-4z"/><path fill="#2b2019" d="M82 30c4-8 12-8 15-3l-5 8z"/><path fill="none" stroke="#1b1410" stroke-width="1.6" stroke-linecap="round" d="M96 40c2 2 5 2 7 0"/><text x="104" y="18" font-size="12" fill="#a35330" font-family="Quicksand">z z</text></symbol>
+    <!-- Beija-flor -->
+    <symbol id="m-beija" viewBox="0 0 100 80"><path fill="currentColor" d="M30 44c10-14 30-18 42-10l26-8-24 14c-2 14-16 24-32 22L18 70l10-18C22 52 18 50 16 46z"/><path fill="var(--mata-clara)" d="M40 38C34 18 44 4 62 2 58 16 52 30 40 38z"/><circle cx="66" cy="38" r="2" fill="#fff"/></symbol>
+    <!-- Tucano-de-bico-verde -->
+    <symbol id="m-tucano" viewBox="0 0 110 90"><path fill="#1f1a16" d="M30 30c10-12 30-12 38 2 6 12 4 30-6 42l-8 14H40l2-12C26 70 20 46 30 30z"/><path fill="#f2e6c8" d="M50 26c10 0 18 6 18 16-6 6-16 6-22 0 0-8 2-14 4-16z"/><path fill="#b9cf4a" d="M66 28c18-4 34 2 42 14-16 2-30 2-42-2z"/><path fill="#e05a2b" d="M106 40l2 2c-12 2-26 2-40-2z"/><circle cx="62" cy="34" r="3" fill="#1f1a16"/><path fill="#c8324b" d="M44 66l10 2-2 6z"/></symbol>
+    <!-- Borboleta morpho -->
+    <symbol id="m-morpho" viewBox="0 0 100 80"><g fill="#2d6e9e"><path d="M48 40C34 10 6 4 4 22c-2 14 18 22 44 18z"/><path d="M52 40C66 10 94 4 96 22c2 14-18 22-44 18z"/><path d="M48 42C30 46 14 62 24 72c10 8 22-10 24-30zM52 42c18 4 34 20 24 30-10 8-22-10-24-30z"/></g><g fill="#7fc3e8" opacity=".7"><path d="M44 36C34 20 16 16 14 24c-1 8 14 13 30 12zM56 36c10-16 28-20 30-12 1 8-14 13-30 12z"/></g><rect x="48" y="24" width="4" height="40" rx="2" fill="#1f1a16"/></symbol>
+    <!-- Vaga-lume -->
+    <symbol id="m-vagalume" viewBox="0 0 80 80"><circle cx="40" cy="50" r="22" fill="#e8b23a" opacity=".25"/><circle cx="40" cy="50" r="12" fill="#e8b23a" opacity=".5"/><ellipse cx="40" cy="48" rx="7" ry="10" fill="#f6d26b"/><ellipse cx="40" cy="34" rx="6" ry="8" fill="#1f1a16"/><path fill="#5e7f45" opacity=".8" d="M34 34C22 24 20 14 28 14s10 10 8 20zm12 0c12-10 14-20 6-20s-10 10-8 20z"/></symbol>
+    <!-- Folha simples (separadores, FAQ) -->
+    <symbol id="m-folha" viewBox="0 0 24 24"><path fill="currentColor" d="M4 20C4 10 10 4 20 4c0 10-6 16-16 16z"/><path fill="none" stroke="rgba(255,255,255,.55)" stroke-width="1" d="M5 19L17 7"/></symbol>
+    <!-- Serra do Mar + mar -->
+    <symbol id="m-serra" viewBox="0 0 1200 160" preserveAspectRatio="none"><path fill="#2f4a37" d="M0 120L90 60l70 30 110-70 90 50 80-30 120 70 100-60 90 40 120-80 110 70 90-30 130 60V160H0z" opacity=".55"/><path fill="var(--mata)" d="M0 140l120-40 90 26 140-54 100 40 130-28 120 40 110-36 150 30 120-24 120 34V160H0z"/><path fill="var(--mar)" d="M0 150c100-8 200 8 300 0s200-8 300 0 200 8 300 0 200-8 300 0v10H0z"/></symbol>
+  </defs>
+</svg>
   <div class="noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Agência Saruê — início">
@@ -39,6 +66,7 @@
 
   <main>
     <section class="hero section" id="inicio">
+      <svg class="mata-layer l1" data-depth=".25" aria-hidden="true" viewBox="0 0 120 140"><use href="#m-monstera"/></svg><svg class="mata-layer l2" data-depth=".12" aria-hidden="true" viewBox="0 0 60 160"><use href="#m-fern"/></svg><svg class="mata-layer l3" data-depth=".3" data-side="r" aria-hidden="true" viewBox="0 0 120 140"><use href="#m-monstera"/></svg><svg class="mata-layer l4" data-depth=".15" data-side="r" aria-hidden="true" viewBox="0 0 60 160"><use href="#m-fern"/></svg>
       <div class="hero-copy reveal">
         <p class="eyebrow">Marketing de Narrativa.</p>
         <h1>Você não se lembra de nenhum <span class="headline-scribble">Reel<svg viewBox="0 0 160 78" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M147 18C127 2 77 2 41 8C11 13 1 31 8 49C15 68 55 75 96 69C133 65 156 49 153 32C150 16 114 8 81 9C49 9 16 19 9 34"/><path d="M28 12C70-2 126 6 148 26C166 46 133 67 101 72C71 77 29 67 15 54" opacity=".65"/></svg></span> que assistiu ontem, <em>mas lembra das boas histórias que te contaram lá na <mark class="headline-highlight">infância</mark></em></h1>
@@ -50,6 +78,7 @@
       </div>
 
       <article class="hero-studio hero-case reveal" aria-labelledby="arua-case-title">
+        <svg class="sarue-peek" aria-hidden="true" viewBox="0 0 160 90"><use href="#m-sarue"/></svg>
         <div class="studio-top"><i></i><i></i><i></i><span>CASE DA SARUÊ · POUSADA ARUÁ</span></div>
         <div class="arua-case-heading">
           <p class="preview-tag">INAUGURAÇÃO • PARATY, RJ</p>
@@ -89,7 +118,7 @@
     </section>
 
     <section class="ticker" aria-label="Especialidades">
-      <div><span>EDIÇÃO DE VÍDEO</span><i>✦</i><span>CAPTAÇÃO</span><i>✦</i><span>FOTOGRAFIA</span><i>✦</i><span>SOCIAL MEDIA</span><i>✦</i><span>DIREÇÃO CRIATIVA</span><i>✦</i><span>INTELIGÊNCIA ARTIFICIAL</span><i>✦</i></div>
+      <div><span>EDIÇÃO DE VÍDEO</span><i><svg class="ico" aria-hidden="true"><use href="#m-folha"/></svg></i><span>CAPTAÇÃO</span><i><svg class="ico" aria-hidden="true"><use href="#m-folha"/></svg></i><span>FOTOGRAFIA</span><i><svg class="ico" aria-hidden="true"><use href="#m-folha"/></svg></i><span>SOCIAL MEDIA</span><i><svg class="ico" aria-hidden="true"><use href="#m-folha"/></svg></i><span>DIREÇÃO CRIATIVA</span><i><svg class="ico" aria-hidden="true"><use href="#m-folha"/></svg></i><span>INTELIGÊNCIA ARTIFICIAL</span><i><svg class="ico" aria-hidden="true"><use href="#m-folha"/></svg></i></div>
     </section>
 
     <section class="section services" id="servicos">
@@ -99,10 +128,10 @@
         <p>Estratégia e execução no mesmo fluxo. Menos ruído, mais consistência e conteúdo pensado para o objetivo da sua marca.</p>
       </div>
       <div class="service-grid">
-        <article class="service-card featured reveal"><span class="card-number">01</span><div class="service-symbol">▶</div><p class="eyebrow">AUDIOVISUAL</p><h3>Vídeo & Edição</h3><p>Reels, campanhas, vídeos institucionais, YouTube, aulas e formatos verticais com ritmo, narrativa e acabamento.</p><ul><li>Edição e montagem</li><li>Captação e direção</li><li>Motion e sound design</li></ul></article>
-        <article class="service-card reveal"><span class="card-number">02</span><div class="service-symbol">◎</div><p class="eyebrow">PRESENÇA DIGITAL</p><h3>Conteúdo & Social</h3><p>Planejamento visual e conteúdo recorrente para marcas que precisam comunicar com clareza sem perder personalidade.</p><ul><li>Direção editorial</li><li>Criativos e carrosséis</li><li>Campanhas mensais</li></ul></article>
-        <article class="service-card reveal"><span class="card-number">03</span><div class="service-symbol">◫</div><p class="eyebrow">IMAGEM</p><h3>Fotografia</h3><p>Ensaios de marca, produto, hospedagem e experiências com olhar comercial e tratamento profissional.</p><ul><li>Captação presencial</li><li>Seleção e tratamento</li><li>Imagens para anúncios</li></ul></article>
-        <article class="service-card reveal"><span class="card-number">04</span><div class="service-symbol">✦</div><p class="eyebrow">NOVOS FLUXOS</p><h3>Criação com I.A.</h3><p>Inteligência artificial integrada à produção para explorar conceitos, acelerar etapas e ampliar possibilidades criativas.</p><ul><li>Conceitos visuais</li><li>Voz, imagem e vídeo</li><li>Workflows híbridos</li></ul></article>
+        <article class="service-card featured reveal"><span class="card-number">01</span><div class="service-symbol" title="beija-flor"><svg aria-hidden="true"><use href="#m-beija"/></svg></div><p class="eyebrow">AUDIOVISUAL</p><h3>Vídeo & Edição</h3><p>Reels, campanhas, vídeos institucionais, YouTube, aulas e formatos verticais com ritmo, narrativa e acabamento.</p><ul><li>Edição e montagem</li><li>Captação e direção</li><li>Motion e sound design</li></ul></article>
+        <article class="service-card reveal"><span class="card-number">02</span><div class="service-symbol" title="tucano"><svg aria-hidden="true"><use href="#m-tucano"/></svg></div><p class="eyebrow">PRESENÇA DIGITAL</p><h3>Conteúdo & Social</h3><p>Planejamento visual e conteúdo recorrente para marcas que precisam comunicar com clareza sem perder personalidade.</p><ul><li>Direção editorial</li><li>Criativos e carrosséis</li><li>Campanhas mensais</li></ul></article>
+        <article class="service-card reveal"><span class="card-number">03</span><div class="service-symbol" title="borboleta-azul"><svg aria-hidden="true"><use href="#m-morpho"/></svg></div><p class="eyebrow">IMAGEM</p><h3>Fotografia</h3><p>Ensaios de marca, produto, hospedagem e experiências com olhar comercial e tratamento profissional.</p><ul><li>Captação presencial</li><li>Seleção e tratamento</li><li>Imagens para anúncios</li></ul></article>
+        <article class="service-card reveal"><span class="card-number">04</span><div class="service-symbol" title="vaga-lume"><svg aria-hidden="true"><use href="#m-vagalume"/></svg></div><p class="eyebrow">NOVOS FLUXOS</p><h3>Criação com I.A.</h3><p>Inteligência artificial integrada à produção para explorar conceitos, acelerar etapas e ampliar possibilidades criativas.</p><ul><li>Conceitos visuais</li><li>Voz, imagem e vídeo</li><li>Workflows híbridos</li></ul></article>
       </div>
     </section>
 
@@ -110,7 +139,8 @@
       <div class="about-visual reveal">
         <div class="orbital orbital-one"></div><div class="orbital orbital-two"></div>
         <img class="about-logo" src="assets/agencia-sarue-logo.jpg" alt="Logomarca da Agência Saruê">
-        <span>UBATUBA • SP</span>
+        <svg class="bromelia b1" aria-hidden="true" viewBox="0 0 120 110"><use href="#m-bromelia"/></svg><svg class="bromelia b2" aria-hidden="true" viewBox="0 0 120 110"><use href="#m-bromelia"/></svg>
+        <span>UBATUBA • MATA ATLÂNTICA</span>
       </div>
       <div class="about-copy reveal">
         <p class="eyebrow">A AGÊNCIA SARUÊ</p>
@@ -124,9 +154,9 @@
     <section class="section portfolio" id="portfolio">
       <div class="portfolio-head reveal"><div><p class="eyebrow">TRABALHOS SELECIONADOS</p><h2>Ideias que<br><em>viram resultado.</em></h2></div><p>Projetos que unem narrativa, direção criativa e produção para fazer cada marca ocupar seu espaço.</p></div>
       <div class="portfolio-grid">
-        <article class="project-card project-arua reveal"><span>01</span><div class="project-content"><p>HOSPEDAGEM · PARATY, RJ</p><b>Pousada<br>Aruá</b><small>Estratégia, vídeo e lançamento</small><strong>+20 mil seguidores</strong></div><footer><strong>Case de lançamento</strong><small>Ver no início</small></footer></article>
-        <article class="project-card project-planteon reveal"><span>02</span><div class="project-content"><p>AGRO · CONTEÚDO RECORRENTE</p><b>PlanteON</b><small>Vídeos, cortes e capas para YouTube</small><strong>Conteúdo que ensina</strong></div><footer><strong>Audiovisual educacional</strong><small>Em produção</small></footer></article>
-        <article class="project-card project-lorenzi reveal"><span>03</span><div class="project-content"><p>HOSPEDAGEM · UBATUBA, SP</p><b>Vila<br>Lorenzi</b><small>Fotografia, conteúdo e presença digital</small><strong>Uma estadia para lembrar</strong></div><footer><strong>Conteúdo & social</strong><small>Em produção</small></footer></article>
+        <article class="project-card project-arua reveal"><i class="cor-tag" aria-hidden="true"></i><span>01</span><div class="project-content"><p>HOSPEDAGEM · PARATY, RJ</p><b>Pousada<br>Aruá</b><small>Estratégia, vídeo e lançamento</small><strong>+20 mil seguidores</strong></div><footer><strong>Case de lançamento</strong><small>Ver no início</small></footer></article>
+        <article class="project-card project-planteon reveal"><i class="cor-tag" aria-hidden="true"></i><span>02</span><div class="project-content"><p>AGRO · CONTEÚDO RECORRENTE</p><b>PlanteON</b><small>Vídeos, cortes e capas para YouTube</small><strong>Conteúdo que ensina</strong></div><footer><strong>Audiovisual educacional</strong><small>Em produção</small></footer></article>
+        <article class="project-card project-lorenzi reveal"><i class="cor-tag" aria-hidden="true"></i><span>03</span><div class="project-content"><p>HOSPEDAGEM · UBATUBA, SP</p><b>Vila<br>Lorenzi</b><small>Fotografia, conteúdo e presença digital</small><strong>Uma estadia para lembrar</strong></div><footer><strong>Conteúdo & social</strong><small>Em produção</small></footer></article>
       </div>
       <div class="portfolio-note">PORTFÓLIO VIVO <span></span> NOVOS TRABALHOS A CAMINHO</div>
     </section>
@@ -161,28 +191,33 @@
     <section class="section faq">
       <div class="section-heading reveal"><p class="eyebrow">PERGUNTAS FREQUENTES</p><h2>Antes de começar.</h2></div>
       <div class="faq-list reveal">
-        <details><summary>Vocês atendem marcas fora de Ubatuba?<span>+</span></summary><p>Sim. Projetos de edição, direção criativa, design e gestão de conteúdo podem acontecer remotamente. Para captações presenciais, avaliamos deslocamento e logística.</p></details>
-        <details><summary>Posso contratar apenas edição de vídeo?<span>+</span></summary><p>Sim. Podemos trabalhar com materiais enviados por você ou assumir também roteiro, captação, direção e acabamento, conforme a necessidade.</p></details>
-        <details><summary>Como funciona o orçamento?<span>+</span></summary><p>Depois de um primeiro alinhamento, definimos escopo, volume, prazos e nível de produção. Você recebe uma proposta clara antes do início.</p></details>
-        <details><summary>Vocês trabalham com projetos recorrentes?<span>+</span></summary><p>Sim. Atendemos tanto demandas pontuais quanto pacotes mensais de edição, conteúdo e gestão de presença digital.</p></details>
+        <details><summary>Vocês atendem marcas fora de Ubatuba?<span><svg class="ico" aria-hidden="true"><use href="#m-folha"/></svg></span></summary><p>Sim. Projetos de edição, direção criativa, design e gestão de conteúdo podem acontecer remotamente. Para captações presenciais, avaliamos deslocamento e logística.</p></details>
+        <details><summary>Posso contratar apenas edição de vídeo?<span><svg class="ico" aria-hidden="true"><use href="#m-folha"/></svg></span></summary><p>Sim. Podemos trabalhar com materiais enviados por você ou assumir também roteiro, captação, direção e acabamento, conforme a necessidade.</p></details>
+        <details><summary>Como funciona o orçamento?<span><svg class="ico" aria-hidden="true"><use href="#m-folha"/></svg></span></summary><p>Depois de um primeiro alinhamento, definimos escopo, volume, prazos e nível de produção. Você recebe uma proposta clara antes do início.</p></details>
+        <details><summary>Vocês trabalham com projetos recorrentes?<span><svg class="ico" aria-hidden="true"><use href="#m-folha"/></svg></span></summary><p>Sim. Atendemos tanto demandas pontuais quanto pacotes mensais de edição, conteúdo e gestão de presença digital.</p></details>
       </div>
     </section>
 
     <section class="section cta reveal">
-      <p class="eyebrow">TEM UMA IDEIA?</p>
-      <h2>Vamos transformar isso em<br><em>algo que as pessoas lembram.</em></h2>
-      <p>Conte um pouco sobre sua marca e receba uma direção inicial para o projeto.</p>
+      <svg class="vagalume" aria-hidden="true" viewBox="0 0 80 80"><use href="#m-vagalume"/></svg><svg class="vagalume" aria-hidden="true" viewBox="0 0 80 80"><use href="#m-vagalume"/></svg><svg class="vagalume" aria-hidden="true" viewBox="0 0 80 80"><use href="#m-vagalume"/></svg><svg class="vagalume" aria-hidden="true" viewBox="0 0 80 80"><use href="#m-vagalume"/></svg>
+      <p class="eyebrow">CHEGA MAIS</p>
+      <h2>Bora tirar sua história<br><em>da mata?</em></h2>
+      <p>Conte um pouco sobre sua marca e receba uma direção inicial para o projeto. Vem!</p>
       <a class="button button-light" href="https://wa.me/5512991152935?text=Olá%2C%20vim%20pelo%20site%20e%20quero%20contar%20uma%20ideia%20para%20a%20Agência%20Saruê." target="_blank" rel="noopener">Conversar no WhatsApp <span>↗</span></a>
     </section>
   </main>
 
+  <svg class="serra" aria-hidden="true" viewBox="0 0 1200 160" preserveAspectRatio="none"><use href="#m-serra"/></svg>
   <footer class="footer">
+    <svg class="sarue-sono" aria-hidden="true" viewBox="0 0 120 70"><use href="#m-sarue-sleep"/></svg>
     <div class="brand footer-brand"><img class="brand-mark" src="assets/sarue-simbolo.jfif" alt=""><span>AGÊNCIA <b>SARUÊ</b></span></div>
     <p>Estratégia, conteúdo e audiovisual<br>com identidade.</p>
     <div class="footer-links"><a href="https://instagram.com/agencia.sarue" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/5512991152935" target="_blank" rel="noopener">WhatsApp ↗</a><a href="#inicio">Voltar ao topo ↑</a></div>
+    <p class="footer-sono" data-recado>A gente responde rápido. O saruê é que é noturno.</p>
     <div class="footer-bottom"><span>© 2026 Agência Saruê</span><span>Ubatuba • São Paulo</span></div>
   </footer>
-  <a class="whatsapp-float" href="https://wa.me/5512991152935?text=Olá%2C%20vim%20pelo%20site%20da%20Agência%20Saruê." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">◔<span>Vamos conversar?</span></a>
+  <a class="whatsapp-float" href="https://wa.me/5512991152935?text=Olá%2C%20vim%20pelo%20site%20da%20Agência%20Saruê." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><svg aria-hidden="true" viewBox="0 0 160 90"><use href="#m-sarue"/></svg><span>Chega mais?</span></a>
   <script src="script.js"></script>
+  <script src="mata.js"></script>
 </body>
 </html>

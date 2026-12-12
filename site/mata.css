@@ -1,0 +1,89 @@
+/* Mata Atlântica: camada de identidade (ver docs/imersao/imersao-design-sarue.md) */
+:root {
+  --mata: #1f3b2c; --mata-clara: #5e7f45; --bromelia: #c8324b;
+  --ipe: #e8b23a; --mar: #2d6e7e; --rust: #b5603a; --ink: #2b1d14;
+}
+.hero h1, .section h2, .service-card h3, .steps h3, .portfolio-head h2, .cta h2 {
+  font-family: "Fraunces", Georgia, serif; font-weight: 600; letter-spacing: -.03em;
+}
+.hero h1 em, .section h2 em { font-style: italic; }
+.ico { width: 1em; height: 1em; display: inline-block; vertical-align: middle; }
+
+/* Hero: a mata abre ao rolar */
+.hero { overflow: visible; }
+.mata-layer { position: absolute; z-index: 0; pointer-events: none; color: var(--mata); will-change: transform; }
+.mata-layer.l1 { width: 220px; left: -110px; top: 90px; rotate: 28deg; color: var(--mata-clara); opacity: .85; }
+.mata-layer.l2 { width: 110px; left: -95px; bottom: 20px; opacity: .6; rotate: -12deg; }
+.mata-layer.l3 { width: 240px; right: -120px; top: 120px; rotate: -34deg; }
+.mata-layer.l4 { width: 150px; right: 10px; bottom: -40px; color: var(--mata-clara); }
+.hero-studio { z-index: 2; }
+.sarue-peek { position: absolute; z-index: 3; width: 120px; height: 68px; right: 40px; top: -52px; animation: peek 7s ease-in-out infinite; }
+@keyframes peek { 0%, 70%, 100% { transform: translateY(18px); } 78%, 92% { transform: translateY(0); } }
+
+/* Ticker vira cipó */
+.ticker { position: relative; background: #e7dcc6; }
+.ticker:before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: repeating-linear-gradient(90deg, var(--mata-clara) 0 14px, transparent 14px 18px); opacity: .5; }
+.ticker div { position: relative; }
+.ticker i { color: var(--mata-clara); font-size: 16px; }
+.ticker span { background: #e7dcc6; padding: 0 8px; position: relative; color: var(--ink); }
+
+/* Serviços com bicho-guia */
+.service-symbol { width: 74px; height: 60px; margin: 18px 0 40px; color: var(--mata); }
+.service-symbol svg { width: 100%; height: 100%; }
+.service-card:nth-child(1) .service-symbol { color: #2d6e7e; }
+
+/* Sobre: moldura de bromélias + serra */
+.about-visual { overflow: visible; }
+.bromelia { position: absolute; width: 34%; color: var(--mata-clara); z-index: 3; }
+.bromelia.b1 { left: -4%; bottom: 2%; rotate: -12deg; }
+.bromelia.b2 { right: -2%; bottom: 8%; rotate: 14deg; scale: -1 1; color: var(--mata); }
+.about-visual>span { bottom: 6%; z-index: 4; background: var(--bg); padding: 4px 10px; border-radius: 10px; color: var(--mata); font-weight: 700; }
+
+/* Portfólio: etiquetas de cor (ideia FARM) e print real do Aruá */
+.project-arua { background: linear-gradient(transparent 20%, rgba(20,15,11,.85)), url("assets/arua-reel.jpeg") center 20%/cover; }
+.cor-tag { position: absolute; z-index: 3; top: 20px; right: 20px; width: 18px; height: 18px; border-radius: 50%; box-shadow: 0 0 0 3px rgba(255,255,255,.7); }
+.project-arua .cor-tag { background: var(--mar); }
+.project-planteon .cor-tag { background: var(--mata-clara); }
+.project-lorenzi .cor-tag { background: var(--ipe); }
+
+/* Clientes sobre a estampa Saruê */
+.clients-list { background: url("assets/estampa-sarue.svg") 0 0/220px; }
+.clients-list li { background: rgba(255,250,243,.88); }
+
+/* FAQ: + vira folha */
+.faq summary span { width: 22px; height: 22px; color: var(--mata-clara); transition: transform .3s; }
+.faq details[open] summary span { transform: rotate(-90deg); color: var(--bromelia); }
+
+/* CTA noturno com vaga-lumes */
+.cta { background: radial-gradient(ellipse at 50% 120%, #2f5a3f, var(--mata) 60%); color: #f7f2e9; }
+.cta:before { opacity: .25; }
+.cta h2 em { color: var(--ipe); }
+.cta .eyebrow { color: var(--ipe); } .cta .eyebrow:before { background: var(--ipe); }
+.button-light { background: var(--ipe); border-color: var(--ipe); color: var(--ink); }
+.vagalume { position: absolute; width: 34px; height: 34px; animation: voa 9s ease-in-out infinite; opacity: .9; }
+.vagalume:nth-of-type(1) { left: 8%; top: 22%; }
+.vagalume:nth-of-type(2) { left: 84%; top: 18%; animation-delay: -3s; }
+.vagalume:nth-of-type(3) { left: 72%; top: 70%; animation-delay: -6s; width: 24px; }
+.vagalume:nth-of-type(4) { left: 16%; top: 74%; animation-delay: -2s; width: 22px; }
+@keyframes voa { 0%, 100% { transform: translate(0, 0); opacity: .3; } 50% { transform: translate(24px, -18px); opacity: 1; } }
+
+/* Rodapé: serra, mar e o saruê dormindo */
+.serra { display: block; width: 100%; height: 120px; margin-top: 40px; }
+.footer { position: relative; }
+.sarue-sono { position: absolute; width: 110px; height: 64px; right: 4%; top: -48px; }
+.footer-sono { grid-column: 1/-1; color: var(--muted); font-size: 13px; margin: 0; }
+
+/* Botão WhatsApp com o saruê */
+.whatsapp-float { padding: 6px 16px 6px 6px; }
+.whatsapp-float svg { width: 46px; height: 28px; }
+
+@media (max-width: 620px) {
+  .mata-layer.l1 { width: 140px; left: -80px; } .mata-layer.l3 { width: 150px; right: -90px; top: 40px; }
+  .mata-layer.l2, .mata-layer.l4 { display: none; }
+  .sarue-peek { width: 90px; right: 20px; top: -40px; }
+  .sarue-sono { width: 80px; top: -36px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .sarue-peek, .vagalume { animation: none; }
+  .mata-layer { transform: none !important; }
+}
