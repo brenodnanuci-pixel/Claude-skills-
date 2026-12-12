@@ -1,172 +1,188 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agência Saruê | Conteúdo que vira resultado</title>
-<meta name="description" content="Agência Saruê: estratégia de conteúdo, Reels, edição de vídeo e gestão de Instagram para marcas que querem ser lembradas.">
-<link rel="canonical" href="https://www.agenciasarue.com.br/">
-<meta property="og:title" content="Agência Saruê">
-<meta property="og:description" content="Estratégia de conteúdo, Reels e gestão de Instagram.">
-<meta property="og:url" content="https://www.agenciasarue.com.br/">
-<meta property="og:type" content="website">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Inter:wght@400;600&display=swap" rel="stylesheet">
-<style>
-  :root {
-    --bg: #15120f; --bg2: #1f1a16; --ink: #f6efe4; --muted: #b9ad9c;
-    --accent: #ff7a3d; --accent2: #ffc857; --line: #3a322b;
-    --radius: 18px; --max: 1120px;
-  }
-  * { box-sizing: border-box; margin: 0; }
-  html { scroll-behavior: smooth; }
-  body { background: var(--bg); color: var(--ink); font: 400 17px/1.6 Inter, system-ui, sans-serif; }
-  a { color: inherit; }
-  h1, h2, h3 { font-family: "Bricolage Grotesque", sans-serif; line-height: 1.05; letter-spacing: -0.02em; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-  .btn { display: inline-block; padding: 14px 26px; border-radius: 999px; background: var(--accent); color: #1a0f08;
-         font-weight: 600; text-decoration: none; transition: transform .15s, background .15s; }
-  .btn:hover, .btn:focus-visible { background: var(--accent2); transform: translateY(-2px); }
-  .btn.ghost { background: transparent; color: var(--ink); border: 1px solid var(--line); }
-  :focus-visible { outline: 3px solid var(--accent2); outline-offset: 3px; }
-
-  header { position: sticky; top: 0; z-index: 10; background: color-mix(in srgb, var(--bg) 85%, transparent);
-           backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
-  nav { display: flex; align-items: center; justify-content: space-between; height: 68px; }
-  .logo { font: 800 24px "Bricolage Grotesque", sans-serif; text-decoration: none; }
-  .logo span { color: var(--accent); }
-  nav ul { display: flex; gap: 28px; list-style: none; padding: 0; }
-  nav ul a { text-decoration: none; color: var(--muted); }
-  nav ul a:hover { color: var(--ink); }
-
-  .hero { padding: 110px 0 90px; }
-  .tag { display: inline-block; color: var(--accent2); font-weight: 600; letter-spacing: .08em; text-transform: uppercase; font-size: 13px; margin-bottom: 18px; }
-  .hero h1 { font-size: clamp(44px, 8vw, 96px); max-width: 14ch; }
-  .hero h1 em { font-style: normal; color: var(--accent); }
-  .hero p { color: var(--muted); font-size: 20px; max-width: 46ch; margin: 26px 0 36px; }
-  .hero .cta { display: flex; gap: 14px; flex-wrap: wrap; }
-
-  section { padding: 90px 0; border-top: 1px solid var(--line); }
-  section > .wrap > h2 { font-size: clamp(34px, 5vw, 56px); margin-bottom: 14px; }
-  .lead { color: var(--muted); max-width: 56ch; margin-bottom: 48px; }
-
-  .grid { display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
-  .card { background: var(--bg2); border: 1px solid var(--line); border-radius: var(--radius); padding: 30px; }
-  .card .n { font: 800 15px "Bricolage Grotesque", sans-serif; color: var(--accent); }
-  .card h3 { font-size: 24px; margin: 10px 0 10px; }
-  .card p { color: var(--muted); font-size: 16px; }
-
-  .steps { counter-reset: s; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); list-style: none; padding: 0; }
-  .steps li { counter-increment: s; border-left: 2px solid var(--accent); padding: 4px 0 4px 20px; }
-  .steps li::before { content: "0" counter(s); display: block; font: 800 34px "Bricolage Grotesque", sans-serif; color: var(--accent2); }
-  .steps strong { display: block; font-size: 19px; margin: 4px 0; }
-  .steps span { color: var(--muted); font-size: 16px; }
-
-  .about { display: grid; gap: 48px; grid-template-columns: 1.1fr 1fr; align-items: center; }
-  .about blockquote { font: 500 clamp(26px, 3.4vw, 38px)/1.2 "Bricolage Grotesque", sans-serif; }
-  .about blockquote b { color: var(--accent); font-weight: 800; }
-  .about p { color: var(--muted); margin-bottom: 14px; }
-
-  .contact { text-align: center; }
-  .contact h2 { margin: 0 auto 16px; max-width: 16ch; }
-  .contact .lead { margin: 0 auto 36px; }
-  .contact .cta { display: flex; gap: 14px; justify-content: center; flex-wrap: wrap; }
-
-  footer { border-top: 1px solid var(--line); padding: 30px 0; color: var(--muted); font-size: 14px; }
-  footer .wrap { display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
-
-  @media (max-width: 760px) {
-    nav ul { display: none; }
-    .about { grid-template-columns: 1fr; }
-    .hero { padding: 70px 0 60px; }
-    section { padding: 64px 0; }
-  }
-  @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } .btn { transition: none; } }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agência Saruê — Audiovisual que posiciona marcas</title>
+  <meta name="description" content="Estratégia, captação, edição de vídeo, fotografia e conteúdo para marcas que querem comunicar com clareza e presença.">
+  <meta name="theme-color" content="#f7f2e9">
+  <link rel="canonical" href="https://agenciasarue.com.br/">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://agenciasarue.com.br/">
+  <meta property="og:title" content="Agência Saruê — Audiovisual que posiciona marcas">
+  <meta property="og:description" content="Estratégia, captação, edição de vídeo, fotografia e conteúdo para marcas que querem comunicar com clareza e presença.">
+  <meta property="og:image" content="https://agenciasarue.com.br/assets/agencia-sarue-logo.jpg">
+  <meta property="og:locale" content="pt_BR">
+  <link rel="icon" href="assets/sarue-simbolo.jfif">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-<header>
-  <nav class="wrap" aria-label="Principal">
-    <a class="logo" href="#">saruê<span>.</span></a>
-    <ul>
-      <li><a href="#servicos">Serviços</a></li>
-      <li><a href="#como">Como trabalhamos</a></li>
-      <li><a href="#sobre">Sobre</a></li>
-    </ul>
-    <a class="btn" href="#contato">Fale com a gente</a>
-  </nav>
-</header>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="site-header">
+    <a class="brand" href="#inicio" aria-label="Agência Saruê — início">
+      <img class="brand-mark" src="assets/sarue-simbolo.jfif" alt="">
+      <span>AGÊNCIA <b>SARUÊ</b></span>
+    </a>
+    <nav aria-label="Navegação principal">
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">A Saruê</a>
+      <a href="#portfolio">Portfólio</a>
+      <a href="#clientes">Clientes</a>
+      <a href="#processo">Processo</a>
+    </nav>
+    <a class="button button-small" href="https://wa.me/5512991152935?text=Olá%2C%20vim%20pelo%20site%20da%20Agência%20Saruê%20e%20quero%20conversar%20sobre%20um%20projeto." target="_blank" rel="noopener">Fale com a gente</a>
+    <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false"><span></span><span></span></button>
+  </header>
 
-<main>
-  <section class="hero" style="border-top:0">
-    <div class="wrap">
-      <span class="tag">Agência de conteúdo</span>
-      <h1>Conteúdo que <em>prende</em> e vira cliente.</h1>
-      <p>Estratégia, Reels e gestão de Instagram para marcas que querem ser lembradas, não só vistas.</p>
-      <div class="cta">
-        <a class="btn" href="#contato">Quero crescer</a>
-        <a class="btn ghost" href="#servicos">Ver serviços</a>
+  <main>
+    <section class="hero section" id="inicio">
+      <div class="hero-copy reveal">
+        <p class="eyebrow">Marketing de Narrativa.</p>
+        <h1>Você não se lembra de nenhum <span class="headline-scribble">Reel<svg viewBox="0 0 160 78" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M147 18C127 2 77 2 41 8C11 13 1 31 8 49C15 68 55 75 96 69C133 65 156 49 153 32C150 16 114 8 81 9C49 9 16 19 9 34"/><path d="M28 12C70-2 126 6 148 26C166 46 133 67 101 72C71 77 29 67 15 54" opacity=".65"/></svg></span> que assistiu ontem, <em>mas lembra das boas histórias que te contaram lá na <mark class="headline-highlight">infância</mark></em></h1>
+        <p class="hero-lead">Tem várias formas de vender seu produto ou serviço.<br>Mas conectar a sua <span class="narrative-underline">história<svg viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 8C52 3 99 11 150 6S209 6 237 3"/><path d="M11 13C77 9 145 13 228 9" opacity=".65"/></svg></span> com a audiência te traz algo além de clientes, gera <span class="narrative-underline">posicionamento de marca<svg viewBox="0 0 240 16" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path d="M3 8C52 3 99 11 150 6S209 6 237 3"/><path d="M11 13C77 9 145 13 228 9" opacity=".65"/></svg></span>.</p>
+        <div class="hero-actions">
+          <a class="button" href="https://wa.me/5512991152935?text=Olá%2C%20quero%20tirar%20uma%20ideia%20do%20papel%20com%20a%20Agência%20Saruê." target="_blank" rel="noopener">Tirar uma ideia do papel <span>↗</span></a>
+          <a class="button button-ghost" href="#servicos">Conhecer serviços</a>
+        </div>
       </div>
-    </div>
-  </section>
 
-  <section id="servicos">
-    <div class="wrap">
-      <h2>O que a gente faz</h2>
-      <p class="lead">Do roteiro ao post publicado. Você aprova, a gente executa.</p>
-      <div class="grid">
-        <article class="card"><span class="n">01</span><h3>Estratégia de conteúdo</h3><p>Posicionamento, linha editorial e calendário pensados para o seu público.</p></article>
-        <article class="card"><span class="n">02</span><h3>Reels e vídeos</h3><p>Roteiro, gancho e edição dinâmica com legenda, cortes e motion.</p></article>
-        <article class="card"><span class="n">03</span><h3>Gestão de Instagram</h3><p>Posts, carrosséis, stories, legendas e respostas na rotina da sua marca.</p></article>
-        <article class="card"><span class="n">04</span><h3>Análise e ajuste</h3><p>Relatório do que funcionou, do que não funcionou e do que muda no próximo mês.</p></article>
+      <article class="hero-studio hero-case reveal" aria-labelledby="arua-case-title">
+        <div class="studio-top"><i></i><i></i><i></i><span>CASE DA SARUÊ · POUSADA ARUÁ</span></div>
+        <div class="arua-case-heading">
+          <p class="preview-tag">INAUGURAÇÃO • PARATY, RJ</p>
+          <h2 id="arua-case-title">O vídeo que fez uma pousada recém-inaugurada em Paraty ganhar <em>20 mil seguidores</em></h2>
+          <p class="case-hint">Passe o mouse nos painéis para explorar.</p>
+        </div>
+        <div class="arua-gallery" aria-label="Etapas do case da Pousada Aruá">
+          <button type="button" class="arua-panel active" aria-pressed="true" aria-label="Início do Instagram da Pousada Aruá, 200 seguidores">
+            <span class="arua-number">01</span>
+            <span class="arua-baseline"><b>200</b><span>seguidores no início</span></span>
+            <span class="arua-vertical">O início</span>
+            <span class="arua-caption"><small>INSTAGRAM DA POUSADA ARUÁ</small><strong>Uma história começando.</strong></span>
+          </button>
+          <button type="button" class="arua-panel" aria-pressed="false" aria-label="O Reel, 640 mil visualizações">
+            <img src="assets/arua-visualizacoes.jpeg" alt="Print do Reel com 640 mil visualizações" draggable="false">
+            <span class="arua-number">02</span><span class="arua-vertical">O vídeo</span>
+            <span class="arua-caption"><small>O REEL</small><strong>640 mil visualizações</strong></span>
+          </button>
+          <button type="button" class="arua-panel" aria-pressed="false" aria-label="Engajamento, 71,6 mil curtidas, 3.684 comentários, 605 republicações e 2.046 compartilhamentos">
+            <img src="assets/arua-reel.jpeg" alt="Print do Reel com os resultados de engajamento" draggable="false">
+            <span class="arua-number">03</span><span class="arua-vertical">Repercussão</span>
+            <span class="arua-caption"><small>ENGAJAMENTO DO REEL</small><strong>71,6 mil curtidas</strong><span>3.684 comentários · 605 republicações<br>2.046 compartilhamentos</span></span>
+          </button>
+          <button type="button" class="arua-panel" aria-pressed="false" aria-label="Perfil no momento do print, 25,6 mil seguidores">
+            <img src="assets/arua-perfil.jpeg" alt="Print do perfil da Pousada Aruá com 25,6 mil seguidores" draggable="false">
+            <span class="arua-number">04</span><span class="arua-vertical">O perfil</span>
+            <span class="arua-caption"><small>NO MOMENTO DO PRINT</small><strong>25,6 mil seguidores</strong></span>
+          </button>
+        </div>
+        <div class="case-controls">
+          <span id="case-position" aria-live="polite">01 / 04</span>
+          <a class="arua-proof-link" hidden href="assets/arua-visualizacoes.jpeg" target="_blank" rel="noopener">Ampliar print ↗</a>
+          <button type="button" class="button button-ghost" data-case-step="-1" aria-label="Card anterior">←</button>
+          <button type="button" class="button button-ghost" data-case-step="1" aria-label="Próximo card">→</button>
+        </div>
+      </article>
+    </section>
+
+    <section class="ticker" aria-label="Especialidades">
+      <div><span>EDIÇÃO DE VÍDEO</span><i>✦</i><span>CAPTAÇÃO</span><i>✦</i><span>FOTOGRAFIA</span><i>✦</i><span>SOCIAL MEDIA</span><i>✦</i><span>DIREÇÃO CRIATIVA</span><i>✦</i><span>INTELIGÊNCIA ARTIFICIAL</span><i>✦</i></div>
+    </section>
+
+    <section class="section services" id="servicos">
+      <div class="section-heading reveal">
+        <p class="eyebrow">O QUE A GENTE ENTREGA</p>
+        <h2>Uma agência para transformar<br><em>ideias em linguagem visual.</em></h2>
+        <p>Estratégia e execução no mesmo fluxo. Menos ruído, mais consistência e conteúdo pensado para o objetivo da sua marca.</p>
       </div>
-    </div>
-  </section>
-
-  <section id="como">
-    <div class="wrap">
-      <h2>Como trabalhamos</h2>
-      <p class="lead">Um processo simples, sem enrolação.</p>
-      <ol class="steps">
-        <li><strong>Diagnóstico</strong><span>Entendemos sua marca, seu público e seus concorrentes.</span></li>
-        <li><strong>Plano</strong><span>Montamos a estratégia e o calendário do mês.</span></li>
-        <li><strong>Produção</strong><span>Criamos, você aprova, a gente publica.</span></li>
-        <li><strong>Resultado</strong><span>Medimos e ajustamos todo mês.</span></li>
-      </ol>
-    </div>
-  </section>
-
-  <section id="sobre">
-    <div class="wrap about">
-      <blockquote>O saruê se adapta a qualquer ambiente. A gente faz o mesmo com <b>a sua marca.</b></blockquote>
-      <div>
-        <p>A Saruê nasceu para tirar marcas do piloto automático nas redes. Juntamos estratégia, criatividade e edição para transformar atenção em conversa e conversa em venda.</p>
-        <p>Atendemos negócios locais, profissionais liberais e marcas que querem um conteúdo com cara própria.</p>
+      <div class="service-grid">
+        <article class="service-card featured reveal"><span class="card-number">01</span><div class="service-symbol">▶</div><p class="eyebrow">AUDIOVISUAL</p><h3>Vídeo & Edição</h3><p>Reels, campanhas, vídeos institucionais, YouTube, aulas e formatos verticais com ritmo, narrativa e acabamento.</p><ul><li>Edição e montagem</li><li>Captação e direção</li><li>Motion e sound design</li></ul></article>
+        <article class="service-card reveal"><span class="card-number">02</span><div class="service-symbol">◎</div><p class="eyebrow">PRESENÇA DIGITAL</p><h3>Conteúdo & Social</h3><p>Planejamento visual e conteúdo recorrente para marcas que precisam comunicar com clareza sem perder personalidade.</p><ul><li>Direção editorial</li><li>Criativos e carrosséis</li><li>Campanhas mensais</li></ul></article>
+        <article class="service-card reveal"><span class="card-number">03</span><div class="service-symbol">◫</div><p class="eyebrow">IMAGEM</p><h3>Fotografia</h3><p>Ensaios de marca, produto, hospedagem e experiências com olhar comercial e tratamento profissional.</p><ul><li>Captação presencial</li><li>Seleção e tratamento</li><li>Imagens para anúncios</li></ul></article>
+        <article class="service-card reveal"><span class="card-number">04</span><div class="service-symbol">✦</div><p class="eyebrow">NOVOS FLUXOS</p><h3>Criação com I.A.</h3><p>Inteligência artificial integrada à produção para explorar conceitos, acelerar etapas e ampliar possibilidades criativas.</p><ul><li>Conceitos visuais</li><li>Voz, imagem e vídeo</li><li>Workflows híbridos</li></ul></article>
       </div>
-    </div>
-  </section>
+    </section>
 
-  <section id="contato" class="contact">
-    <div class="wrap">
-      <h2>Bora fazer sua marca aparecer?</h2>
-      <p class="lead">Chama no WhatsApp ou no Instagram. A primeira conversa é por nossa conta.</p>
-      <div class="cta">
-        <!-- TODO: trocar pelo número real, formato 55DDDNUMERO -->
-        <a class="btn" href="https://wa.me/5500000000000?text=Ol%C3%A1%2C%20vim%20pelo%20site%20da%20Ag%C3%AAncia%20Saru%C3%AA" target="_blank" rel="noopener">WhatsApp</a>
-        <!-- TODO: trocar pelo @ real -->
-        <a class="btn ghost" href="https://instagram.com/agenciasarue" target="_blank" rel="noopener">Instagram</a>
+    <section class="section about" id="sobre">
+      <div class="about-visual reveal">
+        <div class="orbital orbital-one"></div><div class="orbital orbital-two"></div>
+        <img class="about-logo" src="assets/agencia-sarue-logo.jpg" alt="Logomarca da Agência Saruê">
+        <span>UBATUBA • SP</span>
       </div>
-    </div>
-  </section>
-</main>
+      <div class="about-copy reveal">
+        <p class="eyebrow">A AGÊNCIA SARUÊ</p>
+        <h2>Estratégia na cabeça.<br><em>Criação no sangue.</em></h2>
+        <p class="large-copy">Somos uma agência criativa de Ubatuba especializada em traduzir negócios em imagens, vídeos e histórias que aproximam pessoas.</p>
+        <p>Unimos olhar autoral, organização de produção e ferramentas atuais para entregar materiais que funcionam no feed, na campanha, no anúncio e na memória.</p>
+        <blockquote>“Não basta aparecer. Sua marca precisa ter algo a dizer — e uma forma própria de dizer.”</blockquote>
+      </div>
+    </section>
 
-<footer>
-  <div class="wrap">
-    <span>© <span id="y">2026</span> Agência Saruê</span>
-    <span>www.agenciasarue.com.br</span>
-  </div>
-</footer>
-<script>document.getElementById('y').textContent = new Date().getFullYear();</script>
+    <section class="section portfolio" id="portfolio">
+      <div class="portfolio-head reveal"><div><p class="eyebrow">TRABALHOS SELECIONADOS</p><h2>Ideias que<br><em>viram resultado.</em></h2></div><p>Projetos que unem narrativa, direção criativa e produção para fazer cada marca ocupar seu espaço.</p></div>
+      <div class="portfolio-grid">
+        <article class="project-card project-arua reveal"><span>01</span><div class="project-content"><p>HOSPEDAGEM · PARATY, RJ</p><b>Pousada<br>Aruá</b><small>Estratégia, vídeo e lançamento</small><strong>+20 mil seguidores</strong></div><footer><strong>Case de lançamento</strong><small>Ver no início</small></footer></article>
+        <article class="project-card project-planteon reveal"><span>02</span><div class="project-content"><p>AGRO · CONTEÚDO RECORRENTE</p><b>PlanteON</b><small>Vídeos, cortes e capas para YouTube</small><strong>Conteúdo que ensina</strong></div><footer><strong>Audiovisual educacional</strong><small>Em produção</small></footer></article>
+        <article class="project-card project-lorenzi reveal"><span>03</span><div class="project-content"><p>HOSPEDAGEM · UBATUBA, SP</p><b>Vila<br>Lorenzi</b><small>Fotografia, conteúdo e presença digital</small><strong>Uma estadia para lembrar</strong></div><footer><strong>Conteúdo & social</strong><small>Em produção</small></footer></article>
+      </div>
+      <div class="portfolio-note">PORTFÓLIO VIVO <span></span> NOVOS TRABALHOS A CAMINHO</div>
+    </section>
+
+    <section class="section clients" id="clientes" aria-labelledby="clientes-title">
+      <div class="clients-heading reveal">
+        <p class="eyebrow">MARCAS E NEGÓCIOS</p>
+        <h2 id="clientes-title">Clientes</h2>
+      </div>
+      <ul class="clients-list reveal">
+        <li>Planteon</li>
+        <li>Shaking The Bar</li>
+        <li>Movvigo</li>
+        <li>Marina Marques</li>
+        <li>Pousada Aruá</li>
+        <li>Pouso de Ícaro</li>
+        <li>Paraty Sirena Tours</li>
+        <li>Habitat Café</li>
+      </ul>
+    </section>
+
+    <section class="section process" id="processo">
+      <div class="section-heading reveal"><p class="eyebrow">COMO TRABALHAMOS</p><h2>Do briefing à entrega,<br><em>um processo sem ruído.</em></h2></div>
+      <div class="steps">
+        <article class="reveal"><b>01</b><h3>Imersão</h3><p>Entendemos a marca, o público, o momento e o resultado esperado.</p></article>
+        <article class="reveal"><b>02</b><h3>Direção</h3><p>Transformamos o objetivo em conceito, linguagem e plano de produção.</p></article>
+        <article class="reveal"><b>03</b><h3>Produção</h3><p>Criamos, captamos e editamos com acompanhamento e organização.</p></article>
+        <article class="reveal"><b>04</b><h3>Entrega</h3><p>Revisamos, refinamos e entregamos cada formato pronto para uso.</p></article>
+      </div>
+    </section>
+
+    <section class="section faq">
+      <div class="section-heading reveal"><p class="eyebrow">PERGUNTAS FREQUENTES</p><h2>Antes de começar.</h2></div>
+      <div class="faq-list reveal">
+        <details><summary>Vocês atendem marcas fora de Ubatuba?<span>+</span></summary><p>Sim. Projetos de edição, direção criativa, design e gestão de conteúdo podem acontecer remotamente. Para captações presenciais, avaliamos deslocamento e logística.</p></details>
+        <details><summary>Posso contratar apenas edição de vídeo?<span>+</span></summary><p>Sim. Podemos trabalhar com materiais enviados por você ou assumir também roteiro, captação, direção e acabamento, conforme a necessidade.</p></details>
+        <details><summary>Como funciona o orçamento?<span>+</span></summary><p>Depois de um primeiro alinhamento, definimos escopo, volume, prazos e nível de produção. Você recebe uma proposta clara antes do início.</p></details>
+        <details><summary>Vocês trabalham com projetos recorrentes?<span>+</span></summary><p>Sim. Atendemos tanto demandas pontuais quanto pacotes mensais de edição, conteúdo e gestão de presença digital.</p></details>
+      </div>
+    </section>
+
+    <section class="section cta reveal">
+      <p class="eyebrow">TEM UMA IDEIA?</p>
+      <h2>Vamos transformar isso em<br><em>algo que as pessoas lembram.</em></h2>
+      <p>Conte um pouco sobre sua marca e receba uma direção inicial para o projeto.</p>
+      <a class="button button-light" href="https://wa.me/5512991152935?text=Olá%2C%20vim%20pelo%20site%20e%20quero%20contar%20uma%20ideia%20para%20a%20Agência%20Saruê." target="_blank" rel="noopener">Conversar no WhatsApp <span>↗</span></a>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="brand footer-brand"><img class="brand-mark" src="assets/sarue-simbolo.jfif" alt=""><span>AGÊNCIA <b>SARUÊ</b></span></div>
+    <p>Estratégia, conteúdo e audiovisual<br>com identidade.</p>
+    <div class="footer-links"><a href="https://instagram.com/agencia.sarue" target="_blank" rel="noopener">Instagram ↗</a><a href="https://wa.me/5512991152935" target="_blank" rel="noopener">WhatsApp ↗</a><a href="#inicio">Voltar ao topo ↑</a></div>
+    <div class="footer-bottom"><span>© 2026 Agência Saruê</span><span>Ubatuba • São Paulo</span></div>
+  </footer>
+  <a class="whatsapp-float" href="https://wa.me/5512991152935?text=Olá%2C%20vim%20pelo%20site%20da%20Agência%20Saruê." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp">◔<span>Vamos conversar?</span></a>
+  <script src="script.js"></script>
 </body>
 </html>
