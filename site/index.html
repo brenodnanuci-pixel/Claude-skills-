@@ -19,6 +19,7 @@
   <link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,600;1,9..144,600&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
   <link rel="stylesheet" href="mata.css">
+  <link rel="stylesheet" href="fluxo.css">
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
@@ -47,6 +48,8 @@
     <symbol id="m-serra" viewBox="0 0 1200 160" preserveAspectRatio="none"><path fill="#2f4a37" d="M0 120L90 60l70 30 110-70 90 50 80-30 120 70 100-60 90 40 120-80 110 70 90-30 130 60V160H0z" opacity=".55"/><path fill="var(--mata)" d="M0 140l120-40 90 26 140-54 100 40 130-28 120 40 110-36 150 30 120-24 120 34V160H0z"/><path fill="var(--mar)" d="M0 150c100-8 200 8 300 0s200-8 300 0 200 8 300 0 200-8 300 0v10H0z"/></symbol>
   </defs>
 </svg>
+  <div class="abertura" aria-hidden="true"><svg viewBox="0 0 160 90"><use href="#m-sarue"/></svg><p>DA MATA PARA A TELA</p></div>
+  <div class="cipo" aria-hidden="true"></div>
   <div class="noise" aria-hidden="true"></div>
   <header class="site-header">
     <a class="brand" href="#inicio" aria-label="Agência Saruê — início">
@@ -75,6 +78,7 @@
           <a class="button" href="https://wa.me/5512991152935?text=Olá%2C%20quero%20tirar%20uma%20ideia%20do%20papel%20com%20a%20Agência%20Saruê." target="_blank" rel="noopener">Tirar uma ideia do papel <span>↗</span></a>
           <a class="button button-ghost" href="#servicos">Conhecer serviços</a>
         </div>
+        <a class="role" href="#servicos"><i></i>ROLE E ENTRE NA MATA</a>
       </div>
 
       <article class="hero-studio hero-case reveal" aria-labelledby="arua-case-title">
@@ -82,13 +86,13 @@
         <div class="studio-top"><i></i><i></i><i></i><span>CASE DA SARUÊ · POUSADA ARUÁ</span></div>
         <div class="arua-case-heading">
           <p class="preview-tag">INAUGURAÇÃO • PARATY, RJ</p>
-          <h2 id="arua-case-title">O vídeo que fez uma pousada recém-inaugurada em Paraty ganhar <em>20 mil seguidores</em></h2>
+          <h2 id="arua-case-title">O vídeo que fez uma pousada recém-inaugurada em Paraty ganhar <em><span data-count="20">20</span> mil seguidores</em></h2>
           <p class="case-hint">Passe o mouse nos painéis para explorar.</p>
         </div>
         <div class="arua-gallery" aria-label="Etapas do case da Pousada Aruá">
           <button type="button" class="arua-panel active" aria-pressed="true" aria-label="Início do Instagram da Pousada Aruá, 200 seguidores">
             <span class="arua-number">01</span>
-            <span class="arua-baseline"><b>200</b><span>seguidores no início</span></span>
+            <span class="arua-baseline"><b data-count="200">200</b><span>seguidores no início</span></span>
             <span class="arua-vertical">O início</span>
             <span class="arua-caption"><small>INSTAGRAM DA POUSADA ARUÁ</small><strong>Uma história começando.</strong></span>
           </button>
@@ -154,7 +158,7 @@
     <section class="section portfolio" id="portfolio">
       <div class="portfolio-head reveal"><div><p class="eyebrow">TRABALHOS SELECIONADOS</p><h2>Ideias que<br><em>viram resultado.</em></h2></div><p>Projetos que unem narrativa, direção criativa e produção para fazer cada marca ocupar seu espaço.</p></div>
       <div class="portfolio-grid">
-        <article class="project-card project-arua reveal"><i class="cor-tag" aria-hidden="true"></i><span>01</span><div class="project-content"><p>HOSPEDAGEM · PARATY, RJ</p><b>Pousada<br>Aruá</b><small>Estratégia, vídeo e lançamento</small><strong>+20 mil seguidores</strong></div><footer><strong>Case de lançamento</strong><small>Ver no início</small></footer></article>
+        <article class="project-card project-arua reveal"><i class="cor-tag" aria-hidden="true"></i><span>01</span><div class="project-content"><p>HOSPEDAGEM · PARATY, RJ</p><b>Pousada<br>Aruá</b><small>Estratégia, vídeo e lançamento</small><strong>+<span data-count="20">20</span> mil seguidores</strong></div><footer><strong>Case de lançamento</strong><small>Ver no início</small></footer></article>
         <article class="project-card project-planteon reveal"><i class="cor-tag" aria-hidden="true"></i><span>02</span><div class="project-content"><p>AGRO · CONTEÚDO RECORRENTE</p><b>PlanteON</b><small>Vídeos, cortes e capas para YouTube</small><strong>Conteúdo que ensina</strong></div><footer><strong>Audiovisual educacional</strong><small>Em produção</small></footer></article>
         <article class="project-card project-lorenzi reveal"><i class="cor-tag" aria-hidden="true"></i><span>03</span><div class="project-content"><p>HOSPEDAGEM · UBATUBA, SP</p><b>Vila<br>Lorenzi</b><small>Fotografia, conteúdo e presença digital</small><strong>Uma estadia para lembrar</strong></div><footer><strong>Conteúdo & social</strong><small>Em produção</small></footer></article>
       </div>
@@ -219,5 +223,6 @@
   <a class="whatsapp-float" href="https://wa.me/5512991152935?text=Olá%2C%20vim%20pelo%20site%20da%20Agência%20Saruê." target="_blank" rel="noopener" aria-label="Conversar pelo WhatsApp"><svg aria-hidden="true" viewBox="0 0 160 90"><use href="#m-sarue"/></svg><span>Chega mais?</span></a>
   <script src="script.js"></script>
   <script src="mata.js"></script>
+  <script src="fluxo.js"></script>
 </body>
 </html>
