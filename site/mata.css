@@ -24,6 +24,8 @@
 .ticker { position: relative; background: #e7dcc6; }
 .ticker:before { content: ""; position: absolute; left: 0; right: 0; top: 50%; height: 2px; background: repeating-linear-gradient(90deg, var(--mata-clara) 0 14px, transparent 14px 18px); opacity: .5; }
 .ticker div { position: relative; }
+.ticker div:after { content: none; }
+.ticker div { padding-right: 34px; } /* = gap, pra emenda do -50% cair certinho */ /* o loop agora é a lista duplicada no HTML, com folha */
 .ticker i { color: var(--mata-clara); font-size: 16px; }
 .ticker span { background: #e7dcc6; padding: 0 8px; position: relative; color: var(--ink); }
 
