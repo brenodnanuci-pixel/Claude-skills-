@@ -252,3 +252,14 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
 .faixa { background: none; padding: 16px 0; }
 .faixa-trilho { font: 500 13px var(--sans); letter-spacing: .18em; text-transform: uppercase; color: var(--suave); gap: 28px; animation-duration: 50s; }
 .faixa-trilho i { width: 4px; height: 4px; background: var(--samambaia); border-radius: 50%; }
+
+/* Ilustrações nunca em cima do texto: ficam nos cantos, o texto respira (Huge, Instrument) */
+.f-dir { width: clamp(150px, 19vw, 300px); right: -24px; top: 64px; }
+.hero-titulo, .hero-pe { max-width: calc(100% - clamp(150px, 19vw, 300px) + 40px); }
+.hero-titulo { font-size: clamp(40px, 5.6vw, 96px); }
+@media (max-width: 620px) {
+  .hero { padding-top: 250px; }
+  .f-dir { width: 170px; top: 40px; right: -30px; }
+  .hero-titulo, .hero-pe { max-width: none; }
+}
+.v3 { left: 5%; top: auto; bottom: 12%; } .v4 { right: 5%; top: 8%; }
