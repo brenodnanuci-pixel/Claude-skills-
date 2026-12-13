@@ -239,3 +239,11 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
   .surge, .hero-titulo .linha, .saudacao, .hero-pe { opacity: 1 !important; transform: none !important; clip-path: none !important; }
   .risco:after { transform: rotate(-4deg) scaleX(1); }
 }
+
+/* Abertura com a frase do Reel */
+.hero-titulo { font-size: clamp(44px, 6.6vw, 112px); line-height: 1; letter-spacing: -.04em; max-width: 15em; }
+.hero-titulo .linha:nth-child(2) { padding-left: 0; color: var(--suave); }
+.hero-titulo em { color: var(--ferrugem); }
+.hero .risco:after { transform: rotate(-4deg) scaleX(1); transition: none; animation: risca .8s var(--curva) 2.6s both; }
+.ja-visitou .hero .risco:after { animation-delay: 1s; }
+@keyframes risca { from { transform: rotate(-4deg) scaleX(0); } }
