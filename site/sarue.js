@@ -9,8 +9,6 @@ abertura?.addEventListener('animationend', e => { if (e.animationName === 'sobeC
 
 // Saudação e recado conforme a hora (ideia da Huge, com o saruê noturno)
 const h = new Date().getHours();
-const saudacao = document.querySelector('[data-saudacao]');
-if (saudacao) saudacao.textContent = (h < 5 || h >= 19 ? 'Boa noite. Hora do saruê.' : h < 12 ? 'Bom dia.' : 'Boa tarde.') + ' Agência criativa de Ubatuba, Mata Atlântica.';
 const recado = document.querySelector('[data-recado]');
 if (recado) recado.textContent = h >= 6 && h < 19 ? 'Bom dia! O saruê tá dormindo, mas a gente tá aqui.' : 'Hora do saruê. Manda sua ideia que a gente responde rapidinho.';
 document.querySelectorAll('[data-ano]').forEach(el => el.textContent = new Date().getFullYear());
