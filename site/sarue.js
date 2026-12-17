@@ -65,16 +65,32 @@ const conta = new IntersectionObserver(es => es.forEach(e => {
 document.querySelectorAll('[data-count]').forEach(el => conta.observe(el));
 
 // Esteiras: duplica o conteúdo para o laço não ter emenda
-document.querySelectorAll('.faixa-trilho, .esteira-trilho').forEach(t => {
+document.querySelectorAll('.faixa-trilho').forEach(t => {
   t.insertAdjacentHTML('beforeend', [...t.children].map(c => c.outerHTML.replace(/^<(\w+)/, '<$1 aria-hidden="true"')).join(''));
 });
 
-// Prévia da imagem seguindo o mouse na lista de trabalhos
-const previa = document.querySelector('.previa');
-if (previa && matchMedia('(hover: hover)').matches) {
-  document.querySelectorAll('.lista-trabalhos [data-img]').forEach(a => {
-    a.addEventListener('mouseenter', () => { previa.src = a.dataset.img; previa.classList.add('on'); });
-    a.addEventListener('mouseleave', () => previa.classList.remove('on'));
-    a.addEventListener('mousemove', e => { previa.style.left = e.clientX + 'px'; previa.style.top = e.clientY + 'px'; });
-  });
+// Portfólio: o Reel se mexe no hover (computador) ou quando aparece na tela (celular)
+const reels = [...document.querySelectorAll('.reel video')];
+const toca = v => { if (calmo) return; if (!v.src) v.src = v.dataset.loop; v.play().catch(() => {}); };
+if (matchMedia('(hover: hover)').matches) {
+  reels.forEach(v => { const b = v.parentElement; b.addEventListener('mouseenter', () => toca(v)); b.addEventListener('mouseleave', () => v.pause()); });
+} else {
+  const vis = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? toca(e.target) : e.target.pause()), { threshold: .6 });
+  reels.forEach(v => vis.observe(v));
 }
+
+// Filtros
+const filtros = [...document.querySelectorAll('.filtros button')];
+filtros.forEach(f => f.addEventListener('click', () => {
+  filtros.forEach(o => o.setAttribute('aria-pressed', String(o === f)));
+  document.querySelectorAll('.grade-reels li').forEach(li => li.hidden = !!f.dataset.filtro && !li.dataset.cat.split(' ').includes(f.dataset.filtro));
+}));
+
+// Player com som em tela cheia (dialog nativo: Esc fecha, foco volta ao card)
+const player = document.querySelector('.player'), pv = player?.querySelector('video');
+document.querySelectorAll('.reel').forEach(b => b.addEventListener('click', () => {
+  pv.src = b.dataset.video; pv.poster = b.querySelector('video').poster; player.showModal(); pv.play().catch(() => {});
+}));
+player?.querySelector('.fecha').addEventListener('click', () => player.close());
+player?.addEventListener('click', e => { if (e.target === player) player.close(); });
+player?.addEventListener('close', () => { pv.pause(); pv.removeAttribute('src'); pv.load(); });

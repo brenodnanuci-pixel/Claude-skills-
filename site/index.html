@@ -102,28 +102,100 @@
       </article>
     </section>
 
-    <!-- 6. Trabalhos: lista editorial, imagem aparece no hover (BUCK, Pentagram) -->
+    <!-- 6. Trabalhos: grade de Reels com prévia em movimento (BUCK, W+K) -->
     <section class="trabalhos" id="trabalhos" aria-labelledby="trabalhos-titulo">
-      <header class="secao-topo">
-        <p class="rotulo">Trabalhos selecionados</p>
-        <h2 id="trabalhos-titulo" class="surge">Ideias que<br><em>viram resultado.</em></h2>
+      <header class="secao-topo trabalhos-topo">
+        <div>
+          <p class="rotulo">Portfólio</p>
+          <h2 id="trabalhos-titulo" class="surge">Ideias que<br><em>viram resultado.</em></h2>
+        </div>
+        <p class="trabalhos-numeros"><strong>+120</strong> vídeos entregues<br><strong>17</strong> formatos de conteúdo</p>
       </header>
-      <ol class="lista-trabalhos">
-        <li class="surge"><a href="#case" data-img="assets/arua-reel.jpeg"><span class="n">01</span><strong>Pousada Aruá</strong><span>Hospedagem · Paraty, RJ</span><span>Estratégia, vídeo e lançamento</span><em>+20 mil seguidores ↗</em></a></li>
-        <li class="surge"><div><span class="n">02</span><strong>PlanteON</strong><span>Agro · Conteúdo recorrente</span><span>Vídeos, cortes e capas para YouTube</span><em>em produção</em></div></li>
-        <li class="surge"><div><span class="n">03</span><strong>Vila Lorenzi</strong><span>Hospedagem · Ubatuba, SP</span><span>Fotografia, conteúdo e presença digital</span><em>em produção</em></div></li>
-      </ol>
-      <img class="previa" alt="" aria-hidden="true">
-      <p class="nota">Portfólio vivo · novos trabalhos a caminho</p>
+      <div class="filtros" role="group" aria-label="Filtrar trabalhos">
+        <button aria-pressed="true" data-filtro="">Todos</button>
+        <button aria-pressed="false" data-filtro="anuncio">Anúncios</button>
+        <button aria-pressed="false" data-filtro="gastro">Gastronomia</button>
+        <button aria-pressed="false" data-filtro="turismo">Turismo</button>
+        <button aria-pressed="false" data-filtro="gente">Pessoas e cortes</button>
+        <button aria-pressed="false" data-filtro="motion">Animação</button>
+      </div>
+      <ul class="grade-reels">
+        <li data-cat="turismo"><button class="reel" data-video="assets/portfolio/arua.mp4" aria-label="Assistir: Pousada Aruá, História do fundador">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/arua.jpg" data-loop="assets/portfolio/arua-loop.mp4"></video>
+          <em class="selo">+20 mil seguidores</em><span class="reel-info"><strong>Pousada Aruá</strong><span>História do fundador</span></span>
+        </button></li>
+        <li data-cat="anuncio"><button class="reel" data-video="assets/portfolio/orangym.mp4" aria-label="Assistir: Orangym, Anúncio">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/orangym.jpg" data-loop="assets/portfolio/orangym-loop.mp4"></video>
+          <span class="reel-info"><strong>Orangym</strong><span>Anúncio</span></span>
+        </button></li>
+        <li data-cat="gastro"><button class="reel" data-video="assets/portfolio/pizzaria.mp4" aria-label="Assistir: Pizzaria, Food porn">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/pizzaria.jpg" data-loop="assets/portfolio/pizzaria-loop.mp4"></video>
+          <span class="reel-info"><strong>Pizzaria</strong><span>Food porn</span></span>
+        </button></li>
+        <li data-cat="gente gastro"><button class="reel" data-video="assets/portfolio/stb.mp4" aria-label="Assistir: Shaking The Bar, Corte de reality">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/stb.jpg" data-loop="assets/portfolio/stb-loop.mp4"></video>
+          <span class="reel-info"><strong>Shaking The Bar</strong><span>Corte de reality</span></span>
+        </button></li>
+        <li data-cat="turismo"><button class="reel" data-video="assets/portfolio/ubatuba.mp4" aria-label="Assistir: Ubatuba, Cinematográfico">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/ubatuba.jpg" data-loop="assets/portfolio/ubatuba-loop.mp4"></video>
+          <span class="reel-info"><strong>Ubatuba</strong><span>Cinematográfico</span></span>
+        </button></li>
+        <li data-cat="motion gastro"><button class="reel" data-video="assets/portfolio/voze.mp4" aria-label="Assistir: Restaurante Vô Zé, Animação">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/voze.jpg" data-loop="assets/portfolio/voze-loop.mp4"></video>
+          <span class="reel-info"><strong>Restaurante Vô Zé</strong><span>Animação</span></span>
+        </button></li>
+        <li data-cat="gente"><button class="reel" data-video="assets/portfolio/debora.mp4" aria-label="Assistir: Débora Breginski, Talking head · sommelière">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/debora.jpg" data-loop="assets/portfolio/debora-loop.mp4"></video>
+          <span class="reel-info"><strong>Débora Breginski</strong><span>Talking head · sommelière</span></span>
+        </button></li>
+        <li data-cat="anuncio"><button class="reel" data-video="assets/portfolio/nuvah.mp4" aria-label="Assistir: NUVAH, Teaser de produto">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/nuvah.jpg" data-loop="assets/portfolio/nuvah-loop.mp4"></video>
+          <span class="reel-info"><strong>NUVAH</strong><span>Teaser de produto</span></span>
+        </button></li>
+        <li data-cat="turismo"><button class="reel" data-video="assets/portfolio/cicloturismo.mp4" aria-label="Assistir: Cicloturismo, Depoimento">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/cicloturismo.jpg" data-loop="assets/portfolio/cicloturismo-loop.mp4"></video>
+          <span class="reel-info"><strong>Cicloturismo</strong><span>Depoimento</span></span>
+        </button></li>
+        <li data-cat="motion"><button class="reel" data-video="assets/portfolio/convicta.mp4" aria-label="Assistir: ConVICTA Belém, Motion graphics">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/convicta.jpg" data-loop="assets/portfolio/convicta-loop.mp4"></video>
+          <span class="reel-info"><strong>ConVICTA Belém</strong><span>Motion graphics</span></span>
+        </button></li>
+        <li data-cat="gente gastro"><button class="reel" data-video="assets/portfolio/foodies.mp4" aria-label="Assistir: The Foodies Club, Corte de podcast · Portugal">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/foodies.jpg" data-loop="assets/portfolio/foodies-loop.mp4"></video>
+          <span class="reel-info"><strong>The Foodies Club</strong><span>Corte de podcast · Portugal</span></span>
+        </button></li>
+        <li data-cat="anuncio"><button class="reel" data-video="assets/portfolio/planteon.mp4" aria-label="Assistir: PlanteON, Anúncio">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/planteon.jpg" data-loop="assets/portfolio/planteon-loop.mp4"></video>
+          <span class="reel-info"><strong>PlanteON</strong><span>Anúncio</span></span>
+        </button></li>
+        <li data-cat="motion"><button class="reel" data-video="assets/portfolio/vilalorenzi.mp4" aria-label="Assistir: Vila Lorenzi, Animação">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/vilalorenzi.jpg" data-loop="assets/portfolio/vilalorenzi-loop.mp4"></video>
+          <span class="reel-info"><strong>Vila Lorenzi</strong><span>Animação</span></span>
+        </button></li>
+        <li data-cat="turismo"><button class="reel" data-video="assets/portfolio/trend-turismo.mp4" aria-label="Assistir: Turismo, Trend">
+          <video muted loop playsinline preload="none" poster="assets/portfolio/trend-turismo.jpg" data-loop="assets/portfolio/trend-turismo-loop.mp4"></video>
+          <span class="reel-info"><strong>Turismo</strong><span>Trend</span></span>
+        </button></li>
+      </ul>
+      <p class="nota">Toque em um vídeo para assistir com som</p>
+      <dialog class="player" aria-label="Vídeo do portfólio">
+        <video controls playsinline></video>
+        <button class="fecha" aria-label="Fechar vídeo">×</button>
+      </dialog>
     </section>
 
-    <!-- 7. Clientes: esteira de nomes em tipografia grande sobre a estampa (FARM) -->
+    <!-- 7. Clientes: muro tipográfico por segmento, o visitante acha o próprio nicho -->
     <section class="clientes" aria-labelledby="clientes-titulo">
-      <p class="rotulo" id="clientes-titulo">Marcas que andam com a Saruê</p>
-      <div class="esteira">
-        <ul class="esteira-trilho">
-          <li>Planteon</li><li>Shaking The Bar</li><li>Movvigo</li><li>Marina Marques</li><li>Pousada Aruá</li><li>Pouso de Ícaro</li><li>Paraty Sirena Tours</li><li>Habitat Café</li>
-        </ul>
+      <header class="secao-topo">
+        <p class="rotulo">Clientes</p>
+        <h2 id="clientes-titulo" class="surge">Marcas que andam<br><em>com a Saruê.</em></h2>
+      </header>
+      <div class="segmentos">
+        <div class="surge"><p class="rotulo">Turismo e hospedagem</p><ul><li>Pousada Aruá</li><li>Pouso de Ícaro</li><li>Paraty Sirena Tours</li><li>Vila Lorenzi</li></ul></div>
+        <div class="surge"><p class="rotulo">Comida e bebida</p><ul><li>Shaking The Bar</li><li>Habitat Café</li><li>Restaurante Vô Zé</li><li>HomeCookie</li><li>Camelia</li><li>The Foodies Club</li></ul></div>
+        <div class="surge"><p class="rotulo">Saúde e bem-estar</p><ul><li>Orangym</li><li>Flávio Salik</li><li>VP Health</li><li>Patrícia Stenico</li></ul></div>
+        <div class="surge"><p class="rotulo">Marcas e varejo</p><ul><li>NUVAH</li><li>PlanteON</li><li>Ferrari Brindes</li><li>Atakarejo</li><li>Alvigo</li><li>Movvigo</li><li>ConVICTA Belém</li></ul></div>
+        <div class="surge"><p class="rotulo">Especialistas e criadores</p><ul><li>Marina Marques</li><li>Débora Breginski</li><li>Vitor Fernandes</li><li>Agência Action</li></ul></div>
       </div>
     </section>
 
