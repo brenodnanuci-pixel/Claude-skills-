@@ -1,6 +1,16 @@
-// Cloudflare Workers (static assets) config for agenciasarue.com.br: serves the site/ folder
+// Cloudflare Workers config for agenciasarue.com.br: serves the site/ folder and the site's own metrics (worker.js)
 {
   "name": "claude-skills",
+  "main": "worker.js",
   "compatibility_date": "2026-12-01",
-  "assets": { "directory": "./site" }
+  "assets": {
+    "directory": "./site",
+    "binding": "ASSETS",
+    "html_handling": "auto-trailing-slash",
+    "not_found_handling": "404-page",
+    "run_worker_first": ["/api/*", "/painel"]
+  },
+  "durable_objects": { "bindings": [{ "name": "METRICAS", "class_name": "Metricas" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Metricas"] }],
+  "observability": { "enabled": true }
 }

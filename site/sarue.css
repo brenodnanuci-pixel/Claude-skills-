@@ -277,3 +277,73 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
   .hero-titulo, .hero-pe { max-width: none; }
 }
 .v3 { left: 5%; top: auto; bottom: 12%; } .v4 { right: 5%; top: 8%; }
+
+/* Cards com capa leve: o vídeo só carrega no hover ou quando aparece */
+.reel img { width: 100%; height: 100%; object-fit: cover; display: block; }
+.reel video { position: absolute; inset: 0; }
+.btn-contorno { border: 1px solid var(--tinta); color: var(--tinta); }
+.btn-contorno:hover { background: var(--tinta); color: var(--papel); }
+.case-link { margin-top: 36px; }
+.fonte { margin-top: 26px; font-size: 13px !important; color: rgba(245,239,228,.55) !important; }
+.nota a { color: var(--mata); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+
+/* Nichos */
+.nichos { display: grid; grid-template-columns: 1fr 1fr; gap: clamp(12px, 2vw, 24px); padding-block: 0; }
+.nicho { display: grid; gap: 10px; padding: clamp(30px, 5vw, 64px); border-radius: 32px; color: var(--areia); min-height: 320px; align-content: end; transition: transform .5s var(--curva); }
+.nicho:hover { transform: translateY(-6px); }
+.nicho strong { font: italic 400 clamp(48px, 7vw, 110px)/.9 var(--serif); letter-spacing: -.03em; }
+.nicho .rotulo { color: var(--ipe); margin: 0; }
+.n-turismo { background: var(--mar) url("assets/ilus/serra-mar.webp") bottom/cover; }
+.n-gastro { background: var(--ferrugem) url("assets/ilus/bromelia.webp") right -40px top -40px/220px no-repeat; }
+
+/* Páginas internas */
+.interna { padding-top: 90px; }
+.pagina-topo { padding-bottom: clamp(30px, 5vw, 60px); }
+.pagina-topo h1 { font-size: clamp(48px, 8vw, 128px); line-height: .95; letter-spacing: -.04em; }
+.pagina-topo h1 em { font-style: italic; color: var(--mata-2); }
+.lead { max-width: 640px; margin-top: 28px; font-size: clamp(18px, 1.6vw, 21px); color: var(--suave); }
+.pagina-topo .chamada-acoes { justify-content: flex-start; margin-top: 30px; }
+.erro img { margin-bottom: 20px; }
+.case-pagina h1 { font-size: clamp(48px, 7vw, 112px); color: var(--areia); line-height: .95; letter-spacing: -.04em; }
+.case-pagina h1 em { color: var(--ipe); }
+.case-video { max-width: 360px; justify-self: center; width: 100%; }
+.grade-reels.um { grid-template-columns: 1fr; }
+.capitulos { list-style: none; padding: 0; display: grid; gap: clamp(40px, 6vw, 80px); max-width: 900px; }
+.capitulos b { color: var(--ferrugem); font-size: 13px; letter-spacing: .14em; text-transform: uppercase; }
+.capitulos h2 { font-size: clamp(34px, 4.6vw, 64px); margin: 12px 0 16px; }
+.capitulos p { color: var(--suave); font-size: 19px; max-width: 680px; }
+.prints { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; max-width: 900px; }
+.prints img { border-radius: 18px; box-shadow: 0 14px 40px rgba(29,23,18,.18); }
+.lista-dores { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.lista-dores li { background: var(--papel); border-radius: 22px; padding: 28px; }
+.lista-dores h3 { font-size: clamp(24px, 2.2vw, 30px); margin-bottom: 12px; }
+.lista-dores p { color: var(--suave); }
+
+/* Formulários */
+.formulario { display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: clamp(30px, 5vw, 80px); align-items: start; padding-top: 0; }
+.form { display: grid; gap: 18px; background: var(--papel); padding: clamp(24px, 4vw, 44px); border-radius: 28px; }
+.form label { display: grid; gap: 8px; font-weight: 600; font-size: 14px; }
+.form input, .form select { font: 400 17px var(--sans); padding: 14px 16px; border: 1px solid var(--linha); border-radius: 14px; background: #fff; color: var(--tinta); }
+.form input:focus, .form select:focus { outline: 3px solid var(--ipe); outline-offset: 1px; }
+.form .btn { justify-self: start; border: 0; cursor: pointer; font-family: var(--sans); }
+.aviso { font-size: 13px; color: var(--suave); }
+.passos-diag { list-style: none; padding: 0; display: grid; gap: 22px; }
+.passos-diag li { display: flex; gap: 16px; align-items: center; font: 400 clamp(22px, 2vw, 28px) var(--serif); }
+.passos-diag b { flex: none; width: 48px; height: 48px; border-radius: 50%; display: grid; place-items: center; background: var(--mata); color: var(--areia); font: 600 18px var(--sans); }
+.contatos { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 16px; padding-top: 0; }
+.contato-card { display: grid; gap: 8px; background: var(--papel); border-radius: 28px; padding: 36px; transition: transform .4s var(--curva); }
+.contato-card:hover { transform: translateY(-4px); }
+.contato-card strong { font: 400 clamp(26px, 2.6vw, 36px) var(--serif); }
+.contato-card .rotulo { margin: 0; }
+.contato-card.destaque { background: var(--mata); color: var(--areia); } .contato-card.destaque .rotulo { color: var(--ipe); }
+.calendario { padding-top: 0; }
+.calendario table { width: 100%; border-collapse: collapse; background: var(--papel); border-radius: 24px; overflow: hidden; }
+.calendario th { text-align: left; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--suave); padding: 18px 20px; }
+.calendario td { padding: 16px 20px; border-top: 1px solid var(--linha); vertical-align: top; }
+.calendario td b { font: 400 22px var(--serif); } .calendario td span, .calendario small { display: block; color: var(--suave); font-size: 13px; }
+.calendario .nota { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; justify-content: space-between; }
+@media (max-width: 960px) { .formulario, .nichos { grid-template-columns: 1fr; } .prints { grid-template-columns: 1fr 1fr; } .case-video { max-width: 300px; } }
+@media (max-width: 620px) { .calendario td:nth-child(3) { display: none; } .nicho { min-height: 220px; } }
+@media print { .topo, .zap, .rodape, .chamada, .formulario, .pagina-topo .lead, .cipo { display: none !important; } body { background: #fff; } .calendario td:nth-child(3) { display: table-cell !important; } }
+
+[hidden] { display: none !important; }

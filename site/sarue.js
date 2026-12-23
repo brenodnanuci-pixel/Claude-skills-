@@ -37,12 +37,9 @@ function quadro() {
 }
 addEventListener('scroll', () => { if (!pedido) { pedido = true; requestAnimationFrame(quadro); } }, { passive: true });
 
-// Menu acende na seção atual
+// Menu acende na página atual
 const links = [...document.querySelectorAll('.menu a')];
-const secao = new IntersectionObserver(es => es.forEach(e => {
-  if (e.isIntersecting) links.forEach(a => a.setAttribute('aria-current', String(a.getAttribute('href') === '#' + e.target.id)));
-}), { rootMargin: '-45% 0px -50% 0px' });
-links.forEach(a => { const s = document.querySelector(a.getAttribute('href')); if (s) secao.observe(s); });
+links.forEach(a => { if (location.pathname.startsWith(a.getAttribute('href'))) a.setAttribute('aria-current', 'page'); });
 
 // Menu do celular em tela cheia
 const botao = document.querySelector('.abre-menu');
@@ -69,14 +66,37 @@ document.querySelectorAll('.faixa-trilho').forEach(t => {
   t.insertAdjacentHTML('beforeend', [...t.children].map(c => c.outerHTML.replace(/^<(\w+)/, '<$1 aria-hidden="true"')).join(''));
 });
 
+// Métricas próprias (worker.js): visitas, cliques e plays, sem cookies
+const origem = (() => {
+  const u = new URLSearchParams(location.search).get('utm_source');
+  if (u) return u;
+  try { const r = new URL(document.referrer).hostname; return r && r !== location.hostname ? r.replace(/^www\./, '') : 'direto'; } catch (e) { return 'direto'; }
+})();
+const envia = (t, l, d) => { try { navigator.sendBeacon('/api/e', JSON.stringify({ t, p: location.pathname, l, o: origem, d })); } catch (e) {} };
+envia('visita');
+document.addEventListener('click', e => {
+  const a = e.target.closest('a, button.btn');
+  if (!a || a.closest('.reel')) return;
+  const href = a.getAttribute('href') || '';
+  const tipo = href.includes('wa.me') ? 'WhatsApp' : href.includes('instagram.com') ? 'Instagram' : '';
+  const rotulo = a.dataset.rotulo || [tipo, a.textContent.trim().replace(/\s+/g, ' ').slice(0, 40)].filter(Boolean).join(' · ');
+  if (tipo || a.dataset.rotulo || a.classList.contains('btn')) envia('clique', rotulo);
+});
+
 // Portfólio: o Reel se mexe no hover (computador) ou quando aparece na tela (celular)
-const reels = [...document.querySelectorAll('.reel video')];
-const toca = v => { if (calmo) return; if (!v.src) v.src = v.dataset.loop; v.play().catch(() => {}); };
+const toca = b => {
+  if (calmo) return;
+  let v = b.querySelector('video');
+  if (!v) { v = Object.assign(document.createElement('video'), { muted: true, loop: true, playsInline: true, src: b.dataset.loop }); v.setAttribute('aria-hidden', 'true'); b.prepend(v); }
+  v.play().catch(() => {});
+};
+const para = b => b.querySelector('video')?.pause();
+const cards = [...document.querySelectorAll('.reel[data-loop]')];
 if (matchMedia('(hover: hover)').matches) {
-  reels.forEach(v => { const b = v.parentElement; b.addEventListener('mouseenter', () => toca(v)); b.addEventListener('mouseleave', () => v.pause()); });
+  cards.forEach(b => { b.addEventListener('mouseenter', () => toca(b)); b.addEventListener('mouseleave', () => para(b)); });
 } else {
-  const vis = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? toca(e.target) : e.target.pause()), { threshold: .6 });
-  reels.forEach(v => vis.observe(v));
+  const vis = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? toca(e.target) : para(e.target)), { threshold: .6 });
+  cards.forEach(b => vis.observe(b));
 }
 
 // Filtros
@@ -84,13 +104,30 @@ const filtros = [...document.querySelectorAll('.filtros button')];
 filtros.forEach(f => f.addEventListener('click', () => {
   filtros.forEach(o => o.setAttribute('aria-pressed', String(o === f)));
   document.querySelectorAll('.grade-reels li').forEach(li => li.hidden = !!f.dataset.filtro && !li.dataset.cat.split(' ').includes(f.dataset.filtro));
+  envia('clique', 'Filtro · ' + f.textContent.trim());
 }));
 
 // Player com som em tela cheia (dialog nativo: Esc fecha, foco volta ao card)
 const player = document.querySelector('.player'), pv = player?.querySelector('video');
-document.querySelectorAll('.reel').forEach(b => b.addEventListener('click', () => {
-  pv.src = b.dataset.video; pv.poster = b.querySelector('video').poster; player.showModal(); pv.play().catch(() => {});
+document.querySelectorAll('.reel[data-video]').forEach(b => b.addEventListener('click', () => {
+  pv.src = b.dataset.video; pv.poster = b.querySelector('img')?.src || ''; player.showModal(); pv.play().catch(() => {});
+  envia('play', b.getAttribute('aria-label').replace('Assistir: ', ''));
 }));
 player?.querySelector('.fecha').addEventListener('click', () => player.close());
 player?.addEventListener('click', e => { if (e.target === player) player.close(); });
 player?.addEventListener('close', () => { pv.pause(); pv.removeAttribute('src'); pv.load(); });
+
+// Formulários (diagnóstico e calendário): guarda o contato e segue para o WhatsApp ou libera o conteúdo
+document.querySelectorAll('form[data-lead]').forEach(f => f.addEventListener('submit', e => {
+  e.preventDefault();
+  const d = Object.fromEntries(new FormData(f));
+  envia('lead', f.dataset.lead, d);
+  if (f.dataset.lead === 'diagnostico') {
+    const txt = `Olá! Quero o diagnóstico gratuito da Saruê.\nNome: ${d.nome}\nNegócio: ${d.negocio} (${d.tipo})\nCidade: ${d.cidade}\nInstagram: ${d.instagram}\nMaior desafio: ${d.desafio}`;
+    location.href = 'https://wa.me/5512991152935?text=' + encodeURIComponent(txt);
+  } else {
+    document.querySelector('[data-liberado]')?.removeAttribute('hidden');
+    f.hidden = true;
+    document.querySelector('[data-liberado]')?.scrollIntoView({ behavior: calmo ? 'auto' : 'smooth' });
+  }
+}));

@@ -1,3 +1,6 @@
 node_modules/
 .remotion/
 __pycache__/
+.wrangler/
+__pycache__/
+.dev.vars
