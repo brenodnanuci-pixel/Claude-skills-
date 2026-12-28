@@ -96,6 +96,9 @@ Não faça sozinho, prepare pronto e peça:
 
 1. **Nada inventado.** Número, cliente, depoimento e resultado só com fonte. Dado de
    mercado leva link para quem publicou. Sem fonte, não entra.
+- **Guia é MUITO visual (regra do Breno, 28/12):** gráficos, desenhos, números grandes e pouquíssimo
+  texto; parágrafo solto de no máximo duas linhas. Use os blocos de `tools/guias.py`. Vale para os já
+  publicados. Número de gráfico sempre com fonte.
 2. **Guia bom ou nenhum.** Cada guia responde uma busca de quem contrata, traz algo
    que só a Saruê tem (vídeo, bastidor, case) e termina no diagnóstico. Nada de
    páginas iguais trocando a cidade: só faça página de cidade com trabalho real lá.
