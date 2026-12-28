@@ -44,7 +44,7 @@ def zap(txt):
 def ld(dados):
     return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', **dados}, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
 
-def pagina(caminho, titulo, descricao, corpo, extra=''):
+def pagina(caminho, titulo, descricao, corpo, extra='', capa_og='/assets/og.jpg'):
     url = URL + caminho
     trilha = [('Início', URL + '/')] + ([('Guias', URL + '/guias/')] if re.match('/guias/.', caminho) else []) + [(titulo.split(' · ')[0], url)]
     extra += ld({'@type': 'BreadcrumbList', 'itemListElement': [
@@ -56,6 +56,7 @@ def pagina(caminho, titulo, descricao, corpo, extra=''):
     head = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m[1] + url, head)
     head = re.sub(r'(<meta property="og:title" content=")[^"]*', lambda m: m[1] + e(titulo), head)
     head = re.sub(r'(<meta property="og:description" content=")[^"]*', lambda m: m[1] + e(descricao), head)
+    head = head.replace(URL + '/assets/og.jpg', URL + capa_og)
     head = re.sub(r'<script type="application/ld\+json">.*?</script>\s*', '', head, flags=re.S)
     head = head.replace('<div class="abertura"', '<div hidden class="abertura"').replace('</head>', extra + '</head>')
     destino = RAIZ / caminho.strip('/') / 'index.html' if caminho.endswith('/') else RAIZ / caminho.lstrip('/')
@@ -319,14 +320,15 @@ pagina('/guias/', 'Guias de marketing para pousadas e restaurantes · Saruê',
        + '</ul></section>' + chamada())
 for g in GUIAS:
     u = f'/guias/{g["slug"]}/'
+    capa_guia = f'/assets/capas/{g["slug"]}.jpg'
     corpo = re.sub(r'\{reel:([\w-]+)\}', lambda m: f'<ul class="grade-reels um">{reel(m[1])}</ul>', g['corpo'])
     dia = '/'.join(reversed(g['mudou'].split('-')))
     pagina(u, g['titulo'], g['desc'], topo_pagina('<a href="/guias/">Guias</a>', g['h1'], g['lead'], g['bicho'])
            + f'<article class="guia"><p class="assina">Por Agência Saruê · Atualizado em {dia}</p>{corpo}</article>' + PLAYER
            + leia(*[x['slug'] for x in GUIAS if x is not g]) + chamada(),
-           ld({'@type': 'Article', 'headline': g['nome'], 'description': g['desc'], 'image': URL + '/assets/og.jpg', 'inLanguage': 'pt-BR',
+           ld({'@type': 'Article', 'headline': g['nome'], 'description': g['desc'], 'image': URL + capa_guia, 'inLanguage': 'pt-BR',
                'datePublished': g['publicado'], 'dateModified': g['mudou'], 'mainEntityOfPage': URL + u,
-               'author': {'@type': 'Organization', '@id': URL + '/#agencia', 'name': 'Agência Saruê', 'url': URL + '/'}, 'publisher': {'@id': URL + '/#agencia'}}))
+               'author': {'@type': 'Organization', '@id': URL + '/#agencia', 'name': 'Agência Saruê', 'url': URL + '/'}, 'publisher': {'@id': URL + '/#agencia'}}), capa_guia)
 
 # ---------- 404 ----------
 (RAIZ / '404.html').write_text(
