@@ -5,8 +5,8 @@
 "titulo": "Lanchonete",
 "formato": "Animação",
 "cats": [
-"gastro",
-"motion"
+"animacao",
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -16,8 +16,8 @@
 "titulo": "Restaurante Vô Zé",
 "formato": "Animação",
 "cats": [
-"gastro",
-"motion"
+"animacao",
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -27,7 +27,7 @@
 "titulo": "Vila Lorenzi",
 "formato": "Animação",
 "cats": [
-"motion",
+"animacao",
 "turismo"
 ],
 "resultado": ""
@@ -36,19 +36,9 @@
 "id": "anuncio-academia-feminina",
 "cliente": "Academia",
 "titulo": "Academia",
-"formato": "Anúncio",
+"formato": "Copy Magnética",
 "cats": [
-"anuncio"
-],
-"resultado": ""
-},
-{
-"id": "anuncio-ferrari-brindes",
-"cliente": "Ferrari Brindes",
-"titulo": "Ferrari Brindes",
-"formato": "Anúncio",
-"cats": [
-"anuncio"
+"copy-magnetica"
 ],
 "resultado": ""
 },
@@ -56,9 +46,9 @@
 "id": "anuncio-loteamento-riviera",
 "cliente": "Loteamento Riviera",
 "titulo": "Loteamento Riviera",
-"formato": "Anúncio",
+"formato": "Talking Head",
 "cats": [
-"anuncio"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -66,10 +56,9 @@
 "id": "anuncio-pizzaria-delivery",
 "cliente": "Pizzaria",
 "titulo": "Pizzaria",
-"formato": "Anúncio",
+"formato": "Gastronomia",
 "cats": [
-"anuncio",
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -77,10 +66,9 @@
 "id": "anuncio-restaurante-parmegiana",
 "cliente": "Restaurante",
 "titulo": "Restaurante",
-"formato": "Anúncio",
+"formato": "Gastronomia",
 "cats": [
-"anuncio",
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -88,19 +76,9 @@
 "id": "anuncio-academia-feminina-nostalgia",
 "cliente": "Academia",
 "titulo": "Academia",
-"formato": "Anúncio",
+"formato": "Copy Magnética",
 "cats": [
-"anuncio"
-],
-"resultado": ""
-},
-{
-"id": "anuncio-academia-orangym",
-"cliente": "Orangym",
-"titulo": "Orangym",
-"formato": "Anúncio",
-"cats": [
-"anuncio"
+"copy-magnetica"
 ],
 "resultado": ""
 },
@@ -108,29 +86,9 @@
 "id": "anuncio-academia-orangym-1",
 "cliente": "Orangym",
 "titulo": "Orangym",
-"formato": "Anúncio",
+"formato": "Talking Head",
 "cats": [
-"anuncio"
-],
-"resultado": ""
-},
-{
-"id": "anuncio-academia-orangym-2",
-"cliente": "Orangym",
-"titulo": "Orangym",
-"formato": "Anúncio",
-"cats": [
-"anuncio"
-],
-"resultado": ""
-},
-{
-"id": "anuncio-academia-orangym-3",
-"cliente": "Orangym",
-"titulo": "Orangym",
-"formato": "Anúncio",
-"cats": [
-"anuncio"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -138,9 +96,9 @@
 "id": "anuncio-academia-orangym-4",
 "cliente": "Orangym",
 "titulo": "Orangym",
-"formato": "Anúncio",
+"formato": "Talking Head",
 "cats": [
-"anuncio"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -148,29 +106,9 @@
 "id": "anuncio-fisio-salik-2",
 "cliente": "Flávio Salik",
 "titulo": "Flávio Salik",
-"formato": "Anúncio",
+"formato": "Copy Magnética",
 "cats": [
-"anuncio"
-],
-"resultado": ""
-},
-{
-"id": "anuncio-fisio-salik-3",
-"cliente": "Flávio Salik",
-"titulo": "Flávio Salik",
-"formato": "Anúncio",
-"cats": [
-"anuncio"
-],
-"resultado": ""
-},
-{
-"id": "anuncio-fisio-salik-1",
-"cliente": "Flávio Salik",
-"titulo": "Flávio Salik",
-"formato": "Anúncio",
-"cats": [
-"anuncio"
+"copy-magnetica"
 ],
 "resultado": ""
 },
@@ -178,9 +116,9 @@
 "id": "anuncio-loja-atakarejo",
 "cliente": "Atakarejo",
 "titulo": "Atakarejo",
-"formato": "Anúncio",
+"formato": "Talking Head",
 "cats": [
-"anuncio"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -188,9 +126,9 @@
 "id": "anuncio-nuvah-mercado-livre",
 "cliente": "NUVAH",
 "titulo": "NUVAH",
-"formato": "Anúncio",
+"formato": "Animação",
 "cats": [
-"anuncio"
+"animacao"
 ],
 "resultado": ""
 },
@@ -198,10 +136,9 @@
 "id": "anuncio-padaria-natal",
 "cliente": "Padaria",
 "titulo": "Padaria",
-"formato": "Anúncio",
+"formato": "Gastronomia",
 "cats": [
-"anuncio",
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -209,9 +146,9 @@
 "id": "anuncio-planteon-1",
 "cliente": "PlanteON",
 "titulo": "PlanteON",
-"formato": "Anúncio",
+"formato": "Talking Head",
 "cats": [
-"anuncio"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -219,9 +156,9 @@
 "id": "anuncio-planteon-2",
 "cliente": "PlanteON",
 "titulo": "PlanteON",
-"formato": "Anúncio",
+"formato": "Talking Head",
 "cats": [
-"anuncio"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -229,9 +166,9 @@
 "id": "anuncio-turismo-1-4x4",
 "cliente": "Passeio 4x4",
 "titulo": "Passeio 4x4",
-"formato": "Anúncio",
+"formato": "Talking Head",
 "cats": [
-"anuncio",
+"talking-head",
 "turismo"
 ],
 "resultado": ""
@@ -240,9 +177,9 @@
 "id": "anuncio-turismo-2-swiss",
 "cliente": "Turismo",
 "titulo": "Turismo",
-"formato": "Anúncio",
+"formato": "Copy Magnética",
 "cats": [
-"anuncio",
+"copy-magnetica",
 "turismo"
 ],
 "resultado": ""
@@ -251,9 +188,9 @@
 "id": "anuncio-turismo-3-4x4",
 "cliente": "Passeio 4x4",
 "titulo": "Passeio 4x4",
-"formato": "Anúncio",
+"formato": "Depoimento",
 "cats": [
-"anuncio",
+"depoimento",
 "turismo"
 ],
 "resultado": ""
@@ -262,20 +199,10 @@
 "id": "anuncio-turismo-4-swiss",
 "cliente": "Turismo",
 "titulo": "Turismo",
-"formato": "Anúncio",
+"formato": "Copy Magnética",
 "cats": [
-"anuncio",
+"copy-magnetica",
 "turismo"
-],
-"resultado": ""
-},
-{
-"id": "anuncio-workshop-fisio",
-"cliente": "Flávio Salik",
-"titulo": "Flávio Salik",
-"formato": "Anúncio",
-"cats": [
-"anuncio"
 ],
 "resultado": ""
 },
@@ -285,6 +212,7 @@
 "titulo": "Ubatuba",
 "formato": "Cinematográfico",
 "cats": [
+"cinematografico",
 "turismo"
 ],
 "resultado": ""
@@ -295,7 +223,8 @@
 "titulo": "HomeCookie",
 "formato": "Cinematográfico",
 "cats": [
-"gastro",
+"cinematografico",
+"gastronomia",
 "turismo"
 ],
 "resultado": ""
@@ -306,6 +235,7 @@
 "titulo": "Tour",
 "formato": "Cinematográfico",
 "cats": [
+"cinematografico",
 "turismo"
 ],
 "resultado": ""
@@ -316,6 +246,7 @@
 "titulo": "Tour",
 "formato": "Cinematográfico",
 "cats": [
+"cinematografico",
 "turismo"
 ],
 "resultado": ""
@@ -326,6 +257,7 @@
 "titulo": "Tour",
 "formato": "Cinematográfico",
 "cats": [
+"cinematografico",
 "turismo"
 ],
 "resultado": ""
@@ -334,9 +266,9 @@
 "id": "corte-de-podcast-academia-orangym",
 "cliente": "Orangym",
 "titulo": "Orangym",
-"formato": "Corte de podcast",
+"formato": "Podcasts e Cortes",
 "cats": [
-"gente"
+"podcasts-e-cortes"
 ],
 "resultado": ""
 },
@@ -344,9 +276,9 @@
 "id": "corte-de-podcast-ibm",
 "cliente": "Podcast",
 "titulo": "Podcast",
-"formato": "Corte de podcast",
+"formato": "Podcasts e Cortes",
 "cats": [
-"gente"
+"podcasts-e-cortes"
 ],
 "resultado": ""
 },
@@ -354,10 +286,10 @@
 "id": "corte-de-podcast-thefoodiesclub-portugal-2",
 "cliente": "The Foodies Club",
 "titulo": "The Foodies Club",
-"formato": "Corte de podcast",
+"formato": "Podcasts e Cortes",
 "cats": [
-"gastro",
-"gente"
+"gastronomia",
+"podcasts-e-cortes"
 ],
 "resultado": ""
 },
@@ -365,10 +297,10 @@
 "id": "corte-de-podcast-thefoodiesclub-portugal",
 "cliente": "The Foodies Club",
 "titulo": "The Foodies Club",
-"formato": "Corte de podcast",
+"formato": "Podcasts e Cortes",
 "cats": [
-"gastro",
-"gente"
+"gastronomia",
+"podcasts-e-cortes"
 ],
 "resultado": ""
 },
@@ -376,10 +308,10 @@
 "id": "corte-de-realityshow-cdb",
 "cliente": "Reality",
 "titulo": "Reality",
-"formato": "Corte de reality",
+"formato": "Podcasts e Cortes",
 "cats": [
-"gastro",
-"gente"
+"gastronomia",
+"podcasts-e-cortes"
 ],
 "resultado": ""
 },
@@ -387,10 +319,10 @@
 "id": "corte-de-realityshow-stb-caio",
 "cliente": "Shaking The Bar",
 "titulo": "Shaking The Bar",
-"formato": "Corte de reality",
+"formato": "Podcasts e Cortes",
 "cats": [
-"gastro",
-"gente"
+"gastronomia",
+"podcasts-e-cortes"
 ],
 "resultado": "2,7 mil views"
 },
@@ -398,10 +330,10 @@
 "id": "corte-de-realityshow-stb-thiago",
 "cliente": "Shaking The Bar",
 "titulo": "Shaking The Bar",
-"formato": "Corte de reality",
+"formato": "Podcasts e Cortes",
 "cats": [
-"gastro",
-"gente"
+"gastronomia",
+"podcasts-e-cortes"
 ],
 "resultado": ""
 },
@@ -463,7 +395,9 @@
 "cliente": "Campeonato de canoagem",
 "titulo": "Campeonato de canoagem",
 "formato": "Evento",
-"cats": [],
+"cats": [
+"evento"
+],
 "resultado": ""
 },
 {
@@ -471,16 +405,18 @@
 "cliente": "Orangym",
 "titulo": "Orangym",
 "formato": "Evento",
-"cats": [],
+"cats": [
+"evento"
+],
 "resultado": ""
 },
 {
 "id": "foodporn-camelia-panquecas",
 "cliente": "Camelia",
 "titulo": "Camelia",
-"formato": "Food porn",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -488,9 +424,9 @@
 "id": "foodporn-camelia",
 "cliente": "Camelia",
 "titulo": "Camelia",
-"formato": "Food porn",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -498,9 +434,9 @@
 "id": "foodporn-chocolate-quente",
 "cliente": "Chocolate quente",
 "titulo": "Chocolate quente",
-"formato": "Food porn",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -508,9 +444,9 @@
 "id": "foodporn-drink",
 "cliente": "Drink",
 "titulo": "Drink",
-"formato": "Food porn",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -518,9 +454,9 @@
 "id": "foodporn-lea",
 "cliente": "Léa",
 "titulo": "Léa",
-"formato": "Food porn",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -528,9 +464,9 @@
 "id": "foodporn-pizzaria-queijo",
 "cliente": "Pizzaria",
 "titulo": "Pizzaria",
-"formato": "Food porn",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -538,9 +474,9 @@
 "id": "foodporn-pizzaria-marguerita",
 "cliente": "Pizzaria",
 "titulo": "Pizzaria",
-"formato": "Food porn",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -548,9 +484,9 @@
 "id": "foodporn-wilson-hotdog",
 "cliente": "Wilson Hot Dog",
 "titulo": "Wilson Hot Dog",
-"formato": "Food porn",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -558,35 +494,29 @@
 "id": "foodporn-padaria-natal",
 "cliente": "Padaria",
 "titulo": "Padaria",
-"formato": "Food porn",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
-"resultado": ""
-},
-{
-"id": "institucional-alvigo",
-"cliente": "Alvigo",
-"titulo": "Alvigo",
-"formato": "Institucional",
-"cats": [],
 "resultado": ""
 },
 {
 "id": "institucional-vphealth",
 "cliente": "VP Health",
 "titulo": "VP Health",
-"formato": "Institucional",
-"cats": [],
+"formato": "Cinematográfico",
+"cats": [
+"cinematografico"
+],
 "resultado": ""
 },
 {
 "id": "motion-graphics-convicta-belem",
 "cliente": "ConVICTA Belém",
 "titulo": "ConVICTA Belém",
-"formato": "Motion graphics",
+"formato": "Animação",
 "cats": [
-"motion"
+"animacao"
 ],
 "resultado": ""
 },
@@ -594,9 +524,9 @@
 "id": "talking-head-advogada-narregis",
 "cliente": "Narregis",
 "titulo": "Narregis",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -604,9 +534,9 @@
 "id": "talking-head-advogada",
 "cliente": "Advogada",
 "titulo": "Advogada",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -614,9 +544,9 @@
 "id": "talking-head-caio-consertada",
 "cliente": "Caio",
 "titulo": "Caio",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -624,9 +554,9 @@
 "id": "talking-head-marina-marques-2",
 "cliente": "Marina Marques",
 "titulo": "Marina Marques",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -634,9 +564,9 @@
 "id": "talking-head-marina-marques",
 "cliente": "Marina Marques",
 "titulo": "Marina Marques",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -644,9 +574,9 @@
 "id": "talking-head-pastor-bruno-2",
 "cliente": "Pastor Bruno",
 "titulo": "Pastor Bruno",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -654,9 +584,9 @@
 "id": "talking-head-pastor-bruno",
 "cliente": "Pastor Bruno",
 "titulo": "Pastor Bruno",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -664,9 +594,9 @@
 "id": "talking-head-pastor-bruno3",
 "cliente": "Pastor Bruno",
 "titulo": "Pastor Bruno",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -674,9 +604,9 @@
 "id": "talking-head-vitor-fernandes-2",
 "cliente": "Vitor Fernandes",
 "titulo": "Vitor Fernandes",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -684,9 +614,9 @@
 "id": "talking-head-vitor-fernandes",
 "cliente": "Vitor Fernandes",
 "titulo": "Vitor Fernandes",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -694,9 +624,9 @@
 "id": "talking-head-agencia-action-1",
 "cliente": "Agência Action",
 "titulo": "Agência Action",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gente"
+"talking-head"
 ],
 "resultado": ""
 },
@@ -704,10 +634,10 @@
 "id": "talking-head-sommeliere-debora-breginski-1",
 "cliente": "Débora Breginski",
 "titulo": "Débora Breginski",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gastro",
-"gente"
+"gastronomia",
+"talking-head"
 ],
 "resultado": ""
 },
@@ -715,10 +645,10 @@
 "id": "talking-head-sommeliere-debora-breginski-2",
 "cliente": "Débora Breginski",
 "titulo": "Débora Breginski",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gastro",
-"gente"
+"gastronomia",
+"talking-head"
 ],
 "resultado": ""
 },
@@ -726,10 +656,10 @@
 "id": "talking-head-sommeliere-debora-breginski-3",
 "cliente": "Débora Breginski",
 "titulo": "Débora Breginski",
-"formato": "Talking head",
+"formato": "Talking Head",
 "cats": [
-"gastro",
-"gente"
+"gastronomia",
+"talking-head"
 ],
 "resultado": ""
 },
@@ -737,9 +667,10 @@
 "id": "teaser-caipirinha",
 "cliente": "Caipirinha",
 "titulo": "Caipirinha",
-"formato": "Teaser",
+"formato": "Cinematográfico",
 "cats": [
-"gastro"
+"cinematografico",
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -747,17 +678,19 @@
 "id": "teaser-flavio-salik",
 "cliente": "Flávio Salik",
 "titulo": "Flávio Salik",
-"formato": "Teaser",
-"cats": [],
+"formato": "Copy Magnética",
+"cats": [
+"copy-magnetica"
+],
 "resultado": ""
 },
 {
 "id": "teaser-happy-hour-bar",
 "cliente": "Happy hour",
 "titulo": "Happy hour",
-"formato": "Teaser",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -765,8 +698,10 @@
 "id": "teaser-nuvah-tela",
 "cliente": "NUVAH",
 "titulo": "NUVAH",
-"formato": "Teaser",
-"cats": [],
+"formato": "Animação",
+"cats": [
+"animacao"
+],
 "resultado": ""
 },
 {
@@ -774,7 +709,9 @@
 "cliente": "Marina Marques",
 "titulo": "Marina Marques",
 "formato": "Trend",
-"cats": [],
+"cats": [
+"trend"
+],
 "resultado": "1,8 mi views"
 },
 {
@@ -782,7 +719,9 @@
 "cliente": "Academia",
 "titulo": "Academia",
 "formato": "Trend",
-"cats": [],
+"cats": [
+"trend"
+],
 "resultado": ""
 },
 {
@@ -790,16 +729,18 @@
 "cliente": "Casamento",
 "titulo": "Casamento",
 "formato": "Trend",
-"cats": [],
+"cats": [
+"trend"
+],
 "resultado": ""
 },
 {
 "id": "trend-desafio-dos-sabores-pizzaria",
 "cliente": "Pizzaria",
 "titulo": "Pizzaria",
-"formato": "Trend",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -807,9 +748,9 @@
 "id": "trend-restaurante",
 "cliente": "Restaurante",
 "titulo": "Restaurante",
-"formato": "Trend",
+"formato": "Gastronomia",
 "cats": [
-"gastro"
+"gastronomia"
 ],
 "resultado": ""
 },
@@ -819,6 +760,7 @@
 "titulo": "Turismo",
 "formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -829,6 +771,7 @@
 "titulo": "Turismo",
 "formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -838,26 +781,8 @@
 "cliente": "NUVAH",
 "titulo": "NUVAH",
 "formato": "Trend",
-"cats": [],
-"resultado": ""
-},
-{
-"id": "upsell-mkt-vitor-fernandes",
-"cliente": "Vitor Fernandes",
-"titulo": "Vitor Fernandes",
-"formato": "Página de venda",
 "cats": [
-"gente"
-],
-"resultado": ""
-},
-{
-"id": "upsell-nutricao-patricia-stenico",
-"cliente": "Patrícia Stenico",
-"titulo": "Patrícia Stenico",
-"formato": "Página de venda",
-"cats": [
-"gente"
+"trend"
 ],
 "resultado": ""
 },
@@ -865,9 +790,9 @@
 "id": "vinheta-de-podcast",
 "cliente": "Podcast",
 "titulo": "Podcast",
-"formato": "Vinheta",
+"formato": "Podcasts e Cortes",
 "cats": [
-"motion"
+"podcasts-e-cortes"
 ],
 "resultado": ""
 },
@@ -875,8 +800,9 @@
 "id": "julia-aquamarina-2-sem-legenda",
 "cliente": "Paraty",
 "titulo": "Aquamarina",
-"formato": "História",
+"formato": "Copy Magnética",
 "cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": ""
@@ -885,28 +811,20 @@
 "id": "historia-junior-arua",
 "cliente": "Pousada Aruá",
 "titulo": "A história do Junior",
-"formato": "História",
+"formato": "Copy Magnética",
 "cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": "640 mil views"
 },
 {
-"id": "pt-2-historia-junior-arua-remake",
-"cliente": "Pousada Aruá",
-"titulo": "A história do Junior, parte 2 (nova versão)",
-"formato": "História",
-"cats": [
-"turismo"
-],
-"resultado": ""
-},
-{
 "id": "pouso-de-icaro-roteiro-4-dias",
 "cliente": "Pouso de Ícaro",
 "titulo": "Roteiro de 4 dias",
-"formato": "História",
+"formato": "Copy Magnética",
 "cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": "436 mil views"
@@ -926,8 +844,9 @@
 "id": "lancha-mamangua",
 "cliente": "Paraty",
 "titulo": "Lancha no Mamanguá",
-"formato": "Passeio",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -936,8 +855,9 @@
 "id": "passeio-de-escuna-versao-sirena",
 "cliente": "Paraty Sirena Tours",
 "titulo": "Passeio de escuna",
-"formato": "Passeio",
+"formato": "Copy Magnética",
 "cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": ""
@@ -946,8 +866,9 @@
 "id": "pico-do-pao-de-acucar",
 "cliente": "Paraty",
 "titulo": "Pico do Pão de Açúcar",
-"formato": "Passeio",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -956,18 +877,9 @@
 "id": "bolo-de-chocolate",
 "cliente": "Pousada em Paraty",
 "titulo": "Bolo de chocolate",
-"formato": "Hospedagem",
+"formato": "Gastronomia",
 "cats": [
-"turismo"
-],
-"resultado": ""
-},
-{
-"id": "quarto-3b",
-"cliente": "Pousada em Paraty",
-"titulo": "Quarto 3B",
-"formato": "Hospedagem",
-"cats": [
+"gastronomia",
 "turismo"
 ],
 "resultado": ""
@@ -976,8 +888,9 @@
 "id": "quarto-antes-x-depois",
 "cliente": "Pousada em Paraty",
 "titulo": "Quarto: antes e depois",
-"formato": "Hospedagem",
+"formato": "Cinematográfico",
 "cats": [
+"cinematografico",
 "turismo"
 ],
 "resultado": ""
@@ -986,8 +899,9 @@
 "id": "a-gente-em-paraty",
 "cliente": "Paraty",
 "titulo": "A gente em Paraty",
-"formato": "Lifestyle",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -996,8 +910,9 @@
 "id": "celular-off",
 "cliente": "Paraty",
 "titulo": "Celular off",
-"formato": "Lifestyle",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -1006,8 +921,9 @@
 "id": "vibe-de-praia",
 "cliente": "Paraty",
 "titulo": "Vibe de praia",
-"formato": "Lifestyle",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -1016,8 +932,9 @@
 "id": "loja-de-balao",
 "cliente": "Paraty",
 "titulo": "Loja de balão",
-"formato": "Destino",
+"formato": "Copy Magnética",
 "cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": ""
@@ -1026,8 +943,9 @@
 "id": "programacao-paraty",
 "cliente": "Paraty",
 "titulo": "Programação de Paraty",
-"formato": "Destino",
+"formato": "Evento",
 "cats": [
+"evento",
 "turismo"
 ],
 "resultado": ""
@@ -1036,18 +954,9 @@
 "id": "cafe-icaro-com-duda",
 "cliente": "Pouso de Ícaro",
 "titulo": "Café com a Duda",
-"formato": "Hospedagem",
+"formato": "Copy Magnética",
 "cats": [
-"turismo"
-],
-"resultado": ""
-},
-{
-"id": "quarto-grande-excursao",
-"cliente": "Pousada em Paraty",
-"titulo": "Quarto para excursão",
-"formato": "Hospedagem",
-"cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": ""
@@ -1056,8 +965,9 @@
 "id": "agua-cristalina",
 "cliente": "Paraty Sirena Tours",
 "titulo": "Água cristalina",
-"formato": "Passeio",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -1066,8 +976,9 @@
 "id": "gruta-secreta",
 "cliente": "Paraty Sirena Tours",
 "titulo": "Gruta secreta",
-"formato": "Passeio",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -1076,18 +987,9 @@
 "id": "pico-pao-de-acucar",
 "cliente": "Paraty Sirena Tours",
 "titulo": "Pico do Pão de Açúcar",
-"formato": "Passeio",
+"formato": "Trend",
 "cats": [
-"turismo"
-],
-"resultado": ""
-},
-{
-"id": "vendedor-fernando",
-"cliente": "Paraty Sirena Tours",
-"titulo": "O vendedor Fernando",
-"formato": "Passeio",
-"cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -1096,8 +998,9 @@
 "id": "icaro-desempre-paraty",
 "cliente": "Pouso de Ícaro",
 "titulo": "Desempre em Paraty",
-"formato": "História",
+"formato": "Copy Magnética",
 "cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": "39 mil views"
@@ -1106,8 +1009,9 @@
 "id": "pt-2-historia-junior-arua",
 "cliente": "Pousada Aruá",
 "titulo": "A história do Junior, parte 2",
-"formato": "História",
+"formato": "Copy Magnética",
 "cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": ""
@@ -1118,6 +1022,7 @@
 "titulo": "Workshop de coquetelaria",
 "formato": "Evento",
 "cats": [
+"evento",
 "turismo"
 ],
 "resultado": ""
@@ -1126,8 +1031,9 @@
 "id": "casa-da-farinha",
 "cliente": "Paraty",
 "titulo": "Casa da Farinha",
-"formato": "Passeio",
+"formato": "Talking Head",
 "cats": [
+"talking-head",
 "turismo"
 ],
 "resultado": ""
@@ -1136,8 +1042,9 @@
 "id": "comparacao-de-praias",
 "cliente": "Paraty",
 "titulo": "Comparação de praias",
-"formato": "Passeio",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -1146,8 +1053,9 @@
 "id": "escuna-pet-friendly",
 "cliente": "Paraty",
 "titulo": "Escuna pet friendly",
-"formato": "Passeio",
+"formato": "Copy Magnética",
 "cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": ""
@@ -1156,8 +1064,9 @@
 "id": "julia-fotografa-a-bordo",
 "cliente": "Paraty",
 "titulo": "Fotógrafa a bordo",
-"formato": "Passeio",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -1166,8 +1075,9 @@
 "id": "palmito-extincao",
 "cliente": "Paraty",
 "titulo": "Palmito em extinção",
-"formato": "Passeio",
+"formato": "Talking Head",
 "cats": [
+"talking-head",
 "turismo"
 ],
 "resultado": ""
@@ -1176,8 +1086,9 @@
 "id": "saco-mamangua-laura",
 "cliente": "Paraty",
 "titulo": "Saco do Mamanguá",
-"formato": "Passeio",
+"formato": "Copy Magnética",
 "cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": ""
@@ -1186,18 +1097,9 @@
 "id": "cfe-da-manha-icaro",
 "cliente": "Pouso de Ícaro",
 "titulo": "Café da manhã",
-"formato": "Hospedagem",
+"formato": "Copy Magnética",
 "cats": [
-"turismo"
-],
-"resultado": ""
-},
-{
-"id": "quarto-10",
-"cliente": "Pousada em Paraty",
-"titulo": "Quarto 10",
-"formato": "Hospedagem",
-"cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": ""
@@ -1206,18 +1108,9 @@
 "id": "reforma-arua",
 "cliente": "Pousada Aruá",
 "titulo": "A reforma",
-"formato": "Hospedagem",
+"formato": "Copy Magnética",
 "cats": [
-"turismo"
-],
-"resultado": ""
-},
-{
-"id": "video-voucher",
-"cliente": "Pousada em Paraty",
-"titulo": "Vídeo-voucher",
-"formato": "Hospedagem",
-"cats": [
+"copy-magnetica",
 "turismo"
 ],
 "resultado": ""
@@ -1226,8 +1119,9 @@
 "id": "6h-muito-cedo",
 "cliente": "Paraty",
 "titulo": "6h, muito cedo",
-"formato": "Lifestyle",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -1236,8 +1130,9 @@
 "id": "a-vida-diz-calma",
 "cliente": "Paraty",
 "titulo": "A vida diz calma",
-"formato": "Lifestyle",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -1246,8 +1141,9 @@
 "id": "a-vida-se-nao-gostarem-de-voce",
 "cliente": "Paraty",
 "titulo": "Se não gostarem de você",
-"formato": "Lifestyle",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""
@@ -1256,8 +1152,9 @@
 "id": "lifestyle-paraty",
 "cliente": "Paraty",
 "titulo": "Lifestyle",
-"formato": "Lifestyle",
+"formato": "Cinematográfico",
 "cats": [
+"cinematografico",
 "turismo"
 ],
 "resultado": ""
@@ -1266,8 +1163,9 @@
 "id": "inauguracao-da-arua",
 "cliente": "Pousada Aruá",
 "titulo": "Inauguração",
-"formato": "Hospedagem",
+"formato": "Evento",
 "cats": [
+"evento",
 "turismo"
 ],
 "resultado": ""
@@ -1276,8 +1174,9 @@
 "id": "compre-cerveja-e-ganhe-um-brinde",
 "cliente": "Paraty Sirena Tours",
 "titulo": "Compre cerveja, ganhe brinde",
-"formato": "Passeio",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": "3 mi views"
@@ -1286,7 +1185,7 @@
 "id": "depoimento-isa-e-jonatan",
 "cliente": "Paraty Sirena Tours",
 "titulo": "Depoimento da Isa e do Jonatan",
-"formato": "Passeio",
+"formato": "Depoimento",
 "cats": [
 "depoimento",
 "turismo"
@@ -1297,8 +1196,9 @@
 "id": "gruta-secreta-paraty",
 "cliente": "Paraty Sirena Tours",
 "titulo": "Gruta secreta, versão 2",
-"formato": "Passeio",
+"formato": "Trend",
 "cats": [
+"trend",
 "turismo"
 ],
 "resultado": ""

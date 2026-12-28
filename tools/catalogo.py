@@ -75,11 +75,131 @@ RESULTADOS = {
     'pouso-de-icaro-roteiro-4-dias': '436 mil views',
     'icaro-desempre-paraty': '39 mil views',
 }
-DESTAQUES = ['historia-junior-arua', 'anuncio-academia-orangym-1', 'foodporn-pizzaria-marguerita', 'corte-de-realityshow-stb-caio',
-             'cinematografico-ubatuba', 'animacao-restaurante-vo-ze', 'talking-head-sommeliere-debora-breginski-1', 'teaser-nuvah-tela',
-             'depoimento-de-turismo-cicloturismo', 'motion-graphics-convicta-belem', 'corte-de-podcast-thefoodiesclub-portugal',
-             'anuncio-planteon-1', 'vila-lorenzi-pular-na-terra', 'trend-turismo']
+DESTAQUES = ['historia-junior-arua', 'compre-cerveja-e-ganhe-um-brinde', 'foodporn-pizzaria-marguerita', 'corte-de-realityshow-stb-caio',
+             'cinematografico-ubatuba', 'animacao-restaurante-vo-ze', 'talking-head-sommeliere-debora-breginski-1', 'pouso-de-icaro-roteiro-4-dias',
+             'depoimento-de-turismo-cicloturismo', 'foodporn-camelia', 'corte-de-podcast-thefoodiesclub-portugal',
+             'icaro-desempre-paraty', 'vila-lorenzi-pular-na-terra', 'trend-turismo']
 DEPOIMENTOS = ['depoimento-movvigo', 'depoimento-de-turismo-cicloturismo', 'depoimento-isa-e-jonatan', 'depoimento-de-turismo-jeep-tour']
+
+# Pasta atual de cada vídeo no PORTFOLIO do Breno (reorganizado em 28/12/2026). Só entra no site o que está aqui.
+# Fora: CPL (vídeos longos de YouTube), Estáticos, e as duplicatas Depoimento Sirena - Carlos (= Jeep Tour) e Helicóptero (= Trend Turismo 2).
+CATEGORIA = {
+    '6h-muito-cedo': 'Trend',
+    'a-gente-em-paraty': 'Trend',
+    'a-vida-diz-calma': 'Trend',
+    'a-vida-se-nao-gostarem-de-voce': 'Trend',
+    'agua-cristalina': 'Trend',
+    'animacao-lanchonete': 'Animação',
+    'animacao-restaurante-vo-ze': 'Animação',
+    'anuncio-academia-feminina': 'Copy Magnética',
+    'anuncio-academia-feminina-nostalgia': 'Copy Magnética',
+    'anuncio-academia-orangym-1': 'Talking Head',
+    'anuncio-academia-orangym-4': 'Talking Head',
+    'anuncio-fisio-salik-2': 'Copy Magnética',
+    'anuncio-loja-atakarejo': 'Talking Head',
+    'anuncio-loteamento-riviera': 'Talking Head',
+    'anuncio-nuvah-mercado-livre': 'Animação',
+    'anuncio-padaria-natal': 'Gastronomia',
+    'anuncio-pizzaria-delivery': 'Gastronomia',
+    'anuncio-planteon-1': 'Talking Head',
+    'anuncio-planteon-2': 'Talking Head',
+    'anuncio-restaurante-parmegiana': 'Gastronomia',
+    'anuncio-turismo-1-4x4': 'Talking Head',
+    'anuncio-turismo-2-swiss': 'Copy Magnética',
+    'anuncio-turismo-3-4x4': 'Depoimento',
+    'anuncio-turismo-4-swiss': 'Copy Magnética',
+    'bolo-de-chocolate': 'Gastronomia',
+    'cafe-icaro-com-duda': 'Copy Magnética',
+    'casa-da-farinha': 'Talking Head',
+    'celular-off': 'Trend',
+    'cfe-da-manha-icaro': 'Copy Magnética',
+    'cinematografico-homecookie': 'Cinematográfico',
+    'cinematografico-ubatuba': 'Cinematográfico',
+    'comparacao-de-praias': 'Trend',
+    'compre-cerveja-e-ganhe-um-brinde': 'Trend',
+    'corte-de-podcast-academia-orangym': 'Podcasts e Cortes',
+    'corte-de-podcast-ibm': 'Podcasts e Cortes',
+    'corte-de-podcast-thefoodiesclub-portugal': 'Podcasts e Cortes',
+    'corte-de-podcast-thefoodiesclub-portugal-2': 'Podcasts e Cortes',
+    'corte-de-realityshow-cdb': 'Podcasts e Cortes',
+    'corte-de-realityshow-stb-caio': 'Podcasts e Cortes',
+    'corte-de-realityshow-stb-thiago': 'Podcasts e Cortes',
+    'depoimento-de-curso-fisio': 'Depoimento',
+    'depoimento-de-turismo-4x4': 'Depoimento',
+    'depoimento-de-turismo-cicloturismo': 'Depoimento',
+    'depoimento-de-turismo-jeep-tour': 'Depoimento',
+    'depoimento-isa-e-jonatan': 'Depoimento',
+    'depoimento-jeep-domenik-ingles': 'Depoimento',
+    'depoimento-movvigo': 'Depoimento',
+    'escuna-pet-friendly': 'Copy Magnética',
+    'evento-campeonato-de-canoagem': 'Evento',
+    'evento-corrida-de-rua-orangym': 'Evento',
+    'foodporn-camelia': 'Gastronomia',
+    'foodporn-camelia-panquecas': 'Gastronomia',
+    'foodporn-chocolate-quente': 'Gastronomia',
+    'foodporn-drink': 'Gastronomia',
+    'foodporn-lea': 'Gastronomia',
+    'foodporn-padaria-natal': 'Gastronomia',
+    'foodporn-pizzaria-marguerita': 'Gastronomia',
+    'foodporn-pizzaria-queijo': 'Gastronomia',
+    'foodporn-wilson-hotdog': 'Gastronomia',
+    'gruta-secreta': 'Trend',
+    'gruta-secreta-paraty': 'Trend',
+    'historia-junior-arua': 'Copy Magnética',
+    'icaro-desempre-paraty': 'Copy Magnética',
+    'inauguracao-da-arua': 'Evento',
+    'institucional-vphealth': 'Cinematográfico',
+    'julia-aquamarina-2-sem-legenda': 'Copy Magnética',
+    'julia-fotografa-a-bordo': 'Trend',
+    'lancha-mamangua': 'Trend',
+    'lifestyle-paraty': 'Cinematográfico',
+    'loja-de-balao': 'Copy Magnética',
+    'motion-graphics-convicta-belem': 'Animação',
+    'palmito-extincao': 'Talking Head',
+    'passeio-de-escuna-versao-sirena': 'Copy Magnética',
+    'pico-do-pao-de-acucar': 'Trend',
+    'pico-pao-de-acucar': 'Trend',
+    'pouso-de-icaro-roteiro-4-dias': 'Copy Magnética',
+    'programacao-paraty': 'Evento',
+    'pt-2-historia-junior-arua': 'Copy Magnética',
+    'quarto-antes-x-depois': 'Cinematográfico',
+    'react-marina-marques-viral': 'Trend',
+    'reforma-arua': 'Copy Magnética',
+    'saco-mamangua-laura': 'Copy Magnética',
+    'talking-head-advogada': 'Talking Head',
+    'talking-head-advogada-narregis': 'Talking Head',
+    'talking-head-agencia-action-1': 'Talking Head',
+    'talking-head-caio-consertada': 'Talking Head',
+    'talking-head-marina-marques': 'Talking Head',
+    'talking-head-marina-marques-2': 'Talking Head',
+    'talking-head-pastor-bruno': 'Talking Head',
+    'talking-head-pastor-bruno-2': 'Talking Head',
+    'talking-head-pastor-bruno3': 'Talking Head',
+    'talking-head-sommeliere-debora-breginski-1': 'Talking Head',
+    'talking-head-sommeliere-debora-breginski-2': 'Talking Head',
+    'talking-head-sommeliere-debora-breginski-3': 'Talking Head',
+    'talking-head-vitor-fernandes': 'Talking Head',
+    'talking-head-vitor-fernandes-2': 'Talking Head',
+    'teaser-caipirinha': 'Cinematográfico',
+    'teaser-flavio-salik': 'Copy Magnética',
+    'teaser-happy-hour-bar': 'Gastronomia',
+    'teaser-nuvah-tela': 'Animação',
+    'tour-beach-samui': 'Cinematográfico',
+    'tour-esmeril': 'Cinematográfico',
+    'tour-sala': 'Cinematográfico',
+    'trend-academia': 'Trend',
+    'trend-casamento-pintura': 'Trend',
+    'trend-desafio-dos-sabores-pizzaria': 'Gastronomia',
+    'trend-nuvah-gel-escorrendo': 'Trend',
+    'trend-restaurante': 'Gastronomia',
+    'trend-turismo': 'Trend',
+    'trend-turismo-2': 'Trend',
+    'vibe-de-praia': 'Trend',
+    'vila-lorenzi-pular-na-terra': 'Animação',
+    'vinheta-de-podcast': 'Podcasts e Cortes',
+    'workshop-de-coquetearia': 'Evento',
+}
+FILTROS = ['Gastronomia', 'Copy Magnética', 'Cinematográfico', 'Trend', 'Talking Head', 'Depoimento', 'Evento', 'Animação', 'Podcasts e Cortes']
 
 def item(caminho):
     partes = caminho.split('/')
@@ -106,6 +226,10 @@ def item(caminho):
             tema = next(((t, e) for k, t, e in TEMAS if k in s), None)
             if not cliente and tema: cliente = tema[0]; cats |= tema[1]
             titulo = cliente or formato
+    pasta = CATEGORIA.get(s)
+    if pasta:  # a pasta do Breno manda no formato e na categoria; turismo e gastronomia seguem como recortes
+        formato = pasta
+        cats = {slug(pasta)} | (cats & {'turismo'}) | ({'gastronomia'} if 'gastro' in cats else set())
     return {'id': s, 'cliente': cliente or titulo, 'titulo': titulo, 'formato': formato, 'cats': sorted(cats),
             'resultado': RESULTADOS.get(s, '')}
 
@@ -114,6 +238,7 @@ if __name__ == '__main__':
     import json, sys, pathlib
     pasta = pathlib.Path(sys.argv[2])
     itens = [item(l.rsplit('|', 1)[0]) for l in open(sys.argv[1]) if l.strip()]
-    itens = [i for i in itens if (pasta / f"{i['id']}.mp4").exists()]
+    itens = [i for i in itens if i['id'] in CATEGORIA and (pasta / f"{i['id']}.mp4").exists()]
+    assert len(itens) == len(CATEGORIA), set(CATEGORIA) - {i['id'] for i in itens}
     (pasta / 'catalogo.json').write_text(json.dumps(itens, ensure_ascii=False, indent=0))
     print(len(itens), 'vídeos no catálogo')

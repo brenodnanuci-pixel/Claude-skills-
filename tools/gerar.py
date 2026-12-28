@@ -3,7 +3,7 @@ Uso: python3 tools/gerar.py   (refaz site/portfolio, cases/paraty, turismo, gast
 contato, calendario, 404.html, sitemap.xml e os blocos marcados da home)."""
 import datetime, hashlib, json, re, html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
-from catalogo import DESTAQUES, DEPOIMENTOS
+from catalogo import DESTAQUES, DEPOIMENTOS, FILTROS, slug
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent / 'site'
 URL = 'https://agenciasarue.com.br'
@@ -26,8 +26,8 @@ def reel(i, mostra_resultado=True):
 def grade(ids, filtros=True):
     f = ''
     if filtros:
-        ops = [('', 'Todos'), ('turismo', 'Turismo'), ('gastro', 'Gastronomia'), ('anuncio', 'Anúncios'), ('gente', 'Pessoas e cortes'),
-               ('depoimento', 'Depoimentos'), ('motion', 'Animação')]
+        ops = [('', 'Todos'), ('turismo', 'Turismo')] + [(slug(n), n) for n in FILTROS]
+        ops = [(k, n) for k, n in ops if not k or any(k in CAT[i]['cats'] for i in ids)]
         f = ('<div class="filtros" role="group" aria-label="Filtrar trabalhos">' + ''.join(
             f'<button aria-pressed="{"true" if not k else "false"}" data-filtro="{k}">{n}</button>' for k, n in ops) + '</div>')
     return f + '<ul class="grade-reels">' + ''.join(reel(i) for i in ids) + '</ul>' + PLAYER
@@ -78,7 +78,8 @@ def topo_pagina(rotulo, titulo, texto=''):
       {f'<p class="lead surge">{texto}</p>' if texto else ''}
     </section>'''
 
-todos = list(CAT)
+# foco da agência: turismo e gastronomia aparecem primeiro
+todos = sorted(CAT, key=lambda i: not ({'turismo', 'gastronomia'} & set(CAT[i]['cats'])))
 por = lambda cat: [i for i in todos if cat in CAT[i]['cats']]
 
 # ---------- Portfólio ----------
@@ -209,7 +210,7 @@ nicho('/gastronomia/', 'Marketing para restaurantes, bares e cafés · Agência 
        ('Refém do delivery', 'Perfil que leva o cliente para a mesa e para o seu WhatsApp, sem a taxa do aplicativo.'),
        ('Prato bonito que não aparece', 'Food porn que dá fome: luz, textura, som e ritmo de Reel.'),
        ('Bartender e chef sem rosto', 'Cortes e talking heads que viram a sua equipe em personagem, como na série do Shaking The Bar.')],
-      'gastro', perguntas=[
+      'gastronomia', perguntas=[
        ('Vocês atendem restaurantes fora de Ubatuba?', 'Sim, no Brasil todo. Roteiro, edição e gestão de conteúdo acontecem a distância. Para gravar na sua casa, a gente avalia deslocamento e logística com você.'),
        ('Posso mandar os vídeos que a minha equipe grava?', 'Pode. A gente trabalha com o material que você envia ou assume roteiro, captação e direção, conforme a necessidade.'),
        ('Posso contratar só a edição?', 'Sim. Dá para contratar só a edição, um trabalho pontual ou um pacote mensal com conteúdo e gestão do perfil.'),
