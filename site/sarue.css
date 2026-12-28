@@ -379,6 +379,7 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
 .bicho { flex: none; width: clamp(130px, 14vw, 220px); margin-top: 20px; transform-origin: 50% 100%; animation: balanca 7s ease-in-out infinite; }
 @keyframes balanca { 0%, 100% { rotate: -2deg; } 50% { rotate: 2deg; } }
 @media (max-width: 760px) { .pagina-topo { flex-direction: column-reverse; align-items: stretch; gap: 0; } .bicho { width: 104px; align-self: flex-end; margin: -40px 0 -20px; } }
+.pagina-topo.erro { display: block; }
 
 /* Exemplo do diagnóstico */
 .ao-lado { display: grid; gap: 40px; }
