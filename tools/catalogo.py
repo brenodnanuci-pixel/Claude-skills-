@@ -68,7 +68,7 @@ EDITADOS = {
 # Resultados com fonte (Instagram, lido em 23/12/2026, ou print do cliente)
 RESULTADOS = {
     'historia-junior-arua': '640 mil views',
-    'corte-de-realityshow-stb-caio': '2,7 mil views',
+    'corte-de-realityshow-stb-caio': '47 mil views',
     # Instagram, lido em 28/12/2026
     'compre-cerveja-e-ganhe-um-brinde': '3 mi views',
     'react-marina-marques-viral': '1,8 mi views',
