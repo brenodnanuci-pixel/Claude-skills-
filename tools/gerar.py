@@ -94,10 +94,6 @@ VIRAIS = [
      [('3 mi', 'visualizações'), ('129 mil', 'curtidas'), ('1.395', 'comentários')],
      'Uma placa no bar da escuna, "compre uma cerveja e ganhe um brinde", e um vendedor que levou o brinde ao pé da letra. Humor com o dia a dia do passeio e uma pergunta no fim: quem está certo? O público respondeu nos comentários e o vídeo passou de 3 milhões.',
      '2025-11-27'),
-    ('react-marina-marques-viral', 'Marina Marques', 'Pintura ao vivo em casamento', 'https://www.instagram.com/reel/DXNT05jjF-F/',
-     [('1,8 mi', 'visualizações'), ('141 mil', 'curtidas'), ('717', 'comentários')],
-     'Em vez de mostrar só o quadro pronto, o Reel mostra a reação dos convidados vendo a tela ganhar vida durante a festa. A emoção de quem assiste vende o trabalho da artista melhor que qualquer legenda.',
-     '2026-04-16'),
     ('historia-junior-arua', 'Pousada Aruá', 'A história do dono', 'https://www.instagram.com/reel/DR2AvJ5jq-V/',
      [('640 mil', 'visualizações'), ('72 mil', 'curtidas'), ('3.688', 'comentários')],
      'O Junior comprou uma pousada que precisava de reforma do chão ao teto, com um Instagram de 200 seguidores. Em vez de quarto arrumado, contamos a compra, a obra e o dia em que a primeira excursão chegou. O perfil foi de 200 para 26 mil seguidores.',
@@ -113,12 +109,12 @@ VIRAIS = [
 ]
 ids_virais = [v[0] for v in VIRAIS]
 NUMEROS_PARATY = """<dl class="numeros">
-          <div class="destaque"><dt>visualizações em 5 Reels</dt><dd><span data-count="5.9" data-dec="1">5,9</span> mi</dd></div>
+          <div class="destaque"><dt>visualizações em 4 Reels</dt><dd><span data-count="4.1" data-dec="1">4,1</span> mi</dd></div>
           <div><dt>no vídeo mais visto</dt><dd><span data-count="3">3</span> mi</dd></div>
-          <div><dt>curtidas somadas</dt><dd><span data-count="366">366</span> mil</dd></div>
+          <div><dt>curtidas somadas</dt><dd><span data-count="225">225</span> mil</dd></div>
           <div><dt>seguidores na Aruá, antes</dt><dd data-count="200">200</dd></div>
           <div><dt>seguidores na Aruá, hoje</dt><dd><span data-count="26">26</span> mil</dd></div>
-          <div><dt>comentários somados</dt><dd data-count="6123">6.123</dd></div>
+          <div><dt>comentários somados</dt><dd data-count="5406">5.406</dd></div>
         </dl>"""
 
 def viral(i, cli, sub, url, nums, txt, _):
@@ -129,12 +125,12 @@ def viral(i, cli, sub, url, nums, txt, _):
 
 paraty = [i for i in todos if i not in ids_virais and ('Paraty' in CAT[i]['cliente'] or CAT[i]['cliente'] in ('Pousada Aruá', 'Pouso de Ícaro'))][:16]
 pagina('/cases/paraty/', 'Como viralizamos pousadas e passeios em Paraty · Agência Saruê',
-       'Case Paraty: 5 Reels de pousadas, passeios e restaurante que somaram 5,9 milhões de visualizações no Instagram. Veja como a Agência Saruê fez.',
+       'Case Paraty: 4 Reels de pousadas, passeio de escuna e restaurante que somaram 4,1 milhões de visualizações no Instagram. Veja como a Agência Saruê fez.',
        f'''<section class="case case-pagina">
       <div class="case-texto">
         <p class="rotulo rotulo-claro">Case · Paraty, RJ</p>
         <h1 class="surge">Como viralizamos hospedagens<br><em>e passeios em Paraty?</em></h1>
-        <p class="surge">Pousadas, um passeio de escuna, um restaurante e uma artista de casamentos. Sem anúncio pago: só histórias reais, contadas no ritmo do Reel. Somados, 5 vídeos passaram de 5,9 milhões de visualizações.</p>
+        <p class="surge">Pousadas, um passeio de escuna e um restaurante. Nenhum vídeo patrocinado, 100% orgânico: só histórias reais, contadas no ritmo do Reel. Somados, 4 vídeos passaram de 4,1 milhões de visualizações.</p>
         {NUMEROS_PARATY}
         <p class="fonte">Números lidos no Instagram de cada perfil em 28/12/2026. Visualizações da Aruá: print do Reel enviado pelo cliente.</p>
       </div>
@@ -144,15 +140,15 @@ pagina('/cases/paraty/', 'Como viralizamos pousadas e passeios em Paraty · Agê
     </section>
 
     <section class="trabalhos">
-      <header class="secao-topo"><p class="rotulo">Os virais</p><h2 class="surge">5 vídeos,<br><em>5 jeitos de contar.</em></h2></header>
+      <header class="secao-topo"><p class="rotulo">Os virais</p><h2 class="surge">4 vídeos,<br><em>4 jeitos de contar.</em></h2></header>
       <ol class="virais">{''.join(viral(*v) for v in VIRAIS)}
       </ol>
     </section>
 
     <section class="historia">
       <ol class="capitulos">
-        <li class="surge"><b>01 · Gente antes de produto</b><h2>Ninguém compartilha um quarto.</h2><p>As pessoas compartilham o dono que apostou tudo numa reforma, o vendedor da escuna e os convidados emocionados. O lugar aparece, mas quem segura o vídeo é gente.</p></li>
-        <li class="surge"><b>02 · Gancho nos 2 primeiros segundos</b><h2>Uma frase que obriga a ficar.</h2><p>"Não cometa esse erro em Paraty", uma placa de promoção, uma reação de surpresa. O começo decide se o vídeo roda ou morre.</p></li>
+        <li class="surge"><b>01 · Gente antes de produto</b><h2>Ninguém compartilha um quarto.</h2><p>As pessoas compartilham o dono que apostou tudo numa reforma, o vendedor da escuna e o turista montando a viagem. O lugar aparece, mas quem segura o vídeo é gente.</p></li>
+        <li class="surge"><b>02 · Gancho nos 2 primeiros segundos</b><h2>Uma frase que obriga a ficar.</h2><p>"Não cometa esse erro em Paraty", uma placa de promoção, um roteiro com preço. O começo decide se o vídeo roda ou morre.</p></li>
         <li class="surge"><b>03 · Útil ou engraçado</b><h2>Motivo para salvar ou marcar alguém.</h2><p>Roteiro com preço, humor do dia a dia e uma pergunta no fim. É isso que leva o vídeo para o direct dos amigos e para quem nunca ouviu falar da marca.</p></li>
         <li class="surge"><b>04 · Collab entre negócios</b><h2>Paraty inteira no mesmo perfil.</h2><p>Pousada indica restaurante, passeio aparece no roteiro da pousada. Publicados em collab, os vídeos somam o público de todos os perfis.</p></li>
       </ol>
