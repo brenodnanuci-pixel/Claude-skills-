@@ -97,7 +97,7 @@ pagina('/portfolio/', 'Portfólio · Agência Saruê', f'{len(todos)} vídeos de
        + f'<section class="trabalhos">{grade(todos)}</section>' + chamada())
 
 # ---------- Case Paraty ----------
-# Números lidos no Instagram em 28/12/2026 (views da Aruá: print do cliente)
+# Números lidos no Instagram em 28/12/2026 (views da Aruá: informadas pelo cliente)
 VIRAIS = [
     ('compre-cerveja-e-ganhe-um-brinde', 'Paraty Sirena Tours', 'Passeio de escuna', 'https://www.instagram.com/reel/DRkq5AQESFX/',
      [('3 mi', 'visualizações'), ('129 mil', 'curtidas'), ('1.395', 'comentários')],
@@ -141,7 +141,7 @@ pagina('/cases/paraty/', 'Como viralizamos pousadas e passeios em Paraty · Agê
         <h1 class="surge">Como viralizamos hospedagens<br><em>e passeios em Paraty?</em></h1>
         <p class="surge">Pousadas, um passeio de escuna e um restaurante. Nenhum vídeo patrocinado, 100% orgânico: só histórias reais, contadas no ritmo do Reel. Somados, 4 vídeos passaram de 4,1 milhões de visualizações.</p>
         {NUMEROS_PARATY}
-        <p class="fonte">Números lidos no Instagram de cada perfil em 28/12/2026. Visualizações da Aruá: print do Reel enviado pelo cliente.</p>
+        <p class="fonte">Números lidos no Instagram de cada perfil em 28/12/2026. Visualizações da Aruá: informadas pelo cliente.</p>
       </div>
       <div class="case-video">
         <ul class="grade-reels um">{reel('compre-cerveja-e-ganhe-um-brinde', False)}</ul>
@@ -161,15 +161,6 @@ pagina('/cases/paraty/', 'Como viralizamos pousadas e passeios em Paraty · Agê
         <li class="surge"><b>03 · Útil ou engraçado</b><h2>Motivo para salvar ou marcar alguém.</h2><p>Roteiro com preço, humor do dia a dia e uma pergunta no fim. É isso que leva o vídeo para o direct dos amigos e para quem nunca ouviu falar da marca.</p></li>
         <li class="surge"><b>04 · Collab entre negócios</b><h2>Paraty inteira no mesmo perfil.</h2><p>Pousada indica restaurante, passeio aparece no roteiro da pousada. Publicados em collab, os vídeos somam o público de todos os perfis.</p></li>
       </ol>
-    </section>
-
-    <section class="trabalhos">
-      <header class="secao-topo"><p class="rotulo">Os prints da Aruá</p></header>
-      <div class="prints">
-        <a href="/assets/arua-visualizacoes.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-visualizacoes.webp" width="301" height="480" alt="Print do Reel da Pousada Aruá com 640 mil visualizações" loading="lazy"></a>
-        <a href="/assets/arua-reel.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-reel.webp" width="560" height="1212" alt="Print do Reel com 71,6 mil curtidas, 3.684 comentários e 2.046 compartilhamentos" loading="lazy"></a>
-        <a href="/assets/arua-perfil.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-perfil.webp" width="560" height="1212" alt="Print do perfil da Pousada Aruá com 25,6 mil seguidores" loading="lazy"></a>
-      </div>
     </section>
 
     <section class="trabalhos">

@@ -65,7 +65,7 @@ EDITADOS = {
     'depoimento-isa-e-jonatan': ('Paraty Sirena Tours', 'Depoimento da Isa e do Jonatan'),
     'gruta-secreta-paraty': ('Paraty Sirena Tours', 'Gruta secreta, versão 2'),
 }
-# Resultados com fonte (Instagram, lido em 23/12/2026, ou print do cliente)
+# Resultados com fonte (Instagram, lido em 23/12/2026, ou informado pelo cliente)
 RESULTADOS = {
     'historia-junior-arua': '640 mil views',
     'corte-de-realityshow-stb-caio': '47 mil views',
