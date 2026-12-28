@@ -358,3 +358,11 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
 .viral p:not(.rotulo) { color: var(--suave); font-size: 18px; max-width: 620px; }
 .viral a[target] { display: inline-block; margin-top: 14px; color: var(--mata); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
 @media (max-width: 760px) { .case-pagina .case-video { display: none; } .viral { grid-template-columns: 1fr; } .viral .grade-reels { max-width: 300px; } }
+
+/* Provas na home: números públicos de Reels */
+.provas-lista { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 16px; }
+.provas-lista a { display: grid; gap: 10px; height: 100%; background: var(--papel); border-radius: 24px; padding: 30px; transition: transform .4s var(--curva); }
+.provas-lista a:hover { transform: translateY(-4px); }
+.provas-lista strong { font: 400 clamp(44px, 5vw, 72px)/1 var(--serif); color: var(--mata); }
+.provas-lista span { color: var(--suave); }
+.fonte-clara { margin-top: 18px; font-size: 13px; color: var(--suave); }
