@@ -63,6 +63,7 @@ ${leads.map(l => `<tr>${colsLead.map(c => `<td>${esc(l[c])}</td>`).join('')}</tr
 export default {
   async fetch(req, env) {
     const url = new URL(req.url);
+    if (url.hostname.startsWith('www.')) { url.hostname = url.hostname.slice(4); return Response.redirect(url.href, 301); }
     const metricas = env.METRICAS.get(env.METRICAS.idFromName('sarue'));
     if (url.pathname === '/api/e' && req.method === 'POST') {
       let b; try { b = JSON.parse(await req.text()); } catch { return new Response('json', { status: 400 }); }

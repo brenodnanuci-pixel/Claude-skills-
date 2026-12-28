@@ -1,18 +1,18 @@
 {
  "/": [
-  "47b6835e0c76",
+  "f9abfc80f260",
   "2026-12-28"
  ],
  "/portfolio/": [
-  "544a779dad49",
+  "ba441ba3faf2",
   "2026-12-28"
  ],
  "/turismo/": [
-  "bf0d6e8c56ee",
+  "4ba5d6a80df8",
   "2026-12-28"
  ],
  "/gastronomia/": [
-  "e90666a88177",
+  "6a2a270365ea",
   "2026-12-28"
  ],
  "/diagnostico/": [
@@ -20,7 +20,7 @@
   "2026-12-28"
  ],
  "/calendario/": [
-  "4b1aa79384a7",
+  "1ba5ea228b01",
   "2026-12-28"
  ],
  "/contato/": [
@@ -28,23 +28,31 @@
   "2026-12-28"
  ],
  "/cases/paraty/": [
-  "c644cd6e6cad",
+  "e0e621fbfeba",
   "2026-12-28"
  ],
  "/guias/": [
-  "0f88f9ee0080",
+  "e7dd013be91f",
   "2026-12-28"
  ],
  "/guias/marketing-para-pousadas/": [
-  "6d97f35f7966",
+  "4bb35d50b723",
   "2026-12-28"
  ],
  "/guias/contratar-agencia-para-pousada/": [
-  "3457e4ad6a8c",
+  "72cf07de6438",
   "2026-12-28"
  ],
  "/guias/marketing-para-restaurantes/": [
-  "97f94ad461d6",
+  "69eff02540c2",
+  "2026-12-28"
+ ],
+ "/guias/depender-menos-do-booking/": [
+  "8140400c10b9",
+  "2026-12-28"
+ ],
+ "/video-de-comida-para-restaurante/": [
+  "26edc33fed32",
   "2026-12-28"
  ]
 }

@@ -107,6 +107,10 @@ filtros.forEach(f => f.addEventListener('click', () => {
   envia('clique', 'Filtro · ' + f.textContent.trim());
 }));
 
+// /portfolio/?filtro=turismo já abre filtrado (depois do rastreio, para não contar como clique)
+const filtroPedido = new URLSearchParams(location.search).get('filtro');
+if (filtroPedido) filtros.find(f => f.dataset.filtro === filtroPedido)?.click();
+
 // Player com som em tela cheia (dialog nativo: Esc fecha, foco volta ao card)
 const player = document.querySelector('.player'), pv = player?.querySelector('video');
 document.querySelectorAll('.reel[data-video]').forEach(b => b.addEventListener('click', () => {

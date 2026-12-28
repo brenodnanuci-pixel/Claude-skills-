@@ -1,164 +1,169 @@
-"""Textos dos guias (/guias/...). {reel:id} vira o vídeo do portfólio. Número de mercado sempre com link da fonte.
-Ao mudar um texto de verdade, atualize 'mudou'."""
+"""Guias (/guias/...). Regra do Breno: MUITO visual (gráficos, desenhos, números) e pouquíssimo texto.
+Monte com os blocos abaixo; parágrafo solto, no máximo uma linha ou duas. Número de mercado sempre com link da fonte.
+{reel:id} vira o vídeo do portfólio. Ao mudar um guia de verdade, atualize 'mudou'."""
+
+ICONES = {
+    'perfil': '<circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4-6.5 8-6.5s7 2 8 6.5"/>',
+    'camera': '<rect x="3" y="7" width="18" height="13" rx="3"/><circle cx="12" cy="13.5" r="3.5"/><path d="M8 7l1.5-3h5L16 7"/>',
+    'chat': '<path d="M4 5h16v11H10l-5 4v-4H4z"/><path d="M8 9h8M8 12h5"/>',
+    'data': '<rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/><circle cx="12" cy="15.5" r="1.5"/>',
+    'mapa': '<path d="M12 21s7-6.2 7-11.5a7 7 0 10-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/>',
+    'moeda': '<circle cx="12" cy="12" r="9"/><path d="M14.8 9c-.6-1-1.6-1.5-2.8-1.5-1.6 0-2.8.9-2.8 2.2 0 3 6 1.6 6 4.6 0 1.3-1.4 2.2-3.2 2.2-1.4 0-2.6-.6-3.2-1.7M12 5.5v13"/>',
+    'olho': '<path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/>',
+    'chave': '<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',
+    'relogio': '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.500 2"/>',
+    'cama': '<path d="M3 19v-9M3 15h18v4M21 15v-2a3 3 0 00-3-3h-7v5"/><circle cx="7" cy="12" r="1.7"/>',
+    'prato': '<path d="M7 3v7a2 2 0 002 2v9M5 3v6M9 3v6M17 21v-8c-2 0-3-2-3-5s1.500-5 3-5z"/>',
+    'alerta': '<path d="M12 4l9 16H3z"/><path d="M12 10v4M12 17v.5"/>',
+    'estrela': '<path d="M12 3l2.7 5.600 6.100.8-4.500 4.200 1.200 6.100L12 16.800 6.500 19.700l1.200-6.100L3.200 9.400l6.100-.8z"/>',
+    'repete': '<path d="M4 9a8 6 0 0114-2l2 2M20 15a8 6 0 01-14 2l-2-2M20 4v5h-5M4 20v-5h5"/>',
+}
+
+def icone(n):
+    return f'<svg class="ico" viewBox="0 0 24 24" aria-hidden="true">{ICONES[n]}</svg>'
+
+def cartoes(itens, numerados=False):
+    """[(ícone, título curto, frase curta)]"""
+    tag = 'ol' if numerados else 'ul'
+    return f'<{tag} class="cartoes">' + ''.join(f'<li>{icone(i)}<strong>{t}</strong><span>{d}</span></li>' for i, t, d in itens) + f'</{tag}>'
+
+def numeros(itens):
+    """[(número grande, o que é)]"""
+    return '<ul class="numerao">' + ''.join(f'<li><strong>{n}</strong><span>{t}</span></li>' for n, t in itens) + '</ul>'
+
+def barras(titulo, itens):
+    """[(rótulo, valor escrito, largura 0-100, cor)] cor: mata, ipe ou bromelia"""
+    return (f'<figure class="barras"><figcaption>{titulo}</figcaption>' + ''.join(
+        f'<div><span>{r}</span><b>{v}</b><i style="--v:{p}%;--c:var(--{c})"></i></div>' for r, v, p, c in itens) + '</figure>')
+
+def rosca(titulo, fatias):
+    """[(rótulo, percentual, cor)]"""
+    ini, partes = 0, []
+    for _, p, c in fatias:
+        partes.append(f'var(--{c}) {ini}% {ini + p}%')
+        ini += p
+    partes.append(f'var(--linha) {ini}% 100%')
+    legenda = ''.join(f'<li style="--c:var(--{c})"><b>{p}%</b> {r}</li>' for r, p, c in fatias)
+    return (f'<figure class="rosca"><figcaption>{titulo}</figcaption><div aria-hidden="true" style="background:conic-gradient({",".join(partes)})"></div>'
+            f'<ul>{legenda}</ul></figure>')
+
+def fala(bicho, texto):
+    return f'<p class="fala"><img src="/assets/ilus/{bicho}.webp" alt="" loading="lazy"><span>{texto}</span></p>'
+
+def fonte(texto, url):
+    return f'<p class="fonte-clara">Fonte: <a href="{url}" target="_blank" rel="noopener">{texto}</a></p>'
+
+SITEMINDER = 'https://www.siteminder.com/pt/r/taxas-do-booking-com/'
+MTUR = 'https://brasilturis.com.br/2025/09/09/redes-sociais-ja-influenciam-49-dos-brasileiros-na-hora-de-viajar/'
 
 GUIAS = [
     {'slug': 'marketing-para-pousadas', 'publicado': '2026-12-28', 'mudou': '2026-12-28', 'bicho': 'tucano',
      'titulo': 'Marketing para pousadas: por onde começar · Agência Saruê',
      'h1': 'Marketing para pousadas:<br><em>por onde começar.</em>', 'nome': 'Marketing para pousadas: por onde começar',
-     'desc': 'Um passo a passo para a pousada pequena atrair reserva direta: perfil, vídeos, WhatsApp e baixa temporada, com exemplos reais de Paraty.',
-     'lead': 'Você cuida do café, do check-in e da piscina. Este guia é para quem não tem equipe de marketing e quer mais gente chamando direto no WhatsApp.',
-     'corpo': '''
-<p>Comece por três coisas, nesta ordem: um perfil que explique a pousada em cinco segundos, vídeos com gente de verdade e um caminho curto até o WhatsApp. Anúncio e site novo vêm depois. Se o perfil não convence, pagar para levar mais gente até ele só aumenta a conta.</p>
+     'desc': 'Um passo a passo visual para a pousada pequena atrair reserva direta: perfil, vídeos, WhatsApp e baixa temporada, com exemplos de Paraty.',
+     'lead': 'Perfil, vídeo com gente e WhatsApp. Nesta ordem.',
+     'corpo': '<h2>Onde o hóspede decide</h2>'
+        + barras('Fonte de informação mais relevante para planejar viagem no Brasil', [
+            ('Redes sociais', '49%', 49, 'bromelia'), ('Amigos e parentes', '45%', 45, 'mata')])
+        + fonte('pesquisa MTur + Nexus, 2.500 entrevistas, agosto de 2025', MTUR)
+        + '<h2>A conta da reserva direta</h2>'
+        + numeros([('R$ 1.200', '3 noites a R$ 400'), ('R$ 180', 'comissão de 15% nessa reserva'), ('R$ 1.800', 'por mês, se 10 reservas virarem diretas')])
+        + fonte('Booking cobra entre 10% e 25% (SiteMinder). 15% é o exemplo', SITEMINDER)
+        + fala('sarue-apontando', 'O Booking traz quem não conhece você. Faça essa pessoa voltar direto.')
+        + '<h2>1. Arrume o perfil</h2>'
+        + cartoes([('perfil', 'Nome', '"Pousada" + cidade'), ('mapa', 'Bio', 'O que é, onde, para quem'), ('chat', 'Link', 'Abre o WhatsApp'),
+                   ('cama', 'Destaques', 'Quartos, café, como chegar'), ('estrela', 'Fixados', 'Casa, quartos, depoimento')])
+        + '<h2>2. Grave gente, não só quarto</h2>'
+        + numeros([('640 mil', 'visualizações no vídeo da história do dono'), ('200 → 26 mil', 'seguidores da Pousada Aruá')])
+        + '{reel:historia-junior-arua}'
+        + '<h3>5 vídeos para esta semana</h3>'
+        + cartoes([('perfil', 'Por que abriu', 'Você, no seu canto favorito'), ('prato', 'Café às 6h', 'A cozinha acordando'),
+                   ('cama', 'O quarto', 'Da porta à janela'), ('mapa', 'O caminho', 'A pé até a praia'), ('chat', 'A pergunta', 'Respondida em 20 segundos')], True)
+        + '<h2>3. Ajude a montar a viagem</h2>'
+        + numeros([('436 mil', 'visualizações num roteiro de 4 dias, com preços')])
+        + '{reel:pouso-de-icaro-roteiro-4-dias}'
+        + '<h2>4. Encurte o caminho</h2>'
+        + cartoes([('moeda', 'Valor total', 'De uma vez'), ('cama', '2 fotos', 'Do quarto certo'), ('data', 'Regras', 'O que inclui e cancelamento')])
+        + '<h2>5. Venda a baixa temporada antes</h2>'
+        + barras('Quando publicar', [('Publicação', '2 a 3 meses antes', 100, 'mata'), ('Viagem', 'baixa temporada', 30, 'ipe')])
+        + '<p>Feriados e ideias no <a href="/calendario/">calendário 2027</a>.</p>'
+        + '<h2>Anote toda semana</h2>'
+        + cartoes([('chat', 'Chamaram', 'no WhatsApp'), ('olho', 'Vieram', 'do Instagram'), ('estrela', 'Fecharam', 'a reserva')])},
 
-<h2>Por que as redes pesam tanto na escolha</h2>
-<p>Numa pesquisa do Ministério do Turismo com a Nexus, 49% dos entrevistados disseram que as redes sociais são a fonte de informação mais relevante na hora de planejar uma viagem pelo Brasil. Foram 2.500 entrevistas em agosto de 2025. A indicação de amigos e parentes ficou com 45%. <a href="https://brasilturis.com.br/2025/09/09/redes-sociais-ja-influenciam-49-dos-brasileiros-na-hora-de-viajar/" target="_blank" rel="noopener">Veja a pesquisa no Brasilturis</a>.</p>
-<p>Ou seja: o hóspede olha o seu Instagram mesmo quando acha você em outro lugar. O perfil confirma a reserva ou faz a pessoa desistir.</p>
-
-<h2>Faça a conta da reserva direta</h2>
-<p>O Booking costuma cobrar entre 10% e 25% de comissão, <a href="https://www.siteminder.com/pt/r/taxas-do-booking-com/" target="_blank" rel="noopener">segundo a SiteMinder</a>. Veja um exemplo com 15%:</p>
-<table class="tabela"><thead><tr><th>Exemplo</th><th>Valor</th></tr></thead><tbody>
-<tr><td>Reserva de 3 noites a R$ 400</td><td>R$ 1.200</td></tr>
-<tr><td>Comissão de 15% por reserva</td><td>R$ 180</td></tr>
-<tr><td>10 reservas por mês que passam a ser diretas</td><td>R$ 1.800 a mais no caixa</td></tr></tbody></table>
-<p>Troque pelos seus números. O resultado mostra quanto faz sentido investir por mês em conteúdo. E não precisa brigar com o Booking: ele traz quem ainda não conhece você. O trabalho é fazer essa pessoa voltar direto na próxima vez.</p>
-
-<h2>1. Arrume o perfil antes de postar</h2>
-<ul>
-<li><strong>Nome:</strong> coloque "pousada" e a cidade no campo de nome, porque é por ali que o Instagram busca.</li>
-<li><strong>Bio:</strong> diga o que é, onde fica e para quem é. "Pousada a 5 minutos do Centro Histórico, para casais" vale mais que uma frase bonita.</li>
-<li><strong>Link:</strong> um só, que abre o WhatsApp com a mensagem pronta.</li>
-<li><strong>Destaques:</strong> quartos, café da manhã, como chegar e o que fazer na região.</li>
-<li><strong>Fixados:</strong> o vídeo que apresenta a casa, um passeio pelos quartos e um depoimento.</li>
-</ul>
-
-<h2>2. Grave gente, não só quarto</h2>
-<p>Quarto arrumado todo mundo tem. A história de quem abriu a pousada, só você tem. Foi esse o caminho com a Pousada Aruá, em Paraty: contamos a compra, a reforma e a primeira excursão chegando. O vídeo passou de 640 mil visualizações, e o perfil saiu de 200 para 26 mil seguidores.</p>
-{reel:historia-junior-arua}
-<p>Cinco vídeos para gravar com o celular nesta semana:</p>
-<ol>
-<li>Por que você abriu a pousada, contado por você, de pé no lugar de que mais gosta.</li>
-<li>A cozinha às 6h, com o café da manhã ficando pronto.</li>
-<li>Um quarto do jeito que o hóspede encontra, da porta até a janela.</li>
-<li>O caminho a pé da pousada até a praia, o centro ou a cachoeira.</li>
-<li>A pergunta que mais chega no seu WhatsApp, respondida em 20 segundos.</li>
-</ol>
-
-<h2>3. Seja útil para quem está montando a viagem</h2>
-<p>O vídeo que a pessoa salva é o que ajuda a planejar. Para o Pouso de Ícaro, fizemos um roteiro de 4 dias em Paraty com a diária, os passeios e o preço de cada coisa. Passou de 436 mil visualizações, com a pousada no meio do plano.</p>
-{reel:pouso-de-icaro-roteiro-4-dias}
-<p>Chame o restaurante e o passeio vizinhos para publicar em collab. O mesmo vídeo aparece para o público de todo mundo.</p>
-
-<h2>4. Encurte o caminho até a reserva</h2>
-<p>Responda no WhatsApp com tudo de uma vez: valor total, o que está incluso, política de cancelamento e duas fotos do quarto. Cada pergunta que volta é uma chance de a pessoa fechar com outro. Deixe essa resposta salva e troque só as datas.</p>
-
-<h2>5. Fale da baixa temporada antes de ela chegar</h2>
-<p>Viagem se planeja com antecedência. Publique dois ou três meses antes e dê um motivo para ir naquela época: cidade vazia, preço melhor, trilha sem fila. O nosso <a href="/calendario/">calendário 2027</a> tem os feriados e uma ideia para cada data.</p>
-
-<h2>O que medir</h2>
-<p>Seguidor é bom, mas não paga a conta. Anote toda semana quantas pessoas chamaram no WhatsApp, quantas vieram do Instagram e quantas fecharam. Em dois meses você sabe que tipo de vídeo traz hóspede.</p>
-'''},
+    {'slug': 'depender-menos-do-booking', 'publicado': '2026-12-28', 'mudou': '2026-12-28', 'bicho': 'sarue-balao',
+     'titulo': 'Como depender menos do Booking: a conta e o plano · Saruê',
+     'h1': 'Como depender menos<br><em>do Booking.</em>', 'nome': 'Como depender menos do Booking',
+     'desc': 'Quanto a comissão do Booking leva da sua pousada, em gráficos, e 5 passos para o hóspede reservar direto na próxima vez.',
+     'lead': 'Não é sair de lá. É fazer a segunda reserva vir direto.',
+     'corpo': '<h2>Quanto fica na plataforma</h2>'
+        + barras('Numa reserva de R$ 1.200', [('Comissão de 10%', 'R$ 120', 40, 'ipe'), ('Comissão de 15%', 'R$ 180', 60, 'ipe'), ('Comissão de 25%', 'R$ 300', 100, 'bromelia')])
+        + fonte('Booking cobra entre 10% e 25% (SiteMinder). Veja a taxa do seu contrato', SITEMINDER)
+        + '<h2>Em um ano</h2>'
+        + numeros([('10', 'reservas de R$ 1.200 por mês'), ('R$ 1.800', 'de comissão por mês, a 15%'), ('R$ 21.600', 'por ano')])
+        + '<h3>Se parte virar direta</h3>'
+        + barras('Fica no seu caixa em 12 meses (exemplo com 15%)', [('2 reservas por mês', 'R$ 4.320', 20, 'mata'), ('5 por mês', 'R$ 10.800', 50, 'mata'), ('10 por mês', 'R$ 21.600', 100, 'mata')])
+        + fala('sarue-balao', 'Cada hóspede que volta direto é uma comissão a menos.')
+        + '<h2>5 passos</h2>'
+        + cartoes([('chat', 'Guarde o contato', 'No check-in, com permissão'), ('perfil', 'Perfil claro', 'Nome, cidade e link do WhatsApp'),
+                   ('camera', 'Mostre gente', 'Quem recebe o hóspede'), ('estrela', 'Dê um motivo', 'Mimo para quem reserva direto'), ('repete', 'Chame de volta', 'Antes da baixa temporada')], True)
+        + '<p class="fonte-clara">Antes de oferecer preço menor fora da plataforma, leia as regras do seu contrato.</p>'
+        + '<h2>O caminho do hóspede</h2>'
+        + '<ol class="funil"><li>Acha você no Booking</li><li>Se hospeda e gosta</li><li>Segue o seu Instagram</li><li>Volta pelo WhatsApp</li></ol>'
+        + '{reel:historia-junior-arua}'
+        + '<p><a href="/guias/marketing-para-pousadas/">Comece pelo perfil da pousada</a>.</p>'},
 
     {'slug': 'contratar-agencia-para-pousada', 'publicado': '2026-12-28', 'mudou': '2026-12-28', 'bicho': 'sarue-apontando',
      'titulo': 'Agência de marketing para pousada: como escolher · Saruê',
      'h1': '10 perguntas antes de contratar<br><em>uma agência para a sua pousada.</em>', 'nome': '10 perguntas antes de contratar uma agência para a sua pousada',
      'desc': 'O que perguntar a uma agência de marketing antes de fechar com a sua pousada ou hotel, o que uma boa resposta tem e os sinais de alerta.',
-     'lead': 'A gente é agência, então leia com esse desconto. Mas estas perguntas servem para qualquer uma, inclusive para a Saruê. No fim, a gente responde às mais difíceis.',
-     'corpo': '''
-<p>Antes de falar de preço, descubra três coisas: se a agência conhece turismo, quem vai fazer o seu trabalho e como vocês vão saber se deu certo. As dez perguntas abaixo cobrem isso numa conversa de meia hora.</p>
-
-<h2>Sobre experiência</h2>
-<h3>1. Que pousadas ou hotéis vocês já atenderam?</h3>
-<p>Peça o @ e olhe você mesmo. Boa resposta: links abertos e o que foi feito em cada um. Alerta: "temos vários, mas é confidencial".</p>
-<h3>2. Esse resultado aparece em público?</h3>
-<p>Visualizações e comentários de um Reel qualquer pessoa confere. Print de painel precisa vir com data e nome do perfil.</p>
-<h3>3. O que não funcionou?</h3>
-<p>Quem trabalha de verdade tem uma história de vídeo que não rodou e sabe o que mudou depois.</p>
-
-<h2>Sobre o trabalho</h2>
-<h3>4. Quem escreve, quem grava e quem edita?</h3>
-<p>Saiba com quem você vai falar toda semana. Pergunte também o que acontece se essa pessoa sair.</p>
-<h3>5. Quantas entregas por mês e em que formato?</h3>
-<p>Peça por escrito: número de vídeos, de carrosséis, de stories e de rodadas de ajuste. "Gestão completa" não quer dizer nada sem essa lista.</p>
-<h3>6. O que vocês precisam de mim?</h3>
-<p>Alguém vai ter que gravar, aprovar e abrir a pousada. Se a resposta for "nada", desconfie: conteúdo bom precisa de você.</p>
-<h3>7. Como fica a baixa temporada?</h3>
-<p>Pousada não vende igual o ano todo. O plano precisa mudar com a época, e com dois ou três meses de antecedência.</p>
-
-<h2>Sobre dinheiro e contrato</h2>
-<h3>8. O que está fora do valor?</h3>
-<p>Deslocamento, hospedagem da equipe, verba de anúncio e tráfego pago costumam ser à parte. Peça o total de um mês típico.</p>
-<h3>9. De quem são os vídeos e as senhas?</h3>
-<p>Os arquivos, o perfil e a conta de anúncios precisam ficar no seu nome. Se você sair, leva tudo.</p>
-<h3>10. Como vamos saber se deu certo?</h3>
-<p>Combine antes o que vai ser medido. Para pousada, conversas no WhatsApp e reservas diretas importam mais que seguidor.</p>
-
-<h2>Sinais de alerta</h2>
-<ul>
-<li>Promete número de seguidores ou garante viralizar. Ninguém controla isso.</li>
-<li>Usa o mesmo post pronto para todos os clientes, só com o logo trocado.</li>
-<li>Fala de alcance e nunca de reserva.</li>
-<li>Exige contrato longo sem um período de teste ou uma regra clara de saída.</li>
-</ul>
-
-<h2>Como a Saruê responde às mais difíceis</h2>
-<ul>
-<li><strong>Quem já atendemos:</strong> Pousada Aruá, Pouso de Ícaro, Vila Lorenzi e os passeios da Paraty Sirena Tours, entre outros. O <a href="/cases/paraty/">case de Paraty</a> tem os links dos Reels para você conferir.</li>
-<li><strong>O que não prometemos:</strong> número. Um vídeo da Sirena passou de 3 milhões de visualizações, e outro do mesmo case ficou em 39 mil. Os dois eram bons.</li>
-<li><strong>O que precisamos de você:</strong> a sua história, acesso à pousada quando houver gravação e resposta rápida nas aprovações.</li>
-<li><strong>Preço:</strong> depende do volume, do prazo e de ter gravação no local. Você recebe uma proposta clara antes de começar.</li>
-</ul>
-{reel:compre-cerveja-e-ganhe-um-brinde}
-<p>Ainda não sabe se precisa de agência? Leia primeiro <a href="/guias/marketing-para-pousadas/">por onde começar o marketing da pousada</a>. Dá para fazer bastante coisa sozinho.</p>
-'''},
+     'lead': 'Somos agência, então leia com esse desconto. Vale para qualquer uma.',
+     'corpo': '<h2>Experiência</h2>'
+        + cartoes([('perfil', '1. Quem vocês atenderam?', 'Peça o @ e olhe'), ('olho', '2. Aparece em público?', 'Reel qualquer um confere'),
+                   ('alerta', '3. O que não funcionou?', 'Quem trabalha sabe contar')])
+        + '<h2>Trabalho</h2>'
+        + cartoes([('camera', '4. Quem grava e edita?', 'E com quem você fala'), ('data', '5. Quantas entregas?', 'Por escrito, por mês'),
+                   ('chat', '6. O que precisam de mim?', '"Nada" é mau sinal'), ('relogio', '7. E a baixa temporada?', 'Plano 2 a 3 meses antes')])
+        + '<h2>Dinheiro e contrato</h2>'
+        + cartoes([('moeda', '8. O que fica de fora?', 'Deslocamento e anúncio'), ('chave', '9. De quem são os vídeos?', 'Têm que ser seus'),
+                   ('estrela', '10. Como medir?', 'WhatsApp e reserva')])
+        + fala('sarue-apontando', 'Combine o que vai ser medido antes de assinar.')
+        + '<h2>Sinais de alerta</h2>'
+        + '<ul class="alertas"><li>Garante viralizar</li><li>Mesmo post para todo mundo</li><li>Fala de alcance, nunca de reserva</li><li>Contrato longo sem saída</li></ul>'
+        + '<h2>E a Saruê?</h2>'
+        + barras('Dois vídeos do mesmo case: ninguém promete número', [('Sirena Tours', 'mais de 3 mi', 100, 'mata'), ('Restaurante De Sempre', '39 mil', 3, 'ipe')])
+        + cartoes([('mapa', 'Quem atendemos', 'Pousada Aruá, Pouso de Ícaro, Vila Lorenzi, Sirena'), ('chat', 'De você', 'A história, acesso e resposta rápida'),
+                   ('moeda', 'Preço', 'Depende de volume, prazo e gravação')])
+        + '<p><a href="/cases/paraty/">Confira o case de Paraty</a>.</p>'
+        + '{reel:compre-cerveja-e-ganhe-um-brinde}'},
 
     {'slug': 'marketing-para-restaurantes', 'publicado': '2026-12-28', 'mudou': '2026-12-28', 'bicho': 'beija-flor',
      'titulo': 'Marketing para restaurantes: como encher dias fracos · Saruê',
      'h1': 'Marketing para restaurantes:<br><em>como encher os dias fracos.</em>', 'nome': 'Marketing para restaurantes: como encher os dias fracos',
-     'desc': 'Ideias de marketing para restaurante, bar e café venderem mais nos dias parados: motivo para ir, vídeo que dá fome, WhatsApp e conta do delivery.',
-     'lead': 'Sábado a casa enche sozinha. O problema é a terça. Este guia é para o dono que também atende, cozinha e responde o Instagram.',
-     'corpo': '''
-<p>Dia fraco não se resolve com desconto para todo mundo. Resolve com um motivo para sair de casa naquele dia, mostrado em vídeo dois ou três dias antes, para quem mora ou trabalha perto. O resto deste guia explica como montar isso.</p>
-
-<h2>Antes de tudo, veja quanto sobra de cada venda</h2>
-<p>Em julho de 2026, 42% dos bares e restaurantes tiveram lucro, 37% empataram e 20% ficaram no prejuízo, <a href="https://eshoje.com.br/economia/2026/09/lucro-cresce-em-bares-e-restaurantes-mas-maioria-ainda-enfrenta-dificuldades/" target="_blank" rel="noopener">segundo a Abrasel</a>. Vender mais nem sempre é ganhar mais, e o canal faz diferença. Veja um pedido de R$ 50:</p>
-<table class="tabela"><thead><tr><th>Onde a venda acontece</th><th>Sobra antes da comida e da equipe</th></tr></thead><tbody>
-<tr><td>Na mesa, no Pix</td><td>R$ 50,00</td></tr>
-<tr><td>iFood, plano Básico (12% + 3,2%)</td><td>R$ 42,40</td></tr>
-<tr><td>iFood, plano Entrega (23% + 3,2%)</td><td>R$ 36,90</td></tr></tbody></table>
-<p class="fonte-clara">Taxas de dezembro de 2026, <a href="https://conteudo.stone.com.br/vender-no-delivery" target="_blank" rel="noopener">reunidas pela Stone</a>, sem contar a mensalidade. Confira as do seu contrato.</p>
-<p>O aplicativo traz cliente novo, e isso vale. Mas a mesa de terça já está paga: aluguel, luz e equipe correm com a casa cheia ou vazia. Cada pessoa a mais ali rende bem.</p>
-
-<h2>1. Escolha um dia e dê um nome a ele</h2>
-<p>Não tente arrumar a semana inteira. Pegue o pior dia e crie algo que só existe nele. Alguns exemplos:</p>
-<ul>
-<li>Um prato que só sai na terça, em quantidade limitada.</li>
-<li>A noite em que o chef serve na mesa e conta a receita.</li>
-<li>Quarta de vinho em taça, com alguém para explicar.</li>
-<li>Mesa dos vizinhos: quem mora ou trabalha na rua tem um menu próprio.</li>
-</ul>
-<p>Repita por oito semanas antes de julgar. Hábito demora.</p>
-
-<h2>2. Mostre a comida do jeito que dá fome</h2>
-<p>O queijo puxando, a calda caindo, o barulho da chapa. Grave de perto, com luz da janela, e comece pelo melhor segundo. Nada de abrir com a fachada.</p>
-{reel:foodporn-pizzaria-queijo}
-<p>Três cuidados que mudam o vídeo: limpe a lente do celular, desligue o flash e deixe o som da cozinha. Ele vende mais que música.</p>
-
-<h2>3. Coloque quem cozinha na frente da câmera</h2>
-<p>As pessoas voltam por causa de gente. No reality de coquetelaria Shaking The Bar, os nossos cortes põem os bartenders no centro. Foram 290 mil visualizações em 27 Reels. Na sua casa pode ser a cozinheira de 20 anos de fogão ou o garçom que sabe o pedido de todo mundo.</p>
-{reel:corte-de-realityshow-stb-caio}
-
-<h2>4. Leve o cliente para o seu WhatsApp</h2>
-<p>O WhatsApp já responde por 26% do faturamento do delivery nos bares e restaurantes, contra 54% dos aplicativos, <a href="https://mercadoeconsumo.com.br/16/03/2025/foodservice/whatsapp-representa-26-do-faturamento-com-delivery-em-bares-e-restaurantes/" target="_blank" rel="noopener">numa pesquisa da Abrasel de 2025</a>. Use para mais que entrega: peça licença para avisar quem gosta da casa sobre o prato da terça. Uma mensagem por semana, curta, com foto. Quem não quiser sai da lista na hora.</p>
-
-<h2>5. Faça collab com o vizinho</h2>
-<p>Pousada, academia, loja, salão: todo mundo na rua tem cliente que também almoça. Em Paraty, publicamos um vídeo do Restaurante De Sempre em collab com o Pouso de Ícaro. O turista viu o prato pela pousada em que ia dormir.</p>
-
-<h2>Um plano de quatro semanas</h2>
-<table class="tabela"><thead><tr><th>Semana</th><th>O que fazer</th></tr></thead><tbody>
-<tr><td>1</td><td>Escolher o dia, criar o motivo e anotar quantas mesas ele faz hoje.</td></tr>
-<tr><td>2</td><td>Gravar três vídeos num turno só: o prato, quem faz e o salão enchendo.</td></tr>
-<tr><td>3</td><td>Publicar dois ou três dias antes, responder todo comentário e avisar no WhatsApp.</td></tr>
-<tr><td>4</td><td>Comparar as mesas com a semana 1 e trocar só uma coisa por vez.</td></tr></tbody></table>
-<p>As datas que puxam movimento, como Dia da Pizza e Dia dos Namorados, estão no nosso <a href="/calendario/">calendário 2027</a>.</p>
-'''},
+     'desc': 'Ideias visuais de marketing para restaurante, bar e café venderem mais nos dias parados: motivo para ir, vídeo que dá fome e conta do delivery.',
+     'lead': 'Sábado enche sozinho. O problema é a terça.',
+     'corpo': rosca('Bares e restaurantes em julho de 2026', [('com lucro', 42, 'mata'), ('empataram', 37, 'ipe'), ('no prejuízo', 20, 'bromelia')])
+        + fonte('Abrasel', 'https://eshoje.com.br/economia/2026/09/lucro-cresce-em-bares-e-restaurantes-mas-maioria-ainda-enfrenta-dificuldades/')
+        + '<h2>Quanto sobra de R$ 50</h2>'
+        + barras('Antes de comida e equipe', [('Na mesa, no Pix', 'R$ 50,00', 100, 'mata'), ('iFood Básico (12% + 3,2%)', 'R$ 42,40', 85, 'ipe'), ('iFood Entrega (23% + 3,2%)', 'R$ 36,90', 74, 'bromelia')])
+        + fonte('taxas de dezembro de 2026 reunidas pela Stone, sem mensalidade', 'https://conteudo.stone.com.br/vender-no-delivery')
+        + '<h2>1. Dê nome ao dia fraco</h2>'
+        + cartoes([('prato', 'Prato só de terça', 'Quantidade limitada'), ('perfil', 'Chef na mesa', 'Contando a receita'),
+                   ('estrela', 'Quarta de vinho', 'Em taça, com quem explica'), ('mapa', 'Mesa dos vizinhos', 'Menu de quem é da rua')])
+        + fala('sarue-balao', 'Repita por 8 semanas antes de julgar.')
+        + '<h2>2. Vídeo que dá fome</h2>'
+        + cartoes([('olho', 'De perto', 'Queijo, calda, chapa'), ('camera', 'Luz da janela', 'Sem flash, lente limpa'), ('relogio', '1º segundo', 'O melhor primeiro')])
+        + '{reel:foodporn-pizzaria-queijo}'
+        + '<h2>3. Mostre quem cozinha</h2>'
+        + numeros([('290 mil', 'visualizações'), ('27', 'cortes do reality Shaking The Bar')])
+        + '{reel:corte-de-realityshow-stb-caio}'
+        + '<h2>4. Leve para o WhatsApp</h2>'
+        + barras('Parte do faturamento do delivery', [('Aplicativos', '54%', 54, 'bromelia'), ('WhatsApp', '26%', 26, 'mata')])
+        + fonte('pesquisa Abrasel, 2025', 'https://mercadoeconsumo.com.br/16/03/2025/foodservice/whatsapp-representa-26-do-faturamento-com-delivery-em-bares-e-restaurantes/')
+        + '<p>Com licença do cliente: 1 aviso por semana, com foto.</p>'
+        + '<h2>5. Collab com o vizinho</h2>'
+        + cartoes([('cama', 'Pousada', 'indica o seu prato'), ('repete', 'Collab', 'um vídeo, dois públicos'), ('prato', 'Você', 'recebe o turista')])
+        + '<h2>Plano de 4 semanas</h2>'
+        + '<ol class="funil"><li><b>Semana 1</b> escolher o dia e contar as mesas</li><li><b>Semana 2</b> gravar 3 vídeos num turno</li>'
+          '<li><b>Semana 3</b> publicar 2 dias antes e avisar no WhatsApp</li><li><b>Semana 4</b> comparar e trocar uma coisa</li></ol>'
+        + '<p>Datas que puxam movimento no <a href="/calendario/">calendário 2027</a>.</p>'},
 ]

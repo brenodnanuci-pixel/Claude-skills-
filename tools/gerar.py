@@ -11,6 +11,13 @@ URL = 'https://agenciasarue.com.br'
 ZAP = 'https://wa.me/5512991152935?text='
 CAT = {c['id']: c for c in json.loads((RAIZ / 'assets/portfolio/catalogo.json').read_text())}
 home = (RAIZ / 'index.html').read_text()
+
+# capa leve (.webp) para as grades; o .jpg continua para o Google
+for i in CAT:
+    w = RAIZ / f'assets/portfolio/{i}.webp'
+    if not w.exists():
+        from PIL import Image
+        im = Image.open(w.with_suffix('.jpg')).convert('RGB'); im.thumbnail((432, 768)); im.save(w, quality=70)
 TOPO = home[home.index('<!--topo-->'):home.index('<!--/topo-->') + 12]
 RODAPE = home[home.index('<!--rodape-->'):home.index('<!--/rodape-->') + 14]
 e = html.escape
@@ -22,7 +29,7 @@ def reel(i, mostra_resultado=True):
     selo = f'<em class="selo">{e(c["resultado"])}</em>' if mostra_resultado and c['resultado'] else ''
     return (f'<li data-cat="{" ".join(c["cats"])}"><button class="reel" data-video="/assets/portfolio/{i}.mp4" '
             f'data-loop="/assets/portfolio/{i}-loop.mp4" aria-label="Assistir: {e(c["cliente"])}, {e(sub)}">'
-            f'<img src="/assets/portfolio/{i}.jpg" alt="{e(capa)}" loading="lazy" width="540" height="960">{selo}'
+            f'<img src="/assets/portfolio/{i}.webp" alt="{e(capa)}" loading="lazy" width="540" height="960">{selo}'
             f'<span class="reel-info"><strong>{e(c["cliente"])}</strong><span>{e(sub)}</span></span></button></li>')
 
 def grade(ids, filtros=True):
@@ -63,14 +70,15 @@ def pagina(caminho, titulo, descricao, corpo, extra='', capa_og='/assets/og.jpg'
     destino.parent.mkdir(parents=True, exist_ok=True)
     destino.write_text(head + TOPO + '\n\n  <main class="interna">\n' + corpo + '\n  </main>\n\n  ' + RODAPE + '\n</html>\n')
 
-def chamada(titulo='Bora?', texto='Conte um pouco do seu negócio. Em até 24h úteis você recebe um diagnóstico do seu Instagram, de graça.'):
+def chamada(titulo='Bora?', texto='Conte um pouco do seu negócio. Em até 24h úteis você recebe um diagnóstico do seu Instagram, de graça.',
+            msg='Olá, vim pelo site da Agência Saruê e quero conversar.', rotulo='Chamada · WhatsApp'):
     return f'''<section class="chamada" aria-label="Chamada para contato">
       <p class="rotulo rotulo-claro">Próximo passo</p>
       <h2 class="surge">{titulo}</h2>
       <p>{texto}</p>
       <div class="chamada-acoes">
         <a class="btn btn-ipe" href="/diagnostico/" data-rotulo="Chamada · Diagnóstico grátis">Quero o diagnóstico grátis</a>
-        <a class="btn btn-linha" href="{zap('Olá, vim pelo site da Agência Saruê e quero conversar.')}" target="_blank" rel="noopener">Conversar no WhatsApp ↗</a>
+        <a class="btn btn-linha" href="{zap(msg)}" data-rotulo="{e(rotulo)}" target="_blank" rel="noopener">Conversar no WhatsApp ↗</a>
       </div>
     </section>'''
 
@@ -183,7 +191,7 @@ def nicho(caminho, titulo, desc, rot, h1, lead, dores, cat, extra_ids=(), pergun
     pagina(caminho, titulo, desc, topo_pagina(rot, h1, lead, bicho) + f'''
     <section class="dores"><header class="secao-topo"><p class="rotulo">O que a gente resolve</p></header><ul class="lista-dores">{itens}</ul></section>
     <section class="trabalhos"><header class="secao-topo"><p class="rotulo">Trabalhos do segmento</p><h2 class="surge">Feito por<br><em>quem entende.</em></h2></header>
-      {grade(ids, False)}<p class="nota"><a href="/portfolio/">Ver o portfólio completo →</a></p></section>
+      {grade(ids, False)}<p class="nota"><a href="/portfolio/?filtro={cat}">Ver todos os vídeos de {cat} →</a></p></section>
     <section class="perguntas" aria-labelledby="perguntas-titulo"><h2 id="perguntas-titulo" class="surge">Antes de<br><em>começar.</em></h2><div class="lista-perguntas">{faq}</div></section>''' + leia(*guias) + chamada(), servico)
 
 nicho('/turismo/', 'Marketing para pousadas, hotéis e passeios · Agência Saruê',
@@ -213,9 +221,21 @@ nicho('/gastronomia/', 'Marketing para restaurantes, bares e cafés · Agência 
        ('Vocês atendem restaurantes fora de Ubatuba?', 'Sim, no Brasil todo. Roteiro, edição e gestão de conteúdo acontecem a distância. Para gravar na sua casa, a gente avalia deslocamento e logística com você.'),
        ('Posso mandar os vídeos que a minha equipe grava?', 'Pode. A gente trabalha com o material que você envia ou assume roteiro, captação e direção, conforme a necessidade.'),
        ('Posso contratar só a edição?', 'Sim. Dá para contratar só a edição, um trabalho pontual ou um pacote mensal com conteúdo e gestão do perfil.'),
-       ('Que tipo de vídeo vocês fazem para gastronomia?', 'Food porn, cortes, trends, anúncios, animação e vídeos com quem está na cozinha ou no balcão. Tem exemplo de cada um no <a href="/portfolio/">portfólio</a>.'),
+       ('Que tipo de vídeo vocês fazem para gastronomia?', '<a href="/video-de-comida-para-restaurante/">Vídeo de comida</a> em primeiro lugar. Food porn, cortes, trends, anúncios, animação e vídeos com quem está na cozinha ou no balcão. Tem exemplo de cada um no <a href="/portfolio/">portfólio</a>.'),
        ('Quanto custa?', 'Depende do volume de vídeos, dos prazos e de ter ou não captação no local. Depois de uma primeira conversa você recebe uma proposta clara, antes de qualquer início.'),
        ('Por onde eu começo?', 'Pelo <a href="/diagnostico/">diagnóstico grátis</a>: você responde 6 perguntas e recebe 3 ajustes práticos para o seu Instagram.')], bicho='beija-flor', guias=('marketing-para-restaurantes',))
+
+# ---------- Vídeo de comida ----------
+from guias import cartoes, numeros
+comida = list(dict.fromkeys(['foodporn-pizzaria-queijo'] + por('gastronomia')))[:12]
+pagina('/video-de-comida-para-restaurante/', 'Vídeo de comida para restaurante · Agência Saruê',
+       'Vídeo de comida para restaurante, bar e café: food porn, gente na cozinha e anúncio, com exemplos reais feitos pela Agência Saruê.',
+       topo_pagina('Gastronomia', 'Vídeo de comida<br><em>que dá fome.</em>', 'Queijo puxando, chapa chiando e quem faz. Veja os de verdade.', 'beija-flor')
+       + f'<section class="trabalhos">{grade(comida, False)}<p class="nota"><a href="/portfolio/?filtro=gastronomia">Ver todos os vídeos de gastronomia →</a></p></section>'
+       + '<article class="guia"><h2>O que entra</h2>'
+       + cartoes([('olho', 'De perto', 'Textura e brilho'), ('camera', 'Luz certa', 'Sem flash'), ('prato', 'Som da cozinha', 'Dá mais fome que música'), ('relogio', '1º segundo', 'O melhor primeiro')])
+       + '<h2>Como funciona</h2><ol class="funil"><li>Conversa sobre a casa</li><li>Roteiro curto</li><li>Você grava, ou a gente grava</li><li>Edição e publicação</li></ol></article>'
+       + leia('marketing-para-restaurantes') + chamada(msg='Olá, quero vídeo de comida para o meu restaurante.', rotulo='Vídeo de comida · WhatsApp'))
 
 # ---------- Diagnóstico ----------
 pagina('/diagnostico/', 'Diagnóstico gratuito do seu Instagram · Agência Saruê',
@@ -300,8 +320,28 @@ pagina('/calendario/', 'Calendário 2027 para turismo e gastronomia · Agência 
     </section>
     <section class="calendario" data-liberado hidden>
       {tabela_cal(datas[ABERTAS:])}
+      <p class="nota"><a class="btn btn-mata" href="/calendario/calendario-2027.ics" download data-rotulo="Calendário · Agenda">Pôr as datas na agenda</a></p>
       <p class="nota">Feriados estaduais e municipais variam: confira os da sua cidade. <button class="btn btn-mata" onclick="print()">Imprimir ou salvar em PDF</button></p>
     </section>''' + chamada())
+
+def ics():
+    linhas = ['BEGIN:VCALENDAR', 'VERSION:2.0', 'PRODID:-//Agencia Saruê//Calendario 2027//PT', 'CALSCALE:GREGORIAN']
+    txt = lambda s: s.replace('\\', '\\\\').replace(',', '\\,').replace(';', '\\;')
+    for d, _, nome, _, dica in datas:
+        if '/' not in d: continue  # temporadas sem dia certo ficam de fora
+        ano = 2027
+        ini = datetime.date(ano, int(d[3:]), int(d[:2]))
+        linhas += ['BEGIN:VEVENT', f'UID:{ini:%Y%m%d}@agenciasarue.com.br', 'DTSTAMP:20261228T000000Z',
+                   f'DTSTART;VALUE=DATE:{ini:%Y%m%d}', f'DTEND;VALUE=DATE:{ini + datetime.timedelta(1):%Y%m%d}',
+                   f'SUMMARY:{txt(nome)}', f'DESCRIPTION:{txt(dica)}', 'TRANSP:TRANSPARENT', 'END:VEVENT']
+    def dobra(l):  # o padrão pede linhas de até 75 bytes
+        partes = ['']
+        for c in l:
+            if len((partes[-1] + c).encode()) > 74: partes.append('')
+            partes[-1] += c
+        return '\r\n '.join(partes)
+    return '\r\n'.join(map(dobra, linhas + ['END:VCALENDAR'])) + '\r\n'
+(RAIZ / 'calendario/calendario-2027.ics').write_text(ics(), newline='')
 
 # ---------- Guias ----------
 pagina('/guias/', 'Guias de marketing para pousadas e restaurantes · Saruê',
@@ -316,7 +356,9 @@ for g in GUIAS:
     dia = '/'.join(reversed(g['mudou'].split('-')))
     pagina(u, g['titulo'], g['desc'], topo_pagina('<a href="/guias/">Guias</a>', g['h1'], g['lead'], g['bicho'])
            + f'<article class="guia"><p class="assina">Por Agência Saruê · Atualizado em {dia}</p>{corpo}</article>' + PLAYER
-           + leia(*[x['slug'] for x in GUIAS if x is not g]) + chamada(),
+           + leia(*[x['slug'] for x in GUIAS if x is not g])
+           + chamada('Quer ajuda com isso?', 'Chame a gente e diga qual passo travou.',
+                     f'Olá, li o guia "{g["nome"]}" no site da Saruê e quero ajuda.', f'Guia · {g["slug"]}'),
            ld({'@type': 'Article', 'headline': g['nome'], 'description': g['desc'], 'image': URL + capa_guia, 'inLanguage': 'pt-BR',
                'datePublished': g['publicado'], 'dateModified': g['mudou'], 'mainEntityOfPage': URL + u,
                'author': {'@type': 'Organization', '@id': URL + '/#agencia', 'name': 'Agência Saruê', 'url': URL + '/'}, 'publisher': {'@id': URL + '/#agencia'}}), capa_guia)
@@ -343,7 +385,7 @@ home = re.sub(r'<strong>\+?\d+</strong> vídeos', f'<strong>{len(todos)}</strong
 (RAIZ / 'index.html').write_text(home)
 
 # ---------- Sitemap ----------
-paginas = ['/', '/portfolio/', '/cases/paraty/', '/turismo/', '/gastronomia/', '/diagnostico/', '/calendario/', '/contato/', '/guias/'] + [f'/guias/{g["slug"]}/' for g in GUIAS]
+paginas = ['/', '/portfolio/', '/cases/paraty/', '/turismo/', '/gastronomia/', '/diagnostico/', '/calendario/', '/contato/', '/guias/', '/video-de-comida-para-restaurante/'] + [f'/guias/{g["slug"]}/' for g in GUIAS]
 # lastmod só muda quando o conteúdo do <main> muda (o Google ignora datas que mudam à toa)
 ARQ = pathlib.Path(__file__).parent / 'lastmod.json'
 datas_mod = json.loads(ARQ.read_text()) if ARQ.exists() else {}

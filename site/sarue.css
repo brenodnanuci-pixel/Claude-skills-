@@ -369,6 +369,7 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
 .provas-lista a:hover { transform: translateY(-4px); }
 .provas-lista strong { font: 400 clamp(40px, 3.6vw, 60px)/1 var(--serif); color: var(--mata); white-space: nowrap; }
 .provas-lista span { color: var(--suave); }
+.nota-google { margin-top: 18px; font-size: 18px; } .nota-google b { color: var(--ipe); letter-spacing: .08em; }
 .fonte-clara { margin-top: 18px; font-size: 13px; color: var(--suave); }
 
 /* Bicho-guia: um por página, sempre em coluna própria, nunca sobre o texto */
@@ -402,3 +403,33 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
 .lista-guias { padding-top: 0; } .lista-guias ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .lista-guias a { display: flex; flex-direction: column; gap: 16px; height: 100%; background: var(--papel); border-radius: 28px; padding: 34px; transition: transform .4s var(--curva); } .lista-guias a:hover { transform: translateY(-4px); }
 .lista-guias h2 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.05; } .lista-guias p { color: var(--suave); } .lista-guias span { margin-top: auto; font-weight: 600; color: var(--mata); }
+
+/* Guias visuais: blocos de tools/guias.py */
+.guia figure { margin-inline: 0; background: var(--papel); border-radius: 24px; padding: clamp(20px, 3vw, 30px); }
+.guia figcaption { font-weight: 600; margin-bottom: 18px; line-height: 1.35; }
+.barras div { display: grid; grid-template-columns: 1fr auto; gap: 4px 12px; margin-top: 16px; font-size: 16px; }
+.barras b { font: 400 24px/1 var(--serif); }
+.barras i { grid-column: 1 / -1; height: 22px; border-radius: 12px; background: linear-gradient(90deg, var(--c) var(--v), var(--linha) var(--v)); }
+.rosca { display: grid; grid-template-columns: auto 1fr; gap: 0 28px; align-items: center; } .rosca figcaption { grid-column: 1 / -1; }
+.rosca > div { width: clamp(130px, 34vw, 210px); aspect-ratio: 1; border-radius: 50%; mask: radial-gradient(closest-side, #0000 56%, #000 57%); }
+.guia .rosca ul { list-style: none; padding: 0; } .rosca li::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 8px; }
+.rosca b { font: 400 30px var(--serif); }
+.guia :is(.cartoes, .numerao, .alertas, .funil) { list-style: none; padding: 0; display: grid; gap: 12px; }
+.guia :is(.cartoes, .numerao, .alertas, .funil) li { margin: 0; }
+.cartoes { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
+.cartoes li { display: flex; flex-direction: column; gap: 8px; background: var(--papel); border-radius: 20px; padding: 20px; line-height: 1.3; }
+.cartoes span { color: var(--suave); font-size: 15px; }
+.ico { width: 46px; height: 46px; padding: 9px; border-radius: 50%; background: var(--mata); fill: none; stroke: var(--ipe); stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+.numerao { grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.numerao li { background: var(--mata); color: var(--areia); border-radius: 24px; padding: 24px; }
+.numerao strong { display: block; font: 400 clamp(34px, 3.4vw, 42px)/1.05 var(--serif); color: var(--ipe); white-space: nowrap; }
+.numerao span { font-size: 15px; line-height: 1.35; display: block; margin-top: 8px; }
+.alertas { grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+.alertas li { background: var(--papel); border-left: 8px solid var(--bromelia); border-radius: 12px; padding: 18px; font-weight: 600; }
+.funil li { background: var(--mata); color: var(--areia); border-radius: 16px; padding: 18px; text-align: center; position: relative; }
+.funil li:nth-child(even) { background: var(--mata-2); }
+.funil li + li::before { content: '↓'; position: absolute; top: -17px; left: 50%; translate: -50%; color: var(--ferrugem); font-weight: 700; }
+.fala { display: flex; align-items: flex-end; gap: 14px; margin-block: 44px; }
+.fala img { width: clamp(80px, 18vw, 130px); height: auto; }
+.fala span { background: var(--papel); border-radius: 22px 22px 22px 4px; padding: 18px 22px; font: 400 clamp(20px, 2.6vw, 26px)/1.3 var(--serif); }
+@media (max-width: 520px) { .rosca { grid-template-columns: 1fr; justify-items: center; } }
