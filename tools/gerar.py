@@ -1,7 +1,7 @@
 """Gera as páginas do site a partir do catálogo e do topo/rodapé da home.
 Uso: python3 tools/gerar.py   (refaz site/portfolio, cases/arua, turismo, gastronomia, diagnostico,
 contato, calendario, 404.html, sitemap.xml e os blocos marcados da home)."""
-import json, re, html, pathlib, sys
+import datetime, hashlib, json, re, html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from catalogo import DESTAQUES, DEPOIMENTOS
 
@@ -39,8 +39,14 @@ def zap(txt):
     from urllib.parse import quote
     return ZAP + quote(txt)
 
+def ld(dados):
+    return '<script type="application/ld+json">' + json.dumps({'@context': 'https://schema.org', **dados}, ensure_ascii=False).replace('</', '<\\/') + '</script>\n'
+
 def pagina(caminho, titulo, descricao, corpo, extra=''):
     url = URL + caminho
+    extra += ld({'@type': 'BreadcrumbList', 'itemListElement': [
+        {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': URL + '/'},
+        {'@type': 'ListItem', 'position': 2, 'name': titulo.split(' · ')[0], 'item': url}]})
     head = home[:home.index('<!--topo-->')]
     head = re.sub(r'<title>.*?</title>', f'<title>{e(titulo)}</title>', head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + e(descricao), head)
@@ -128,16 +134,24 @@ pagina('/cases/arua/', 'Case Pousada Aruá: de 200 para 26 mil seguidores · Ag�
         <a href="/assets/arua-perfil.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-perfil.jpeg" alt="Print do perfil da Pousada Aruá com 25,6 mil seguidores" loading="lazy"></a>
       </div>
     </section>
-''' + chamada('Sua vez?', 'A sua pousada, restaurante ou passeio também tem uma história. A gente ajuda a contar.'))
+''' + chamada('Sua vez?', 'A sua pousada, restaurante ou passeio também tem uma história. A gente ajuda a contar.'),
+       ld({'@type': 'VideoObject', 'name': 'A história do Junior e da Pousada Aruá',
+           'description': 'Reel de 80 segundos com a história do dono da Pousada Aruá, em Paraty: a compra, a reforma e a primeira excursão.',
+           'thumbnailUrl': URL + '/assets/portfolio/historia-junior-arua.jpg', 'contentUrl': URL + '/assets/portfolio/historia-junior-arua.mp4',
+           'uploadDate': '2025-12-04T12:00:00-03:00', 'duration': 'PT1M20S', 'publisher': {'@id': URL + '/#agencia'}}))
 
 # ---------- Nichos ----------
-def nicho(caminho, titulo, desc, rot, h1, lead, dores, cat, extra_ids=()):
+def nicho(caminho, titulo, desc, rot, h1, lead, dores, cat, extra_ids=(), perguntas=()):
     ids = list(dict.fromkeys(list(extra_ids) + por(cat)))[:16]
     itens = ''.join(f'<li class="surge"><h3>{d}</h3><p>{r}</p></li>' for d, r in dores)
+    faq = ''.join(f'<details><summary>{p}</summary><p>{r}</p></details>' for p, r in perguntas)
+    servico = ld({'@type': 'Service', 'name': titulo.split(' · ')[0], 'description': desc, 'url': URL + caminho,
+                  'provider': {'@id': URL + '/#agencia'}, 'areaServed': 'BR'})
     pagina(caminho, titulo, desc, topo_pagina(rot, h1, lead) + f'''
     <section class="dores"><header class="secao-topo"><p class="rotulo">O que a gente resolve</p></header><ul class="lista-dores">{itens}</ul></section>
     <section class="trabalhos"><header class="secao-topo"><p class="rotulo">Trabalhos do segmento</p><h2 class="surge">Feito por<br><em>quem entende.</em></h2></header>
-      {grade(ids, False)}<p class="nota"><a href="/portfolio/">Ver o portfólio completo →</a></p></section>''' + chamada())
+      {grade(ids, False)}<p class="nota"><a href="/portfolio/">Ver o portfólio completo →</a></p></section>
+    <section class="perguntas" aria-labelledby="perguntas-titulo"><h2 id="perguntas-titulo" class="surge">Antes de<br><em>começar.</em></h2><div class="lista-perguntas">{faq}</div></section>''' + chamada(), servico)
 
 nicho('/turismo/', 'Marketing para pousadas, hotéis e passeios · Agência Saruê',
       'Vídeos e Instagram para pousadas, hotéis e passeios venderem mais direto, sem depender só de Booking e agências.',
@@ -147,7 +161,13 @@ nicho('/turismo/', 'Marketing para pousadas, hotéis e passeios · Agência Saru
        ('Baixa temporada vazia', 'Calendário de conteúdo pensado para o meio da semana e os meses fracos, não só para o feriado.'),
        ('Perfil que ninguém conhece', 'Histórias reais do lugar e de quem cuida dele, como no case da Aruá: de 200 para 26 mil seguidores.'),
        ('Passeio que vende só no boca a boca', 'Vídeos do passeio, depoimentos de turistas e anúncios para lotar as saídas.')],
-      'turismo', ['historia-junior-arua'])
+      'turismo', ['historia-junior-arua'],
+      [('Vocês atendem pousadas e passeios fora de Ubatuba?', 'Sim, no Brasil todo. Roteiro, edição e gestão de conteúdo acontecem a distância. Para gravar no local, a gente avalia deslocamento e logística com você.'),
+       ('Minha pousada é pequena e quase ninguém segue o perfil. Faz sentido?', 'Faz. A <a href="/cases/arua/">Pousada Aruá</a> tinha cerca de 200 seguidores quando contamos a história do dono. Hoje são 26 mil. Cada caso é um caso e ninguém pode prometer número, mas perfil pequeno não é impedimento.'),
+       ('Preciso receber uma equipe de filmagem?', 'Não obrigatoriamente. Podemos editar o que você grava no celular ou assumir roteiro, captação e direção, conforme a necessidade.'),
+       ('Quanto custa?', 'Depende do volume de vídeos, dos prazos e de ter ou não captação no local. Depois de uma primeira conversa você recebe uma proposta clara, antes de qualquer início.'),
+       ('Dá para contratar só para a temporada?', 'Sim. Atendemos trabalhos pontuais e pacotes mensais.'),
+       ('Por onde eu começo?', 'Pelo <a href="/diagnostico/">diagnóstico grátis</a>: você responde 6 perguntas e recebe 3 ajustes práticos para o seu Instagram.')])
 nicho('/gastronomia/', 'Marketing para restaurantes, bares e cafés · Agência Saruê',
       'Vídeos que dão fome: food porn, cortes, trends e anúncios para restaurantes, bares e cafés encherem as mesas.',
       'Gastronomia', 'Mesa cheia<br><em>também em dia fraco.</em>',
@@ -156,7 +176,13 @@ nicho('/gastronomia/', 'Marketing para restaurantes, bares e cafés · Agência 
        ('Refém do delivery', 'Perfil que leva o cliente para a mesa e para o seu WhatsApp, sem a taxa do aplicativo.'),
        ('Prato bonito que não aparece', 'Food porn que dá fome: luz, textura, som e ritmo de Reel.'),
        ('Bartender e chef sem rosto', 'Cortes e talking heads que viram a sua equipe em personagem, como na série do Shaking The Bar.')],
-      'gastro')
+      'gastro', perguntas=[
+       ('Vocês atendem restaurantes fora de Ubatuba?', 'Sim, no Brasil todo. Roteiro, edição e gestão de conteúdo acontecem a distância. Para gravar na sua casa, a gente avalia deslocamento e logística com você.'),
+       ('Posso mandar os vídeos que a minha equipe grava?', 'Pode. A gente trabalha com o material que você envia ou assume roteiro, captação e direção, conforme a necessidade.'),
+       ('Posso contratar só a edição?', 'Sim. Dá para contratar só a edição, um trabalho pontual ou um pacote mensal com conteúdo e gestão do perfil.'),
+       ('Que tipo de vídeo vocês fazem para gastronomia?', 'Food porn, cortes, trends, anúncios, animação e vídeos com quem está na cozinha ou no balcão. Tem exemplo de cada um no <a href="/portfolio/">portfólio</a>.'),
+       ('Quanto custa?', 'Depende do volume de vídeos, dos prazos e de ter ou não captação no local. Depois de uma primeira conversa você recebe uma proposta clara, antes de qualquer início.'),
+       ('Por onde eu começo?', 'Pelo <a href="/diagnostico/">diagnóstico grátis</a>: você responde 6 perguntas e recebe 3 ajustes práticos para o seu Instagram.')])
 
 # ---------- Diagnóstico ----------
 pagina('/diagnostico/', 'Diagnóstico gratuito do seu Instagram · Agência Saruê',
@@ -255,6 +281,15 @@ home = re.sub(r'<strong>\+?\d+</strong> vídeos', f'<strong>{len(todos)}</strong
 
 # ---------- Sitemap ----------
 paginas = ['/', '/portfolio/', '/cases/arua/', '/turismo/', '/gastronomia/', '/diagnostico/', '/calendario/', '/contato/']
+# lastmod só muda quando o conteúdo do <main> muda (o Google ignora datas que mudam à toa)
+ARQ = pathlib.Path(__file__).parent / 'lastmod.json'
+datas_mod = json.loads(ARQ.read_text()) if ARQ.exists() else {}
+def lastmod(p):
+    t = (RAIZ / p.strip('/') / 'index.html').read_text()
+    h = hashlib.sha1(t[t.index('<main'):t.index('</main>')].encode()).hexdigest()[:12]
+    if datas_mod.get(p, [''])[0] != h: datas_mod[p] = [h, datetime.date.today().isoformat()]
+    return datas_mod[p][1]
 (RAIZ / 'sitemap.xml').write_text('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-                                  + ''.join(f'  <url><loc>{URL}{p}</loc></url>\n' for p in paginas) + '</urlset>\n')
+                                  + ''.join(f'  <url><loc>{URL}{p}</loc><lastmod>{lastmod(p)}</lastmod></url>\n' for p in paginas) + '</urlset>\n')
+ARQ.write_text(json.dumps(datas_mod, indent=1))
 print('ok', len(todos), 'vídeos')
