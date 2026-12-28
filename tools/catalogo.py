@@ -69,6 +69,11 @@ EDITADOS = {
 RESULTADOS = {
     'historia-junior-arua': '640 mil views',
     'corte-de-realityshow-stb-caio': '2,7 mil views',
+    # Instagram, lido em 28/12/2026
+    'compre-cerveja-e-ganhe-um-brinde': '3 mi views',
+    'react-marina-marques-viral': '1,8 mi views',
+    'pouso-de-icaro-roteiro-4-dias': '436 mil views',
+    'icaro-desempre-paraty': '39 mil views',
 }
 DESTAQUES = ['historia-junior-arua', 'anuncio-academia-orangym-1', 'foodporn-pizzaria-marguerita', 'corte-de-realityshow-stb-caio',
              'cinematografico-ubatuba', 'animacao-restaurante-vo-ze', 'talking-head-sommeliere-debora-breginski-1', 'teaser-nuvah-tela',

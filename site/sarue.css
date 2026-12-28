@@ -349,3 +349,12 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
 @media print { .topo, .zap, .rodape, .chamada, .formulario, .pagina-topo .lead, .cipo { display: none !important; } body { background: #fff; } .calendario td:nth-child(3) { display: table-cell !important; } }
 
 [hidden] { display: none !important; }
+
+/* Case Paraty: um card por viral (vídeo + números + o que fizemos) */
+.virais { list-style: none; padding: 0; display: grid; gap: clamp(40px, 6vw, 80px); }
+.viral { display: grid; grid-template-columns: minmax(0, 300px) minmax(0, 1fr); gap: clamp(24px, 4vw, 64px); align-items: center; }
+.viral .numeros { margin: 18px 0; }
+.viral .numeros dt { color: var(--suave); }
+.viral p:not(.rotulo) { color: var(--suave); font-size: 18px; max-width: 620px; }
+.viral a[target] { display: inline-block; margin-top: 14px; color: var(--mata); font-weight: 600; text-decoration: underline; text-underline-offset: 4px; }
+@media (max-width: 760px) { .case-pagina .case-video { display: none; } .viral { grid-template-columns: 1fr; } .viral .grade-reels { max-width: 300px; } }

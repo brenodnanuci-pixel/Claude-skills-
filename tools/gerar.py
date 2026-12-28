@@ -1,5 +1,5 @@
 """Gera as páginas do site a partir do catálogo e do topo/rodapé da home.
-Uso: python3 tools/gerar.py   (refaz site/portfolio, cases/arua, turismo, gastronomia, diagnostico,
+Uso: python3 tools/gerar.py   (refaz site/portfolio, cases/paraty, turismo, gastronomia, diagnostico,
 contato, calendario, 404.html, sitemap.xml e os blocos marcados da home)."""
 import datetime, hashlib, json, re, html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
@@ -87,58 +87,95 @@ pagina('/portfolio/', 'Portfólio · Agência Saruê', f'{len(todos)} vídeos de
                    'Anúncios, histórias de fundador, food porn, cortes de reality e de podcast, depoimentos e animação. Passe o mouse para ver em movimento e clique para assistir com som.')
        + f'<section class="trabalhos">{grade(todos)}</section>' + chamada())
 
-# ---------- Case Aruá ----------
-aru = [i for i in todos if CAT[i]['cliente'] == 'Pousada Aruá' and i != 'historia-junior-arua']
-pagina('/cases/arua/', 'Case Pousada Aruá: de 200 para 26 mil seguidores · Agência Saruê',
-       'Como um Reel com a história do dono levou a Pousada Aruá, em Paraty, de 200 para 26 mil seguidores no Instagram.',
+# ---------- Case Paraty ----------
+# Números lidos no Instagram em 28/12/2026 (views da Aruá: print do cliente)
+VIRAIS = [
+    ('compre-cerveja-e-ganhe-um-brinde', 'Paraty Sirena Tours', 'Passeio de escuna', 'https://www.instagram.com/reel/DRkq5AQESFX/',
+     [('3 mi', 'visualizações'), ('129 mil', 'curtidas'), ('1.395', 'comentários')],
+     'Uma placa no bar da escuna, "compre uma cerveja e ganhe um brinde", e um vendedor que levou o brinde ao pé da letra. Humor com o dia a dia do passeio e uma pergunta no fim: quem está certo? O público respondeu nos comentários e o vídeo passou de 3 milhões.',
+     '2025-11-27'),
+    ('react-marina-marques-viral', 'Marina Marques', 'Pintura ao vivo em casamento', 'https://www.instagram.com/reel/DXNT05jjF-F/',
+     [('1,8 mi', 'visualizações'), ('141 mil', 'curtidas'), ('717', 'comentários')],
+     'Em vez de mostrar só o quadro pronto, o Reel mostra a reação dos convidados vendo a tela ganhar vida durante a festa. A emoção de quem assiste vende o trabalho da artista melhor que qualquer legenda.',
+     '2026-04-16'),
+    ('historia-junior-arua', 'Pousada Aruá', 'A história do dono', 'https://www.instagram.com/reel/DR2AvJ5jq-V/',
+     [('640 mil', 'visualizações'), ('72 mil', 'curtidas'), ('3.688', 'comentários')],
+     'O Junior comprou uma pousada que precisava de reforma do chão ao teto, com um Instagram de 200 seguidores. Em vez de quarto arrumado, contamos a compra, a obra e o dia em que a primeira excursão chegou. O perfil foi de 200 para 26 mil seguidores.',
+     '2025-12-04'),
+    ('pouso-de-icaro-roteiro-4-dias', 'Pouso de Ícaro', 'Roteiro de 4 dias em Paraty', 'https://www.instagram.com/reel/DTtGZeJEgoY/',
+     [('436 mil', 'visualizações'), ('23 mil', 'curtidas'), ('286', 'comentários')],
+     'Um roteiro completo de 4 dias em Paraty, com a diária na pousada, os passeios e quanto custa cada coisa. Conteúdo útil que o turista salva e manda para quem vai viajar junto, com a pousada no centro do plano.',
+     '2026-01-19'),
+    ('icaro-desempre-paraty', 'Restaurante De Sempre', 'Com o Pouso de Ícaro', 'https://www.instagram.com/reel/DSDHDnwgBkW/',
+     [('39 mil', 'visualizações'), ('1.470', 'curtidas'), ('37', 'comentários')],
+     '"Não cometa esse erro ao visitar Paraty": um gancho que prende, e a resposta é um restaurante fora do Centro Histórico, com prato a partir de R$ 29. Turismo e gastronomia no mesmo vídeo, em collab entre a pousada e o restaurante.',
+     '2025-12-09'),
+]
+ids_virais = [v[0] for v in VIRAIS]
+NUMEROS_PARATY = """<dl class="numeros">
+          <div class="destaque"><dt>visualizações em 5 Reels</dt><dd><span data-count="5.9" data-dec="1">5,9</span> mi</dd></div>
+          <div><dt>no vídeo mais visto</dt><dd><span data-count="3">3</span> mi</dd></div>
+          <div><dt>curtidas somadas</dt><dd><span data-count="366">366</span> mil</dd></div>
+          <div><dt>seguidores na Aruá, antes</dt><dd data-count="200">200</dd></div>
+          <div><dt>seguidores na Aruá, hoje</dt><dd><span data-count="26">26</span> mil</dd></div>
+          <div><dt>comentários somados</dt><dd data-count="6123">6.123</dd></div>
+        </dl>"""
+
+def viral(i, cli, sub, url, nums, txt, _):
+    dl = ''.join(f'<div><dt>{d}</dt><dd>{n}</dd></div>' for n, d in nums)
+    return (f'\n        <li class="viral surge"><ul class="grade-reels um">{reel(i, False)}</ul><div>'
+            f'<p class="rotulo">{e(cli)} · {e(sub)}</p><dl class="numeros">{dl}</dl><p>{e(txt)}</p>'
+            f'<a href="{url}" target="_blank" rel="noopener">Ver no Instagram ↗</a></div></li>')
+
+paraty = [i for i in todos if i not in ids_virais and ('Paraty' in CAT[i]['cliente'] or CAT[i]['cliente'] in ('Pousada Aruá', 'Pouso de Ícaro'))][:16]
+pagina('/cases/paraty/', 'Como viralizamos pousadas e passeios em Paraty · Agência Saruê',
+       'Case Paraty: 5 Reels de pousadas, passeios e restaurante que somaram 5,9 milhões de visualizações no Instagram. Veja como a Agência Saruê fez.',
        f'''<section class="case case-pagina">
       <div class="case-texto">
-        <p class="rotulo rotulo-claro">Case · Pousada Aruá · Paraty, RJ</p>
-        <h1 class="surge">De 200 para<br><em>26 mil seguidores.</em></h1>
-        <p class="surge">Uma pousada recém-comprada, toda para reformar, num perfil que quase ninguém seguia. A gente não fez propaganda de quarto: contou a história de quem estava apostando tudo nela.</p>
-        <dl class="numeros">
-          <div><dt>seguidores antes</dt><dd data-count="200">200</dd></div>
-          <div class="destaque"><dt>seguidores hoje</dt><dd><span data-count="26">26</span> mil</dd></div>
-          <div><dt>visualizações do Reel</dt><dd><span data-count="640">640</span> mil</dd></div>
-          <div><dt>curtidas</dt><dd><span data-count="72">72</span> mil</dd></div>
-          <div><dt>comentários</dt><dd data-count="3688">3.688</dd></div>
-          <div><dt>compartilhamentos</dt><dd data-count="2046">2.046</dd></div>
-        </dl>
-        <p class="fonte">Curtidas, comentários e seguidores: Instagram da @aruaparaty em 23/12/2026. Visualizações e compartilhamentos: print do Reel enviado pelo cliente.</p>
+        <p class="rotulo rotulo-claro">Case · Paraty, RJ</p>
+        <h1 class="surge">Como viralizamos hospedagens<br><em>e passeios em Paraty?</em></h1>
+        <p class="surge">Pousadas, um passeio de escuna, um restaurante e uma artista de casamentos. Sem anúncio pago: só histórias reais, contadas no ritmo do Reel. Somados, 5 vídeos passaram de 5,9 milhões de visualizações.</p>
+        {NUMEROS_PARATY}
+        <p class="fonte">Números lidos no Instagram de cada perfil em 28/12/2026. Visualizações da Aruá: print do Reel enviado pelo cliente.</p>
       </div>
       <div class="case-video">
-        <ul class="grade-reels um">{reel('historia-junior-arua', False)}</ul>
+        <ul class="grade-reels um">{reel('compre-cerveja-e-ganhe-um-brinde', False)}</ul>
       </div>
+    </section>
+
+    <section class="trabalhos">
+      <header class="secao-topo"><p class="rotulo">Os virais</p><h2 class="surge">5 vídeos,<br><em>5 jeitos de contar.</em></h2></header>
+      <ol class="virais">{''.join(viral(*v) for v in VIRAIS)}
+      </ol>
     </section>
 
     <section class="historia">
       <ol class="capitulos">
-        <li class="surge"><b>01 · O desafio</b><h2>Uma pousada que ninguém conhecia.</h2><p>O Junior comprou uma pousada em Paraty que precisava de reforma do chão ao teto. O Instagram tinha cerca de 200 seguidores e a temporada estava chegando.</p></li>
-        <li class="surge"><b>02 · A ideia</b><h2>Vender a história, não o quarto.</h2><p>Todo hotel mostra cama arrumada e café da manhã. A Saruê propôs o contrário: mostrar o dono, a obra, o medo de ter feito a maior loucura da vida e a virada. Gente torce por gente.</p></li>
-        <li class="surge"><b>03 · O Reel</b><h2>80 segundos, do entulho à primeira excursão.</h2><p>Roteiro, captação e edição da Saruê: a compra, a obra com amigos e fornecedores, os detalhes da reforma e o dia em que a primeira excursão chegou. Publicado em 4 de dezembro de 2025, em collab com o perfil da pousada.</p></li>
-        <li class="surge"><b>04 · O resultado</b><h2>O país inteiro conheceu a Aruá.</h2><p>640 mil visualizações, mais de 3.600 comentários de gente torcendo pelo Junior e um perfil que saiu de 200 para 26 mil seguidores. A partir daí, a pousada passou a ter público para cada novo conteúdo.</p></li>
-        <li class="surge"><b>05 · A continuação</b><h2>Um perfil que virou série.</h2><p>Depois do Reel, a Saruê seguiu produzindo para a Aruá e para outros negócios de Paraty: a reforma, a inauguração, a parte 2 da história, quartos, café da manhã, passeios e a vida na cidade.</p></li>
+        <li class="surge"><b>01 · Gente antes de produto</b><h2>Ninguém compartilha um quarto.</h2><p>As pessoas compartilham o dono que apostou tudo numa reforma, o vendedor da escuna e os convidados emocionados. O lugar aparece, mas quem segura o vídeo é gente.</p></li>
+        <li class="surge"><b>02 · Gancho nos 2 primeiros segundos</b><h2>Uma frase que obriga a ficar.</h2><p>"Não cometa esse erro em Paraty", uma placa de promoção, uma reação de surpresa. O começo decide se o vídeo roda ou morre.</p></li>
+        <li class="surge"><b>03 · Útil ou engraçado</b><h2>Motivo para salvar ou marcar alguém.</h2><p>Roteiro com preço, humor do dia a dia e uma pergunta no fim. É isso que leva o vídeo para o direct dos amigos e para quem nunca ouviu falar da marca.</p></li>
+        <li class="surge"><b>04 · Collab entre negócios</b><h2>Paraty inteira no mesmo perfil.</h2><p>Pousada indica restaurante, passeio aparece no roteiro da pousada. Publicados em collab, os vídeos somam o público de todos os perfis.</p></li>
       </ol>
     </section>
 
     <section class="trabalhos">
-      <header class="secao-topo"><p class="rotulo">Outros vídeos da Aruá</p><h2 class="surge">A história<br><em>continua.</em></h2></header>
-      <ul class="grade-reels">{''.join(reel(i) for i in aru)}</ul>{PLAYER}
-    </section>
-
-    <section class="trabalhos">
-      <header class="secao-topo"><p class="rotulo">Os prints</p></header>
+      <header class="secao-topo"><p class="rotulo">Os prints da Aruá</p></header>
       <div class="prints">
         <a href="/assets/arua-visualizacoes.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-visualizacoes.jpeg" alt="Print do Reel da Pousada Aruá com 640 mil visualizações" loading="lazy"></a>
         <a href="/assets/arua-reel.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-reel.jpeg" alt="Print do Reel com 71,6 mil curtidas, 3.684 comentários e 2.046 compartilhamentos" loading="lazy"></a>
         <a href="/assets/arua-perfil.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-perfil.jpeg" alt="Print do perfil da Pousada Aruá com 25,6 mil seguidores" loading="lazy"></a>
       </div>
     </section>
+
+    <section class="trabalhos">
+      <header class="secao-topo"><p class="rotulo">Mais de Paraty</p><h2 class="surge">A cidade<br><em>em série.</em></h2></header>
+      <ul class="grade-reels">{''.join(reel(i) for i in paraty)}</ul>{PLAYER}
+    </section>
 ''' + chamada('Sua vez?', 'A sua pousada, restaurante ou passeio também tem uma história. A gente ajuda a contar.'),
-       ld({'@type': 'VideoObject', 'name': 'A história do Junior e da Pousada Aruá',
-           'description': 'Reel de 80 segundos com a história do dono da Pousada Aruá, em Paraty: a compra, a reforma e a primeira excursão.',
-           'thumbnailUrl': URL + '/assets/portfolio/historia-junior-arua.jpg', 'contentUrl': URL + '/assets/portfolio/historia-junior-arua.mp4',
-           'uploadDate': '2025-12-04T12:00:00-03:00', 'duration': 'PT1M20S', 'publisher': {'@id': URL + '/#agencia'}}))
+       ''.join(ld({'@type': 'VideoObject', 'name': f'{cli}: {sub}', 'description': txt[:200],
+                   'thumbnailUrl': URL + f'/assets/portfolio/{i}.jpg', 'contentUrl': URL + f'/assets/portfolio/{i}.mp4',
+                   'uploadDate': dia + 'T12:00:00-03:00', 'publisher': {'@id': URL + '/#agencia'}})
+               for i, cli, sub, _, _, txt, dia in VIRAIS))
 
 # ---------- Nichos ----------
 def nicho(caminho, titulo, desc, rot, h1, lead, dores, cat, extra_ids=(), perguntas=()):
@@ -163,7 +200,7 @@ nicho('/turismo/', 'Marketing para pousadas, hotéis e passeios · Agência Saru
        ('Passeio que vende só no boca a boca', 'Vídeos do passeio, depoimentos de turistas e anúncios para lotar as saídas.')],
       'turismo', ['historia-junior-arua'],
       [('Vocês atendem pousadas e passeios fora de Ubatuba?', 'Sim, no Brasil todo. Roteiro, edição e gestão de conteúdo acontecem a distância. Para gravar no local, a gente avalia deslocamento e logística com você.'),
-       ('Minha pousada é pequena e quase ninguém segue o perfil. Faz sentido?', 'Faz. A <a href="/cases/arua/">Pousada Aruá</a> tinha cerca de 200 seguidores quando contamos a história do dono. Hoje são 26 mil. Cada caso é um caso e ninguém pode prometer número, mas perfil pequeno não é impedimento.'),
+       ('Minha pousada é pequena e quase ninguém segue o perfil. Faz sentido?', 'Faz. A Pousada Aruá, do nosso <a href="/cases/paraty/">case em Paraty</a>, tinha cerca de 200 seguidores quando contamos a história do dono. Hoje são 26 mil. Cada caso é um caso e ninguém pode prometer número, mas perfil pequeno não é impedimento.'),
        ('Preciso receber uma equipe de filmagem?', 'Não obrigatoriamente. Podemos editar o que você grava no celular ou assumir roteiro, captação e direção, conforme a necessidade.'),
        ('Quanto custa?', 'Depende do volume de vídeos, dos prazos e de ter ou não captação no local. Depois de uma primeira conversa você recebe uma proposta clara, antes de qualquer início.'),
        ('Dá para contratar só para a temporada?', 'Sim. Atendemos trabalhos pontuais e pacotes mensais.'),
@@ -280,7 +317,7 @@ home = re.sub(r'<strong>\+?\d+</strong> vídeos', f'<strong>{len(todos)}</strong
 (RAIZ / 'index.html').write_text(home)
 
 # ---------- Sitemap ----------
-paginas = ['/', '/portfolio/', '/cases/arua/', '/turismo/', '/gastronomia/', '/diagnostico/', '/calendario/', '/contato/']
+paginas = ['/', '/portfolio/', '/cases/paraty/', '/turismo/', '/gastronomia/', '/diagnostico/', '/calendario/', '/contato/']
 # lastmod só muda quando o conteúdo do <main> muda (o Google ignora datas que mudam à toa)
 ARQ = pathlib.Path(__file__).parent / 'lastmod.json'
 datas_mod = json.loads(ARQ.read_text()) if ARQ.exists() else {}
