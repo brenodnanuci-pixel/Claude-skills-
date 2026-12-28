@@ -18,7 +18,7 @@ PASTAS = {
 }
 # palavra no nome -> (cliente, categorias extras). A primeira que bater vale.
 CLIENTES = [
-    ('arua', 'Pousada Aruá', {'turismo'}), ('icaro', 'Pouso de Ícaro', {'turismo'}), ('sirena', 'Paraty Sirena Tours', {'turismo'}),
+    ('cantinho', 'Um Cantinho Chamado', {'turismo'}), ('arua', 'Pousada Aruá', {'turismo'}), ('icaro', 'Pouso de Ícaro', {'turismo'}), ('sirena', 'Paraty Sirena Tours', {'turismo'}),
     ('jeep', 'Paraty Sirena Tours', {'turismo'}), ('orangym', 'Orangym', set()), ('salik', 'Flávio Salik', set()),
     ('fisio', 'Flávio Salik', set()), ('planteon', 'PlanteON', set()), ('nuvah', 'NUVAH', set()), ('stb', 'Shaking The Bar', {'gastro'}),
     ('cdb', 'Reality', set()), ('debora', 'Débora Breginski', {'gastro'}), ('foodiesclub', 'The Foodies Club', {'gastro'}),
@@ -69,13 +69,15 @@ EDITADOS = {
 RESULTADOS = {
     'historia-junior-arua': '640 mil views',
     'corte-de-realityshow-stb-caio': '47 mil views',
+    'corte-de-realityshow-stb-thalita': '83 mil views',
+    'serra-do-cipo-um-cantinho-chamado': '96 mil views',
     # Instagram, lido em 28/12/2026
     'compre-cerveja-e-ganhe-um-brinde': '3 mi views',
     'react-marina-marques-viral': '1,8 mi views',
     'pouso-de-icaro-roteiro-4-dias': '436 mil views',
     'icaro-desempre-paraty': '39 mil views',
 }
-DESTAQUES = ['historia-junior-arua', 'compre-cerveja-e-ganhe-um-brinde', 'foodporn-pizzaria-marguerita', 'corte-de-realityshow-stb-caio',
+DESTAQUES = ['historia-junior-arua', 'serra-do-cipo-um-cantinho-chamado', 'corte-de-realityshow-stb-thalita', 'compre-cerveja-e-ganhe-um-brinde', 'foodporn-pizzaria-marguerita', 'corte-de-realityshow-stb-caio',
              'cinematografico-ubatuba', 'animacao-restaurante-vo-ze', 'talking-head-sommeliere-debora-breginski-1', 'pouso-de-icaro-roteiro-4-dias',
              'depoimento-de-turismo-cicloturismo', 'foodporn-camelia', 'corte-de-podcast-thefoodiesclub-portugal',
              'icaro-desempre-paraty', 'vila-lorenzi-pular-na-terra', 'trend-turismo']
@@ -123,6 +125,8 @@ CATEGORIA = {
     'corte-de-podcast-thefoodiesclub-portugal-2': 'Podcasts e Cortes',
     'corte-de-realityshow-cdb': 'Podcasts e Cortes',
     'corte-de-realityshow-stb-caio': 'Podcasts e Cortes',
+    'corte-de-realityshow-stb-thalita': 'Podcasts e Cortes',
+    'serra-do-cipo-um-cantinho-chamado': 'Cinematográfico',
     'corte-de-realityshow-stb-thiago': 'Podcasts e Cortes',
     'depoimento-de-curso-fisio': 'Depoimento',
     'depoimento-de-turismo-4x4': 'Depoimento',

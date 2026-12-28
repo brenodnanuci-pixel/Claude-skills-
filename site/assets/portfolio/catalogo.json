@@ -1202,5 +1202,27 @@
 "turismo"
 ],
 "resultado": ""
+},
+{
+"id": "corte-de-realityshow-stb-thalita",
+"cliente": "Shaking The Bar",
+"titulo": "Shaking The Bar",
+"formato": "Podcasts e Cortes",
+"cats": [
+"gastronomia",
+"podcasts-e-cortes"
+],
+"resultado": "83 mil views"
+},
+{
+"id": "serra-do-cipo-um-cantinho-chamado",
+"cliente": "Um Cantinho Chamado",
+"titulo": "Um Cantinho Chamado",
+"formato": "Cinematográfico",
+"cats": [
+"cinematografico",
+"turismo"
+],
+"resultado": "96 mil views"
 }
 ]
