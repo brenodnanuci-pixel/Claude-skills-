@@ -1,34 +1,50 @@
 {
  "/": [
-  "61bcf5fb79e0",
+  "c536b7b8be58",
   "2026-12-28"
  ],
  "/portfolio/": [
-  "9dc9ad0f101a",
+  "544a779dad49",
   "2026-12-28"
  ],
  "/turismo/": [
-  "80b0ffa6ecb7",
+  "bf0d6e8c56ee",
   "2026-12-28"
  ],
  "/gastronomia/": [
-  "912d9052f77b",
+  "e90666a88177",
   "2026-12-28"
  ],
  "/diagnostico/": [
-  "18801cc239e6",
-  "2026-12-23"
+  "d687620c349b",
+  "2026-12-28"
  ],
  "/calendario/": [
-  "95aaf299d187",
-  "2026-12-23"
+  "4b1aa79384a7",
+  "2026-12-28"
  ],
  "/contato/": [
-  "86dff64f4cc0",
-  "2026-12-23"
+  "5e20e65b8c4e",
+  "2026-12-28"
  ],
  "/cases/paraty/": [
-  "eb3d3090761b",
+  "0f9a880a4bb3",
+  "2026-12-28"
+ ],
+ "/guias/": [
+  "0f88f9ee0080",
+  "2026-12-28"
+ ],
+ "/guias/marketing-para-pousadas/": [
+  "6d97f35f7966",
+  "2026-12-28"
+ ],
+ "/guias/contratar-agencia-para-pousada/": [
+  "3457e4ad6a8c",
+  "2026-12-28"
+ ],
+ "/guias/marketing-para-restaurantes/": [
+  "97f94ad461d6",
   "2026-12-28"
  ]
 }

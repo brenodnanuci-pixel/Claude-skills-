@@ -4,6 +4,7 @@ contato, calendario, 404.html, sitemap.xml e os blocos marcados da home)."""
 import datetime, hashlib, json, re, html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from catalogo import DESTAQUES, DEPOIMENTOS, FILTROS, slug
+from guias import GUIAS
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent / 'site'
 URL = 'https://agenciasarue.com.br'
@@ -17,10 +18,11 @@ e = html.escape
 def reel(i, mostra_resultado=True):
     c = CAT[i]
     sub = c['titulo'] if c['titulo'] != c['cliente'] else c['formato']
+    capa = f'{c["titulo"]}: vídeo de {c["cliente"]}' if c['titulo'] != c['cliente'] else f'{c["cliente"]}: vídeo de {c["formato"].lower()}'
     selo = f'<em class="selo">{e(c["resultado"])}</em>' if mostra_resultado and c['resultado'] else ''
     return (f'<li data-cat="{" ".join(c["cats"])}"><button class="reel" data-video="/assets/portfolio/{i}.mp4" '
             f'data-loop="/assets/portfolio/{i}-loop.mp4" aria-label="Assistir: {e(c["cliente"])}, {e(sub)}">'
-            f'<img src="/assets/portfolio/{i}.jpg" alt="" loading="lazy" width="540" height="960">{selo}'
+            f'<img src="/assets/portfolio/{i}.jpg" alt="{e(capa)}" loading="lazy" width="540" height="960">{selo}'
             f'<span class="reel-info"><strong>{e(c["cliente"])}</strong><span>{e(sub)}</span></span></button></li>')
 
 def grade(ids, filtros=True):
@@ -44,9 +46,9 @@ def ld(dados):
 
 def pagina(caminho, titulo, descricao, corpo, extra=''):
     url = URL + caminho
+    trilha = [('Início', URL + '/')] + ([('Guias', URL + '/guias/')] if re.match('/guias/.', caminho) else []) + [(titulo.split(' · ')[0], url)]
     extra += ld({'@type': 'BreadcrumbList', 'itemListElement': [
-        {'@type': 'ListItem', 'position': 1, 'name': 'Início', 'item': URL + '/'},
-        {'@type': 'ListItem', 'position': 2, 'name': titulo.split(' · ')[0], 'item': url}]})
+        {'@type': 'ListItem', 'position': n, 'name': nome, 'item': u} for n, (nome, u) in enumerate(trilha, 1)]})
     head = home[:home.index('<!--topo-->')]
     head = re.sub(r'<title>.*?</title>', f'<title>{e(titulo)}</title>', head)
     head = re.sub(r'(<meta name="description" content=")[^"]*', lambda m: m[1] + e(descricao), head)
@@ -71,12 +73,17 @@ def chamada(titulo='Bora?', texto='Conte um pouco do seu negócio. Em até 24h �
       </div>
     </section>'''
 
-def topo_pagina(rotulo, titulo, texto=''):
+def topo_pagina(rotulo, titulo, texto='', bicho=''):
     return f'''<section class="pagina-topo">
-      <p class="rotulo">{rotulo}</p>
+      <div><p class="rotulo">{rotulo}</p>
       <h1 class="surge">{titulo}</h1>
-      {f'<p class="lead surge">{texto}</p>' if texto else ''}
+      {f'<p class="lead surge">{texto}</p>' if texto else ''}</div>
+      {f'<img class="bicho" src="/assets/ilus/{bicho}.webp" alt="" aria-hidden="true">' if bicho else ''}
     </section>'''
+
+def leia(*slugs):
+    itens = ''.join(f'<li><a href="/guias/{g["slug"]}/">{e(g["nome"])} →</a></li>' for g in GUIAS if g['slug'] in slugs)
+    return f'<section class="leia"><p class="rotulo">Para ler com calma</p><ul>{itens}</ul></section>'
 
 # foco da agência: turismo e gastronomia aparecem primeiro
 todos = sorted(CAT, key=lambda i: not ({'turismo', 'gastronomia'} & set(CAT[i]['cats'])))
@@ -85,7 +92,7 @@ por = lambda cat: [i for i in todos if cat in CAT[i]['cats']]
 # ---------- Portfólio ----------
 pagina('/portfolio/', 'Portfólio · Agência Saruê', f'{len(todos)} vídeos de turismo, gastronomia, anúncios e pessoas feitos pela Agência Saruê.',
        topo_pagina('Portfólio completo', f'{len(todos)} vídeos.<br><em>Um jeito de contar.</em>',
-                   'Anúncios, histórias de fundador, food porn, cortes de reality e de podcast, depoimentos e animação. Passe o mouse para ver em movimento e clique para assistir com som.')
+                   'Anúncios, histórias de fundador, food porn, cortes de reality e de podcast, depoimentos e animação. Passe o mouse para ver em movimento e clique para assistir com som.', 'morpho')
        + f'<section class="trabalhos">{grade(todos)}</section>' + chamada())
 
 # ---------- Case Paraty ----------
@@ -158,9 +165,9 @@ pagina('/cases/paraty/', 'Como viralizamos pousadas e passeios em Paraty · Agê
     <section class="trabalhos">
       <header class="secao-topo"><p class="rotulo">Os prints da Aruá</p></header>
       <div class="prints">
-        <a href="/assets/arua-visualizacoes.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-visualizacoes.jpeg" alt="Print do Reel da Pousada Aruá com 640 mil visualizações" loading="lazy"></a>
-        <a href="/assets/arua-reel.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-reel.jpeg" alt="Print do Reel com 71,6 mil curtidas, 3.684 comentários e 2.046 compartilhamentos" loading="lazy"></a>
-        <a href="/assets/arua-perfil.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-perfil.jpeg" alt="Print do perfil da Pousada Aruá com 25,6 mil seguidores" loading="lazy"></a>
+        <a href="/assets/arua-visualizacoes.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-visualizacoes.webp" width="301" height="480" alt="Print do Reel da Pousada Aruá com 640 mil visualizações" loading="lazy"></a>
+        <a href="/assets/arua-reel.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-reel.webp" width="560" height="1212" alt="Print do Reel com 71,6 mil curtidas, 3.684 comentários e 2.046 compartilhamentos" loading="lazy"></a>
+        <a href="/assets/arua-perfil.jpeg" target="_blank" rel="noopener"><img src="/assets/arua-perfil.webp" width="560" height="1212" alt="Print do perfil da Pousada Aruá com 25,6 mil seguidores" loading="lazy"></a>
       </div>
     </section>
 
@@ -168,30 +175,30 @@ pagina('/cases/paraty/', 'Como viralizamos pousadas e passeios em Paraty · Agê
       <header class="secao-topo"><p class="rotulo">Mais de Paraty</p><h2 class="surge">A cidade<br><em>em série.</em></h2></header>
       <ul class="grade-reels">{''.join(reel(i) for i in paraty)}</ul>{PLAYER}
     </section>
-''' + chamada('Sua vez?', 'A sua pousada, restaurante ou passeio também tem uma história. A gente ajuda a contar.'),
+''' + leia('marketing-para-pousadas', 'marketing-para-restaurantes') + chamada('Sua vez?', 'A sua pousada, restaurante ou passeio também tem uma história. A gente ajuda a contar.'),
        ''.join(ld({'@type': 'VideoObject', 'name': f'{cli}: {sub}', 'description': txt[:200],
                    'thumbnailUrl': URL + f'/assets/portfolio/{i}.jpg', 'contentUrl': URL + f'/assets/portfolio/{i}.mp4',
                    'uploadDate': dia + 'T12:00:00-03:00', 'publisher': {'@id': URL + '/#agencia'}})
                for i, cli, sub, _, _, txt, dia in VIRAIS))
 
 # ---------- Nichos ----------
-def nicho(caminho, titulo, desc, rot, h1, lead, dores, cat, extra_ids=(), perguntas=()):
+def nicho(caminho, titulo, desc, rot, h1, lead, dores, cat, extra_ids=(), perguntas=(), bicho='', guias=()):
     ids = list(dict.fromkeys(list(extra_ids) + por(cat)))[:16]
     itens = ''.join(f'<li class="surge"><h3>{d}</h3><p>{r}</p></li>' for d, r in dores)
     faq = ''.join(f'<details><summary>{p}</summary><p>{r}</p></details>' for p, r in perguntas)
     servico = ld({'@type': 'Service', 'name': titulo.split(' · ')[0], 'description': desc, 'url': URL + caminho,
                   'provider': {'@id': URL + '/#agencia'}, 'areaServed': 'BR'})
-    pagina(caminho, titulo, desc, topo_pagina(rot, h1, lead) + f'''
+    pagina(caminho, titulo, desc, topo_pagina(rot, h1, lead, bicho) + f'''
     <section class="dores"><header class="secao-topo"><p class="rotulo">O que a gente resolve</p></header><ul class="lista-dores">{itens}</ul></section>
     <section class="trabalhos"><header class="secao-topo"><p class="rotulo">Trabalhos do segmento</p><h2 class="surge">Feito por<br><em>quem entende.</em></h2></header>
       {grade(ids, False)}<p class="nota"><a href="/portfolio/">Ver o portfólio completo →</a></p></section>
-    <section class="perguntas" aria-labelledby="perguntas-titulo"><h2 id="perguntas-titulo" class="surge">Antes de<br><em>começar.</em></h2><div class="lista-perguntas">{faq}</div></section>''' + chamada(), servico)
+    <section class="perguntas" aria-labelledby="perguntas-titulo"><h2 id="perguntas-titulo" class="surge">Antes de<br><em>começar.</em></h2><div class="lista-perguntas">{faq}</div></section>''' + leia(*guias) + chamada(), servico)
 
 nicho('/turismo/', 'Marketing para pousadas, hotéis e passeios · Agência Saruê',
       'Vídeos e Instagram para pousadas, hotéis e passeios venderem mais direto, sem depender só de Booking e agências.',
       'Turismo e hospedagem', 'Mais reserva direta.<br><em>Menos comissão.</em>',
       'Para pousadas, hotéis pequenos, passeios e receptivos que querem encher a agenda com quem chega pelo Instagram e pelo WhatsApp.',
-      [('Dependência do Booking', 'Comissões de 15% a 30% em cada reserva. Conteúdo que faz o hóspede chamar direto no WhatsApp.'),
+      [('Dependência do Booking', 'De <a href="https://www.siteminder.com/pt/r/taxas-do-booking-com/" target="_blank" rel="noopener">10% a 25% de cada reserva</a> fica com a plataforma. A gente faz conteúdo que leva o hóspede a chamar direto no WhatsApp.'),
        ('Baixa temporada vazia', 'Calendário de conteúdo pensado para o meio da semana e os meses fracos, não só para o feriado.'),
        ('Perfil que ninguém conhece', 'Histórias reais do lugar e de quem cuida dele, como no case da Aruá: de 200 para 26 mil seguidores.'),
        ('Passeio que vende só no boca a boca', 'Vídeos do passeio, depoimentos de turistas e anúncios para lotar as saídas.')],
@@ -201,7 +208,7 @@ nicho('/turismo/', 'Marketing para pousadas, hotéis e passeios · Agência Saru
        ('Preciso receber uma equipe de filmagem?', 'Não obrigatoriamente. Podemos editar o que você grava no celular ou assumir roteiro, captação e direção, conforme a necessidade.'),
        ('Quanto custa?', 'Depende do volume de vídeos, dos prazos e de ter ou não captação no local. Depois de uma primeira conversa você recebe uma proposta clara, antes de qualquer início.'),
        ('Dá para contratar só para a temporada?', 'Sim. Atendemos trabalhos pontuais e pacotes mensais.'),
-       ('Por onde eu começo?', 'Pelo <a href="/diagnostico/">diagnóstico grátis</a>: você responde 6 perguntas e recebe 3 ajustes práticos para o seu Instagram.')])
+       ('Por onde eu começo?', 'Pelo <a href="/diagnostico/">diagnóstico grátis</a>: você responde 6 perguntas e recebe 3 ajustes práticos para o seu Instagram.')], bicho='tucano', guias=('marketing-para-pousadas', 'contratar-agencia-para-pousada'))
 nicho('/gastronomia/', 'Marketing para restaurantes, bares e cafés · Agência Saruê',
       'Vídeos que dão fome: food porn, cortes, trends e anúncios para restaurantes, bares e cafés encherem as mesas.',
       'Gastronomia', 'Mesa cheia<br><em>também em dia fraco.</em>',
@@ -216,13 +223,13 @@ nicho('/gastronomia/', 'Marketing para restaurantes, bares e cafés · Agência 
        ('Posso contratar só a edição?', 'Sim. Dá para contratar só a edição, um trabalho pontual ou um pacote mensal com conteúdo e gestão do perfil.'),
        ('Que tipo de vídeo vocês fazem para gastronomia?', 'Food porn, cortes, trends, anúncios, animação e vídeos com quem está na cozinha ou no balcão. Tem exemplo de cada um no <a href="/portfolio/">portfólio</a>.'),
        ('Quanto custa?', 'Depende do volume de vídeos, dos prazos e de ter ou não captação no local. Depois de uma primeira conversa você recebe uma proposta clara, antes de qualquer início.'),
-       ('Por onde eu começo?', 'Pelo <a href="/diagnostico/">diagnóstico grátis</a>: você responde 6 perguntas e recebe 3 ajustes práticos para o seu Instagram.')])
+       ('Por onde eu começo?', 'Pelo <a href="/diagnostico/">diagnóstico grátis</a>: você responde 6 perguntas e recebe 3 ajustes práticos para o seu Instagram.')], bicho='beija-flor', guias=('marketing-para-restaurantes',))
 
 # ---------- Diagnóstico ----------
 pagina('/diagnostico/', 'Diagnóstico gratuito do seu Instagram · Agência Saruê',
        'Receba um diagnóstico gratuito do Instagram da sua pousada, restaurante ou passeio, com 3 ajustes para vender mais direto.',
        topo_pagina('Diagnóstico gratuito', 'O que está travando<br><em>o seu Instagram?</em>',
-                   'Responda 6 perguntas. A gente olha o seu perfil e te manda pelo WhatsApp 3 ajustes práticos para atrair mais cliente. Sem custo e sem compromisso.') + '''
+                   'Responda 6 perguntas. A gente olha o seu perfil e te manda pelo WhatsApp 3 ajustes práticos para atrair mais cliente. Sem custo e sem compromisso.', 'sarue-espiando') + '''
     <section class="formulario">
       <form data-lead="diagnostico" class="form">
         <label>Seu nome<input name="nome" required autocomplete="name"></label>
@@ -234,14 +241,23 @@ pagina('/diagnostico/', 'Diagnóstico gratuito do seu Instagram · Agência Saru
         <button class="btn btn-mata" type="submit">Enviar e abrir o WhatsApp</button>
         <p class="aviso">Ao enviar, seus dados vão para a Agência Saruê e o WhatsApp abre com a mensagem pronta. Usamos só para responder você.</p>
       </form>
-      <ol class="passos-diag">
+      <div class="ao-lado"><ol class="passos-diag">
         <li><b>1</b>Você responde as perguntas.</li><li><b>2</b>A gente analisa o seu perfil.</li><li><b>3</b>Você recebe 3 ajustes pelo WhatsApp.</li>
       </ol>
+      <figure class="exemplo">
+        <figcaption>Exemplo do que chega para você <small>Pousada inventada, só para mostrar o formato</small></figcaption>
+        <blockquote>
+          <p>Oi, Ana! Olhamos o perfil da pousada. Três ajustes para começar:</p>
+          <p><strong>1. Bio.</strong> Hoje ela diz "seu refúgio na serra". Troque por "Pousada para casais em Cunha, a 10 min do centro. Reserve pelo WhatsApp". Quem chega entende na hora o que é e onde fica.</p>
+          <p><strong>2. Destaques.</strong> Faltam quartos e como chegar, as duas dúvidas que mais travam uma reserva. Dá para montar com fotos que você já postou.</p>
+          <p><strong>3. Próximo vídeo.</strong> Conte por que você largou a cidade para abrir a pousada. Comece por essa frase, olhando para a câmera.</p>
+        </blockquote>
+      </figure></div>
     </section>''')
 
 # ---------- Contato ----------
 pagina('/contato/', 'Contato · Agência Saruê', 'Fale com a Agência Saruê pelo WhatsApp ou Instagram. Atendemos pousadas, restaurantes e passeios no Brasil todo.',
-       topo_pagina('Contato', 'Chega mais.', 'A gente responde rápido. O saruê é que é noturno.') + f'''
+       topo_pagina('Contato', 'Chega mais.', 'A gente responde rápido. O saruê é que é noturno.', 'sarue-andando') + f'''
     <section class="contatos">
       <a class="contato-card" href="{zap('Olá, vim pelo site da Agência Saruê e quero conversar sobre um projeto.')}" target="_blank" rel="noopener"><span class="rotulo">WhatsApp</span><strong>(12) 99115-2935</strong><span>Resposta no mesmo dia útil</span></a>
       <a class="contato-card" href="https://instagram.com/agencia.sarue" target="_blank" rel="noopener"><span class="rotulo">Instagram</span><strong>@agencia.sarue</strong><span>Bastidores e trabalhos novos</span></a>
@@ -273,24 +289,44 @@ datas = [('01/01', 'sex', 'Confraternização Universal', 'feriado', 'Réveillon
          ('26/11', 'sex', 'Black Friday', 'data', 'Venda antecipada de diárias e vale-presente para o Natal.'),
          ('25/12', 'sáb', 'Natal', 'feriado', 'Ceia, menu de Natal e vale-presente.'),
          ('31/12', 'sex', 'Réveillon 2028', 'data', 'Abra as reservas em setembro: quem chega primeiro, enche.')]
-linhas = ''.join(f'<tr><td><b>{d}</b> <span>{w}</span></td><td><strong>{n}</strong><small>{t}</small></td><td>{dica}</td></tr>' for d, w, n, t, dica in datas)
+linha = lambda ds: ''.join(f'<tr><td><b>{d}</b> <span>{w}</span></td><td><strong>{n}</strong><small>{t}</small></td><td>{dica}</td></tr>' for d, w, n, t, dica in ds)
+ABERTAS = 4  # janeiro a março ficam à vista; o resto pede contato
+tabela_cal = lambda ds: f'<table><thead><tr><th>Data</th><th>O quê</th><th>Ideia de conteúdo</th></tr></thead><tbody>{linha(ds)}</tbody></table>'
 pagina('/calendario/', 'Calendário 2027 para turismo e gastronomia · Agência Saruê',
        'Calendário gratuito de feriados e datas de 2027 para pousadas, restaurantes e passeios, com uma ideia de conteúdo para cada data.',
        topo_pagina('Material gratuito', 'Calendário 2027<br><em>do turismo e da gastronomia.</em>',
-                   'Os feriados nacionais e as datas que mais vendem em 2027, com uma ideia de conteúdo para cada uma. Deixe seu contato e veja na hora.') + f'''
+                   'Os feriados nacionais e as datas que mais vendem em 2027, com uma ideia de conteúdo para cada uma. O começo do ano está aberto. Para o resto, deixe seu contato e veja na hora.', 'vaga-lume') + f'''
+    <section class="calendario">{tabela_cal(datas[:ABERTAS])}</section>
     <section class="formulario">
       <form data-lead="calendario" class="form">
         <label>Seu nome<input name="nome" required autocomplete="name"></label>
         <label>WhatsApp ou e-mail<input name="contato" required></label>
         <label>Tipo de negócio<select name="tipo" required><option value="">Escolha</option><option>Pousada ou hotel</option><option>Restaurante, bar ou café</option><option>Passeio ou receptivo</option><option>Outro</option></select></label>
-        <button class="btn btn-mata" type="submit">Ver o calendário</button>
+        <button class="btn btn-mata" type="submit">Ver as outras {len(datas) - ABERTAS} datas</button>
         <p class="aviso">Seus dados vão só para a Agência Saruê. Às vezes mandamos uma dica boa, nunca spam.</p>
       </form>
     </section>
     <section class="calendario" data-liberado hidden>
-      <table><thead><tr><th>Data</th><th>O quê</th><th>Ideia de conteúdo</th></tr></thead><tbody>{linhas}</tbody></table>
+      {tabela_cal(datas[ABERTAS:])}
       <p class="nota">Feriados estaduais e municipais variam: confira os da sua cidade. <button class="btn btn-mata" onclick="print()">Imprimir ou salvar em PDF</button></p>
     </section>''' + chamada())
+
+# ---------- Guias ----------
+pagina('/guias/', 'Guias de marketing para pousadas e restaurantes · Saruê',
+       'Guias práticos da Agência Saruê para donos de pousada, passeio, restaurante, bar e café atraírem mais clientes pelo Instagram e pelo WhatsApp.',
+       topo_pagina('Guias', 'Para fazer<br><em>com o que você tem.</em>', 'Passo a passo para quem cuida do negócio e do Instagram ao mesmo tempo. Sem termo difícil e com exemplo de verdade.', 'bromelia')
+       + '<section class="lista-guias"><ul>' + ''.join(f'<li class="surge"><a href="/guias/{g["slug"]}/"><h2>{e(g["nome"])}</h2><p>{e(g["desc"])}</p><span>Ler o guia →</span></a></li>' for g in GUIAS)
+       + '</ul></section>' + chamada())
+for g in GUIAS:
+    u = f'/guias/{g["slug"]}/'
+    corpo = re.sub(r'\{reel:([\w-]+)\}', lambda m: f'<ul class="grade-reels um">{reel(m[1])}</ul>', g['corpo'])
+    dia = '/'.join(reversed(g['mudou'].split('-')))
+    pagina(u, g['titulo'], g['desc'], topo_pagina('<a href="/guias/">Guias</a>', g['h1'], g['lead'], g['bicho'])
+           + f'<article class="guia"><p class="assina">Por Agência Saruê · Atualizado em {dia}</p>{corpo}</article>' + PLAYER
+           + leia(*[x['slug'] for x in GUIAS if x is not g]) + chamada(),
+           ld({'@type': 'Article', 'headline': g['nome'], 'description': g['desc'], 'image': URL + '/assets/og.jpg', 'inLanguage': 'pt-BR',
+               'datePublished': g['publicado'], 'dateModified': g['mudou'], 'mainEntityOfPage': URL + u,
+               'author': {'@type': 'Organization', '@id': URL + '/#agencia', 'name': 'Agência Saruê', 'url': URL + '/'}, 'publisher': {'@id': URL + '/#agencia'}}))
 
 # ---------- 404 ----------
 (RAIZ / '404.html').write_text(
@@ -314,7 +350,7 @@ home = re.sub(r'<strong>\+?\d+</strong> vídeos', f'<strong>{len(todos)}</strong
 (RAIZ / 'index.html').write_text(home)
 
 # ---------- Sitemap ----------
-paginas = ['/', '/portfolio/', '/cases/paraty/', '/turismo/', '/gastronomia/', '/diagnostico/', '/calendario/', '/contato/']
+paginas = ['/', '/portfolio/', '/cases/paraty/', '/turismo/', '/gastronomia/', '/diagnostico/', '/calendario/', '/contato/', '/guias/'] + [f'/guias/{g["slug"]}/' for g in GUIAS]
 # lastmod só muda quando o conteúdo do <main> muda (o Google ignora datas que mudam à toa)
 ARQ = pathlib.Path(__file__).parent / 'lastmod.json'
 datas_mod = json.loads(ARQ.read_text()) if ARQ.exists() else {}
