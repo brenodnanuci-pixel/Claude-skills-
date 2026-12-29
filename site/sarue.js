@@ -99,6 +99,36 @@ if (matchMedia('(hover: hover)').matches) {
   cards.forEach(b => vis.observe(b));
 }
 
+// Calculadoras dos guias: quanto a plataforma leva por mês e por ano
+const CONTAS = { booking: d => d.valor * d.reservas * d.taxa / 100, delivery: d => d.valor * d.pedidos * d.taxa / 100 };
+const reais = v => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL', maximumFractionDigits: 0 });
+document.querySelectorAll('[data-calc]').forEach(f => {
+  const calc = () => {
+    const d = Object.fromEntries([...f.querySelectorAll('input')].map(i => [i.name, Math.max(0, +i.value || 0)]));
+    const mes = CONTAS[f.dataset.calc](d);
+    f.querySelector('[data-saida="mes"]').textContent = reais(mes);
+    f.querySelector('[data-saida="ano"]').textContent = reais(mes * 12);
+  };
+  f.addEventListener('input', calc);
+  f.addEventListener('submit', e => e.preventDefault());
+  calc();
+});
+
+// Calendário: qual é a próxima data (a tabela aberta é a de 2027)
+const agenda = document.querySelector('.calendario');
+if (agenda) {
+  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
+  for (const tr of document.querySelectorAll('.calendario tbody tr')) {
+    const m = tr.cells[0].querySelector('b').textContent.match(/^(\d\d)\/(\d\d)$/);
+    if (!m) continue;
+    const dias = Math.round((new Date(2027, m[2] - 1, +m[1]) - hoje) / 864e5);
+    if (dias < 0) continue;
+    const p = document.createElement('p'); p.className = 'proxima';
+    p.textContent = `Próxima data: ${tr.cells[1].querySelector('strong').textContent}, ${dias ? `daqui a ${dias} dia${dias > 1 ? 's' : ''}` : 'é hoje'}.`;
+    agenda.prepend(p); break;
+  }
+}
+
 // Filtros
 const filtros = [...document.querySelectorAll('.filtros button')];
 filtros.forEach(f => f.addEventListener('click', () => {

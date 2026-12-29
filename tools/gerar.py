@@ -344,10 +344,14 @@ def ics():
 (RAIZ / 'calendario/calendario-2027.ics').write_text(ics(), newline='')
 
 # ---------- Guias ----------
+def cartao_guia(g):
+    return (f'<li class="surge"><a href="/guias/{g["slug"]}/"><img src="/assets/capas/{g["slug"]}.jpg" alt="" loading="lazy" width="1200" height="630">'
+            f'<h2>{e(g["nome"])}</h2><span>Ler o guia →</span></a></li>')
+
 pagina('/guias/', 'Guias de marketing para pousadas e restaurantes · Saruê',
        'Guias práticos da Agência Saruê para donos de pousada, passeio, restaurante, bar e café atraírem mais clientes pelo Instagram e pelo WhatsApp.',
        topo_pagina('Guias', 'Para fazer<br><em>com o que você tem.</em>', 'Passo a passo para quem cuida do negócio e do Instagram ao mesmo tempo. Sem termo difícil e com exemplo de verdade.', 'bromelia')
-       + '<section class="lista-guias"><ul>' + ''.join(f'<li class="surge"><a href="/guias/{g["slug"]}/"><img src="/assets/capas/{g["slug"]}.jpg" alt="" loading="lazy" width="1200" height="630"><h2>{e(g["nome"])}</h2><span>Ler o guia →</span></a></li>' for g in GUIAS)
+       + '<section class="lista-guias"><ul>' + ''.join(map(cartao_guia, GUIAS))
        + '</ul></section>' + chamada())
 for g in GUIAS:
     u = f'/guias/{g["slug"]}/'
@@ -379,6 +383,7 @@ for g in GUIAS:
 def troca(s, nome, conteudo):
     a, b = f'<!--gerado:{nome}-->', f'<!--/gerado:{nome}-->'
     return s[:s.index(a) + len(a)] + conteudo + s[s.index(b):]
+home = troca(home, 'guias', '<ul>' + ''.join(cartao_guia(g).replace('h2>', 'h3>') for g in GUIAS[:4]) + '</ul><p class="nota"><a href="/guias/">Ver os ' + str(len(GUIAS)) + ' guias →</a></p>')
 home = troca(home, 'destaques', grade(DESTAQUES))
 home = troca(home, 'depoimentos', '<ul class="grade-reels">' + ''.join(reel(i) for i in DEPOIMENTOS) + '</ul>')
 home = re.sub(r'<strong>\+?\d+</strong> vídeos', f'<strong>{len(todos)}</strong> vídeos', home)

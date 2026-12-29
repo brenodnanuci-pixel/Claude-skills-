@@ -53,6 +53,15 @@ def fala(bicho, texto):
 def fonte(texto, url):
     return f'<p class="fonte-clara">Fonte: <a href="{url}" target="_blank" rel="noopener">{texto}</a></p>'
 
+def calculadora(tipo, titulo, campos, saidas):
+    """campos: [(nome, rótulo, valor inicial)]; saidas: [(nome, rótulo)]. As contas estão em sarue.js (CONTAS)."""
+    return (f'<form class="calculadora" data-calc="{tipo}"><p><strong>{titulo}</strong></p><div>'
+            + ''.join(f'<label>{r}<input type="number" inputmode="decimal" name="{n}" value="{v}" min="0"></label>' for n, r, v in campos)
+            + '</div><ul class="numerao">' + ''.join(f'<li><strong data-saida="{n}">–</strong><span>{r}</span></li>' for n, r in saidas) + '</ul></form>')
+
+def funil(*itens):
+    return '<ol class="funil">' + ''.join(f'<li>{i}</li>' for i in itens) + '</ol>'
+
 SITEMINDER = 'https://www.siteminder.com/pt/r/taxas-do-booking-com/'
 MTUR = 'https://brasilturis.com.br/2025/09/09/redes-sociais-ja-influenciam-49-dos-brasileiros-na-hora-de-viajar/'
 
@@ -100,6 +109,8 @@ GUIAS = [
         + fonte('Booking cobra entre 10% e 25% (SiteMinder). Veja a taxa do seu contrato', SITEMINDER)
         + '<h2>Em um ano</h2>'
         + numeros([('10', 'reservas de R$ 1.200 por mês'), ('R$ 1.800', 'de comissão por mês, a 15%'), ('R$ 21.600', 'por ano')])
+        + calculadora('booking', 'Faça com os seus números', [('valor', 'Valor de uma reserva (R$)', 1200), ('reservas', 'Reservas por mês', 10), ('taxa', 'Comissão (%)', 15)],
+                      [('mes', 'de comissão por mês'), ('ano', 'por ano')])
         + '<h3>Se parte virar direta</h3>'
         + barras('Fica no seu caixa em 12 meses (exemplo com 15%)', [('2 reservas por mês', 'R$ 4.320', 20, 'mata'), ('5 por mês', 'R$ 10.800', 50, 'mata'), ('10 por mês', 'R$ 21.600', 100, 'mata')])
         + fala('sarue-balao', 'Cada hóspede que volta direto é uma comissão a menos.')
@@ -146,6 +157,8 @@ GUIAS = [
         + '<h2>Quanto sobra de R$ 50</h2>'
         + barras('Antes de comida e equipe', [('Na mesa, no Pix', 'R$ 50,00', 100, 'mata'), ('iFood Básico (12% + 3,2%)', 'R$ 42,40', 85, 'ipe'), ('iFood Entrega (23% + 3,2%)', 'R$ 36,90', 74, 'bromelia')])
         + fonte('taxas de dezembro de 2026 reunidas pela Stone, sem mensalidade', 'https://conteudo.stone.com.br/vender-no-delivery')
+        + calculadora('delivery', 'Faça com os seus números', [('valor', 'Pedido médio (R$)', 50), ('pedidos', 'Pedidos por mês no app', 300), ('taxa', 'Taxa total do app (%)', 26.2)],
+                      [('mes', 'ficam no app por mês'), ('ano', 'por ano')])
         + '<h2>1. Dê nome ao dia fraco</h2>'
         + cartoes([('prato', 'Prato só de terça', 'Quantidade limitada'), ('perfil', 'Chef na mesa', 'Contando a receita'),
                    ('estrela', 'Quarta de vinho', 'Em taça, com quem explica'), ('mapa', 'Mesa dos vizinhos', 'Menu de quem é da rua')])
@@ -166,4 +179,64 @@ GUIAS = [
         + '<ol class="funil"><li><b>Semana 1</b> escolher o dia e contar as mesas</li><li><b>Semana 2</b> gravar 3 vídeos num turno</li>'
           '<li><b>Semana 3</b> publicar 2 dias antes e avisar no WhatsApp</li><li><b>Semana 4</b> comparar e trocar uma coisa</li></ol>'
         + '<p>Datas que puxam movimento no <a href="/calendario/">calendário 2027</a>.</p>'},
+
+    {'slug': 'pousada-na-baixa-temporada', 'publicado': '2026-12-29', 'mudou': '2026-12-29', 'bicho': 'sarue-dormindo',
+     'titulo': 'Pousada na baixa temporada: como encher · Agência Saruê',
+     'h1': 'Pousada na baixa temporada:<br><em>venda antes.</em>', 'nome': 'Pousada na baixa temporada: como encher',
+     'desc': 'Os meses sem feriado de 2027 em um gráfico, o que publicar antes deles e ideias para a pousada não ficar vazia.',
+     'lead': 'Quem espera o mês chegar, chega atrasado.',
+     'corpo': barras('Feriados nacionais e pontos facultativos em 2027, por mês', [
+            ('Abril', '1', 33, 'ipe'), ('Maio', '2', 67, 'mata'), ('Junho', '0', 0, 'bromelia'), ('Julho', '0', 0, 'bromelia'),
+            ('Agosto', '0', 0, 'bromelia'), ('Setembro', '1', 33, 'ipe'), ('Outubro', '1', 33, 'ipe'), ('Novembro', '3', 100, 'mata')])
+        + '<p class="fonte-clara">Do nosso <a href="/calendario/">calendário 2027</a>. Julho tem férias escolares. Feriado da sua cidade conta também.</p>'
+        + '<h2>Quando começar, para agosto</h2>'
+        + funil('<b>Maio</b> escolher o motivo da viagem', '<b>Junho</b> gravar e publicar', '<b>Julho</b> repetir e responder', '<b>Agosto</b> receber')
+        + '<h2>Dê um motivo</h2>'
+        + cartoes([('data', 'Meio de semana', 'Um pacote de 3 noites'), ('chat', 'Trabalho remoto', 'Mostre a mesa e o wi-fi'),
+                   ('prato', 'Comida da estação', 'Parceria com o vizinho'), ('mapa', 'Trilha vazia', 'O lugar sem fila'),
+                   ('estrela', 'Quem já veio', 'Convite direto no WhatsApp'), ('cama', 'A dois', 'Silêncio e café tarde')])
+        + fala('sarue-dormindo', 'Cidade vazia é vantagem. Filme o sossego.')
+        + '<h2>O que mostrar</h2>'
+        + numeros([('436 mil', 'visualizações num roteiro de 4 dias com preços')])
+        + '{reel:pouso-de-icaro-roteiro-4-dias}'
+        + '<p><a href="/guias/marketing-para-pousadas/">Arrume o perfil antes</a>.</p>'},
+
+    {'slug': 'ideias-de-reels-para-pousada', 'publicado': '2026-12-29', 'mudou': '2026-12-29', 'bicho': 'morpho',
+     'titulo': '12 ideias de Reels para pousada gravar no celular · Saruê',
+     'h1': '12 ideias de Reels<br><em>para a sua pousada.</em>', 'nome': '12 ideias de Reels para pousada',
+     'desc': '12 vídeos curtos para pousada gravar com o celular, separados por gente, casa e região, com exemplos reais de Paraty.',
+     'lead': 'Escolha 3. Grave no mesmo dia.',
+     'corpo': '<h2>Gente</h2>'
+        + cartoes([('perfil', '1. Por que abriu', 'Você, no seu canto'), ('prato', '2. Quem faz o café', '6h, cozinha ligada'),
+                   ('chat', '3. A pergunta', 'A que mais chega'), ('estrela', '4. O hóspede', 'Com autorização')], True)
+        + numeros([('640 mil', 'visualizações na história do dono da Pousada Aruá')])
+        + '{reel:historia-junior-arua}'
+        + '<h2>Casa</h2>'
+        + cartoes([('cama', '5. O quarto', 'Da porta à janela'), ('olho', '6. A vista', '7 segundos, sem narração'),
+                   ('prato', '7. A mesa', 'O café de perto'), ('repete', '8. Antes e depois', 'A reforma')])
+        + '<h2>Região</h2>'
+        + cartoes([('mapa', '9. O caminho', 'A pé até a praia'), ('data', '10. Roteiro', 'Dias e preços'),
+                   ('relogio', '11. Se chover', 'O que fazer'), ('moeda', '12. Quanto custa', 'Um fim de semana')])
+        + numeros([('436 mil', 'visualizações no roteiro de 4 dias do Pouso de Ícaro')])
+        + '{reel:pouso-de-icaro-roteiro-4-dias}'
+        + '<h2>Cada vídeo em 3 partes</h2>'
+        + funil('<b>1º segundo</b> a frase que prende', '<b>Meio</b> mostre, não explique', '<b>Fim</b> um pedido só')},
+
+    {'slug': 'marketing-para-passeios', 'publicado': '2026-12-29', 'mudou': '2026-12-29', 'bicho': 'sarue-andando',
+     'titulo': 'Marketing para passeio de barco e receptivo · Saruê',
+     'h1': 'Marketing para passeios:<br><em>encha o barco.</em>', 'nome': 'Marketing para passeios de barco e receptivos',
+     'desc': 'Como passeio de escuna, jeep e receptivo vendem mais pelo Instagram e WhatsApp, com um Reel real de mais de 3 milhões de visualizações.',
+     'lead': 'O turista decide na véspera, pelo celular.',
+     'corpo': numeros([('3 mi', 'visualizações num Reel da Paraty Sirena Tours'), ('129 mil', 'curtidas no mesmo vídeo')])
+        + '{reel:compre-cerveja-e-ganhe-um-brinde}'
+        + '<h2>4 vídeos que todo passeio tem</h2>'
+        + cartoes([('estrela', 'A cena engraçada', 'O dia a dia a bordo'), ('olho', 'O mar', 'Água, gruta, ilha'),
+                   ('chat', 'O turista', 'Saindo do passeio'), ('perfil', 'A tripulação', 'Quem cuida de você')])
+        + '{reel:passeio-de-escuna-versao-sirena}'
+        + '<h2>Do vídeo ao embarque</h2>'
+        + funil('Vê o Reel', 'Abre o perfil', 'Chama no WhatsApp', 'Embarca')
+        + '<h2>Deixe pronto no WhatsApp</h2>'
+        + cartoes([('relogio', 'Horário', 'Saída e volta'), ('moeda', 'Preço', 'Adulto e criança'), ('mapa', 'Ponto de encontro', 'Com o mapa'), ('alerta', 'Se chover', 'Como remarca')])
+        + fala('sarue-andando', 'Resposta rápida vale mais que desconto.')
+        + '<p><a href="/cases/paraty/">Veja o case de Paraty</a>.</p>'},
 ]
