@@ -32,7 +32,32 @@ def reel(i, mostra_resultado=True):
             f'<img src="/assets/portfolio/{i}.webp" alt="{e(capa)}" loading="lazy" width="540" height="960">{selo}'
             f'<span class="reel-info"><strong>{e(c["cliente"])}</strong><span>{e(sub)}</span></span></button></li>')
 
+def espalha(ids, filtros=True, janela=4):
+    """Reordena para vídeos parecidos (mesmo formato, série ou cliente) não ficarem vizinhos,
+    nem na grade inteira nem dentro de cada filtro. Mantém a ordem original quando não há conflito."""
+    def chaves(i, cat=None):
+        if cat == slug(CAT[i]['formato']): return {('c', CAT[i]['cliente'])}  # no filtro da pasta, formato e série são sempre iguais
+        return {('s', i.split('-')[0]), ('c', CAT[i]['cliente']), ('f', CAT[i]['formato'])}
+    # primeiro distribui cada formato por igual ao longo da grade (senão os formatos grandes sobram juntos no fim)
+    qtd, vez = {}, {}
+    for i in ids: qtd[CAT[i]['formato']] = qtd.get(CAT[i]['formato'], 0) + 1
+    def frac(i):
+        f = CAT[i]['formato']; vez[f] = vez.get(f, 0) + 1
+        return (vez[f] - .5) / qtd[f]
+    pos = {i: frac(i) for i in ids}
+    resto, saida, por_cat = sorted(ids, key=pos.get), [], {}
+    def custo(n, i):
+        listas = [(None, saida)] + [(c, por_cat.get(c, [])) for c in CAT[i]['cats'] if filtros]
+        return (sum((janela - d) * len(chaves(i, c) & chaves(v, c)) for c, l in listas
+                    for d, v in enumerate(reversed(l[-janela:]))), n)
+    while resto:
+        _, i = min((custo(n, i), i) for n, i in enumerate(resto[:10]))
+        resto.remove(i); saida.append(i)
+        for c in CAT[i]['cats']: por_cat.setdefault(c, []).append(i)
+    return saida
+
 def grade(ids, filtros=True):
+    ids = espalha(ids, filtros)
     f = ''
     if filtros:
         ops = [('', 'Todos'), ('turismo', 'Turismo')] + [(slug(n), n) for n in FILTROS]
