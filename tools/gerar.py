@@ -347,7 +347,7 @@ def ics():
 pagina('/guias/', 'Guias de marketing para pousadas e restaurantes · Saruê',
        'Guias práticos da Agência Saruê para donos de pousada, passeio, restaurante, bar e café atraírem mais clientes pelo Instagram e pelo WhatsApp.',
        topo_pagina('Guias', 'Para fazer<br><em>com o que você tem.</em>', 'Passo a passo para quem cuida do negócio e do Instagram ao mesmo tempo. Sem termo difícil e com exemplo de verdade.', 'bromelia')
-       + '<section class="lista-guias"><ul>' + ''.join(f'<li class="surge"><a href="/guias/{g["slug"]}/"><h2>{e(g["nome"])}</h2><p>{e(g["desc"])}</p><span>Ler o guia →</span></a></li>' for g in GUIAS)
+       + '<section class="lista-guias"><ul>' + ''.join(f'<li class="surge"><a href="/guias/{g["slug"]}/"><img src="/assets/capas/{g["slug"]}.jpg" alt="" loading="lazy" width="1200" height="630"><h2>{e(g["nome"])}</h2><span>Ler o guia →</span></a></li>' for g in GUIAS)
        + '</ul></section>' + chamada())
 for g in GUIAS:
     u = f'/guias/{g["slug"]}/'

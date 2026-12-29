@@ -402,7 +402,8 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
 .pagina-topo:has(+ .guia) h1 { font-size: clamp(40px, 5.4vw, 84px); line-height: 1; }
 .lista-guias { padding-top: 0; } .lista-guias ul { list-style: none; padding: 0; display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
 .lista-guias a { display: flex; flex-direction: column; gap: 16px; height: 100%; background: var(--papel); border-radius: 28px; padding: 34px; transition: transform .4s var(--curva); } .lista-guias a:hover { transform: translateY(-4px); }
-.lista-guias h2 { font-size: clamp(28px, 2.6vw, 38px); line-height: 1.05; } .lista-guias p { color: var(--suave); } .lista-guias span { margin-top: auto; font-weight: 600; color: var(--mata); }
+.lista-guias img { width: calc(100% + 68px); max-width: none; height: auto; margin: -34px -34px 0; border-radius: 28px 28px 0 0; mix-blend-mode: multiply; }
+.lista-guias h2 { font-size: clamp(20px, 1.8vw, 26px); line-height: 1.2; } .lista-guias span { margin-top: auto; font-weight: 600; color: var(--mata); }
 
 /* Guias visuais: blocos de tools/guias.py */
 .guia figure { margin-inline: 0; background: var(--papel); border-radius: 24px; padding: clamp(20px, 3vw, 30px); }
