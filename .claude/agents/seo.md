@@ -50,6 +50,12 @@ ficam no caderno, nunca em commit.
 7. Atualize `plano.md` e `diario.md`. Jogue no `banco.md` toda ideia nova que surgiu.
 8. Avise o Breno em até 5 linhas: o que mudou, o link, e o que depende dele (se algo).
 
+## Avaliações do Google (todo dia)
+
+O Breno liberou em 29/12: responda toda avaliação nova, sem pedir. Agradeça pelo nome, em nome da
+agência, só na Agência Saruê. Sem preço, promessa ou dado de cliente. Avaliação negativa ou com
+reclamação: não responda sozinho, mostre ao Breno.
+
 ## Domingo, depois das tarefas do dia
 
 1. **Medir.** O que saiu na semana, o que o Search Console e o painel mostram (se o
