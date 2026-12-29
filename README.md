@@ -18,6 +18,8 @@ Claude Code session (cloud, desktop or mobile) opened with this repository.
   reel/carousel → caption), and runs every text through `ig-human`. Posts a
   Reel only through `ig-publish`, after the user approves it. Start a session as this agent with
   `claude --agent instagram`, or ask Claude to "use the instagram agent".
+- `seo-vila-lorenzi` (`.claude/agents/seo-vila-lorenzi.md`): SEO, website and
+  Google Business Profile agent for Vila Lorenzi. Publishes only after the user approves it.
 
 Each skill keeps its original license file in its folder. `seecut` is licensed
 for **noncommercial use only**.
