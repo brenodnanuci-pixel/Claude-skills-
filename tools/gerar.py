@@ -4,7 +4,8 @@ contato, calendario, 404.html, sitemap.xml e os blocos marcados da home)."""
 import datetime, hashlib, json, re, html, pathlib, sys
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from catalogo import DESTAQUES, DEPOIMENTOS, FILTROS, slug
-from guias import GUIAS
+from guias import GUIAS, SITEMINDER, calculadora, cartoes, fonte, funil, numeros
+from cases import CASES
 
 RAIZ = pathlib.Path(__file__).resolve().parent.parent / 'site'
 URL = 'https://agenciasarue.com.br'
@@ -78,7 +79,8 @@ def ld(dados):
 
 def pagina(caminho, titulo, descricao, corpo, extra='', capa_og='/assets/og.jpg'):
     url = URL + caminho
-    trilha = [('Início', URL + '/')] + ([('Guias', URL + '/guias/')] if re.match('/guias/.', caminho) else []) + [(titulo.split(' · ')[0], url)]
+    secao = re.match('/(guias|cases)/.', caminho)
+    trilha = [('Início', URL + '/')] + ([(secao[1].title(), f'{URL}/{secao[1]}/')] if secao else []) + [(titulo.split(' · ')[0], url)]
     extra += ld({'@type': 'BreadcrumbList', 'itemListElement': [
         {'@type': 'ListItem', 'position': n, 'name': nome, 'item': u} for n, (nome, u) in enumerate(trilha, 1)]})
     head = home[:home.index('<!--topo-->')]
@@ -228,7 +230,8 @@ nicho('/turismo/', 'Marketing para pousadas, hotéis e passeios · Agência Saru
        ('Perfil que ninguém conhece', 'Histórias reais do lugar e de quem cuida dele, como no case da Aruá: de 200 para 26 mil seguidores.'),
        ('Passeio que vende só no boca a boca', 'Vídeos do passeio, depoimentos de turistas e anúncios para lotar as saídas.')],
       'turismo', ['historia-junior-arua'],
-      [('Vocês atendem pousadas e passeios fora de Ubatuba?', 'Sim, no Brasil todo. Roteiro, edição e gestão de conteúdo acontecem a distância. Para gravar no local, a gente avalia deslocamento e logística com você.'),
+      [('Que tipo de vídeo vocês fazem para turismo?', '<a href="/video-para-pousada/">Vídeo para pousada</a> e <a href="/video-para-passeio/">vídeo para passeio</a>: a história do dono, roteiro da cidade, depoimento, trend e anúncio. Os resultados estão nos <a href="/cases/">cases</a>.'),
+       ('Vocês atendem pousadas e passeios fora de Ubatuba?', 'Sim, no Brasil todo. Roteiro, edição e gestão de conteúdo acontecem a distância. Para gravar no local, a gente avalia deslocamento e logística com você.'),
        ('Minha pousada é pequena e quase ninguém segue o perfil. Faz sentido?', 'Faz. A Pousada Aruá, do nosso <a href="/cases/paraty/">case em Paraty</a>, tinha cerca de 200 seguidores quando contamos a história do dono. Hoje são 26 mil. Cada caso é um caso e ninguém pode prometer número, mas perfil pequeno não é impedimento.'),
        ('Preciso receber uma equipe de filmagem?', 'Não obrigatoriamente. Podemos editar o que você grava no celular ou assumir roteiro, captação e direção, conforme a necessidade.'),
        ('Quanto custa?', 'Depende do volume de vídeos, dos prazos e de ter ou não captação no local. Depois de uma primeira conversa você recebe uma proposta clara, antes de qualquer início.'),
@@ -250,17 +253,81 @@ nicho('/gastronomia/', 'Marketing para restaurantes, bares e cafés · Agência 
        ('Quanto custa?', 'Depende do volume de vídeos, dos prazos e de ter ou não captação no local. Depois de uma primeira conversa você recebe uma proposta clara, antes de qualquer início.'),
        ('Por onde eu começo?', 'Pelo <a href="/diagnostico/">diagnóstico grátis</a>: você responde 6 perguntas e recebe 3 ajustes práticos para o seu Instagram.')], bicho='beija-flor', guias=('marketing-para-restaurantes',))
 
-# ---------- Vídeo de comida ----------
-from guias import cartoes, numeros
-comida = list(dict.fromkeys(['foodporn-pizzaria-queijo'] + por('gastronomia')))[:12]
-pagina('/video-de-comida-para-restaurante/', 'Vídeo de comida para restaurante · Agência Saruê',
-       'Vídeo de comida para restaurante, bar e café: food porn, gente na cozinha e anúncio, com exemplos reais feitos pela Agência Saruê.',
-       topo_pagina('Gastronomia', 'Vídeo de comida<br><em>que dá fome.</em>', 'Queijo puxando, chapa chiando e quem faz. Veja os de verdade.', 'beija-flor')
-       + f'<section class="trabalhos">{grade(comida, False)}<p class="nota"><a href="/portfolio/?filtro=gastronomia">Ver todos os vídeos de gastronomia →</a></p></section>'
-       + '<article class="guia"><h2>O que entra</h2>'
-       + cartoes([('olho', 'De perto', 'Textura e brilho'), ('camera', 'Luz certa', 'Sem flash'), ('prato', 'Som da cozinha', 'Dá mais fome que música'), ('relogio', '1º segundo', 'O melhor primeiro')])
-       + '<h2>Como funciona</h2><ol class="funil"><li>Conversa sobre a casa</li><li>Roteiro curto</li><li>Você grava, ou a gente grava</li><li>Edição e publicação</li></ol></article>'
-       + leia('marketing-para-restaurantes') + chamada(msg='Olá, quero vídeo de comida para o meu restaurante.', rotulo='Vídeo de comida · WhatsApp'))
+# ---------- Cases por cliente ----------
+for c in CASES:
+    i, u = c['video'], f'/cases/{c["slug"]}/'
+    pagina(u, c['titulo'], c['desc'], topo_pagina(f'<a href="/cases/">Cases</a> · {c["tipo"]}', c['h1'], c['lead'])
+           + f'''<article class="guia">{numeros(c['numeros'])}
+      <p class="fonte-clara">Números públicos do Instagram em 28/12/2026. {c.get('nota', '')} <a href="{c['reel']}" target="_blank" rel="noopener">Conferir no Instagram ↗</a></p>
+      <video class="video-case" controls playsinline preload="none" width="540" height="960" poster="/assets/portfolio/{i}.jpg" src="/assets/portfolio/{i}.mp4" aria-label="Vídeo do case {e(c['cliente'])}"></video>
+      <h2>O vídeo por dentro</h2>{funil(*[f'<b>{t}</b> {d}' for t, d in c['tempo']])}
+      <h2>Para usar no seu negócio</h2>{cartoes(c['levar'])}</article>
+    <section class="trabalhos"><header class="secao-topo"><p class="rotulo">Mais vídeos</p></header><ul class="grade-reels">{''.join(reel(x) for x in c['mais'])}</ul>{PLAYER}</section>'''
+           + leia(*c['guias']) + chamada('Sua vez?', 'O seu negócio também tem uma história. A gente ajuda a contar.', f'Olá, vi o case {c["cliente"]} no site da Saruê.', f'Case · {c["slug"]}'),
+           ld({'@type': 'VideoObject', 'name': c['titulo'].split(' · ')[0], 'description': c['desc'], 'thumbnailUrl': URL + f'/assets/portfolio/{i}.jpg',
+               'contentUrl': URL + f'/assets/portfolio/{i}.mp4', 'uploadDate': c['dia'] + 'T12:00:00-03:00', 'publisher': {'@id': URL + '/#agencia'}}),
+           f'/assets/portfolio/{i}.jpg')
+
+def cartao_case(url, video, nome, num, oque):
+    return (f'<li class="surge"><a href="{url}"><img src="/assets/portfolio/{video}.webp" alt="" loading="lazy" width="432" height="768">'
+            f'<h2>{e(nome)}</h2><p><strong>{num}</strong> {oque}</p><span>Ver o case →</span></a></li>')
+pagina('/cases/', 'Cases de turismo e gastronomia com números · Agência Saruê',
+       'Cases da Agência Saruê em pousada, passeio, bar e destino, com os números públicos e cada vídeo explicado segundo a segundo.',
+       topo_pagina('Cases', 'Números que<br><em>qualquer um confere.</em>', 'Cada vídeo aberto por dentro, segundo a segundo.', 'sarue-apontando')
+       + '<section class="lista-guias lista-cases"><ul>' + cartao_case('/cases/paraty/', 'icaro-desempre-paraty', 'Paraty inteira', '4,1 mi', 'de visualizações em 4 Reels')
+       + ''.join(cartao_case(f'/cases/{c["slug"]}/', c['video'], c['cliente'], *c['numeros'][0]) for c in CASES) + '</ul></section>'
+       + leia('quantas-visualizacoes-tem-um-reel') + chamada())
+
+# ---------- Serviços ----------
+def servico(caminho, titulo, desc, rot, h1, lead, bicho, videos, cartas, link_todos, passos, guias, negocio, extra=''):
+    pagina(caminho, titulo, desc, topo_pagina(rot, h1, lead, bicho)
+           + f'<section class="trabalhos">{grade(videos, False)}<p class="nota">{link_todos}</p></section>'
+           + f'<article class="guia">{extra}<h2>O que entra</h2>{cartoes(cartas)}<h2>Como funciona</h2>{funil(*passos)}</article>'
+           + leia(*guias) + chamada(msg=f'Olá, quero vídeo para {negocio}.', rotulo=titulo.split(' · ')[0] + ' · WhatsApp'),
+           ld({'@type': 'Service', 'name': titulo.split(' · ')[0], 'description': desc, 'url': URL + caminho,
+               'provider': {'@id': URL + '/#agencia'}, 'areaServed': 'BR'}))
+
+servico('/video-de-comida-para-restaurante/', 'Vídeo de comida para restaurante · Agência Saruê',
+        'Vídeo de comida para restaurante, bar e café: food porn, gente na cozinha e anúncio, com exemplos reais feitos pela Agência Saruê.',
+        'Gastronomia', 'Vídeo de comida<br><em>que dá fome.</em>', 'Queijo puxando, chapa chiando e quem faz. Veja os de verdade.', 'beija-flor',
+        list(dict.fromkeys(['foodporn-pizzaria-queijo'] + por('gastronomia')))[:12],
+        [('olho', 'De perto', 'Textura e brilho'), ('camera', 'Luz certa', 'Sem flash'), ('prato', 'Som da cozinha', 'Dá mais fome que música'), ('relogio', '1º segundo', 'O melhor primeiro')],
+        '<a href="/portfolio/?filtro=gastronomia">Ver todos os vídeos de gastronomia →</a>',
+        ['Conversa sobre a casa', 'Roteiro curto', 'Você grava, ou a gente grava', 'Edição e publicação'], ('marketing-para-restaurantes',), 'o meu restaurante')
+servico('/video-para-pousada/', 'Vídeo para pousada e hotel pequeno · Agência Saruê',
+        'Vídeo para pousada e hotel pequeno: a história do dono, o café, o quarto e o roteiro da cidade, com exemplos reais de Paraty.',
+        'Hospedagem', 'Vídeo para pousada<br><em>com gente dentro.</em>', 'Quarto bonito todo mundo tem. A sua história, não.', 'tucano',
+        ['historia-junior-arua', 'pouso-de-icaro-roteiro-4-dias', 'quarto-antes-x-depois', 'cafe-icaro-com-duda', 'reforma-arua', 'bolo-de-chocolate', 'cfe-da-manha-icaro', 'vila-lorenzi-pular-na-terra'],
+        [('perfil', 'Quem recebe', 'O dono na frente da câmera'), ('cama', 'A casa', 'Da porta à janela'), ('prato', 'O café', 'Cedo, na cozinha'), ('mapa', 'O roteiro', 'O que fazer por perto')],
+        'Veja por dentro o <a href="/cases/pousada-arua/">case da Pousada Aruá</a> e o do <a href="/cases/pouso-de-icaro/">Pouso de Ícaro</a>.',
+        ['Conversa sobre a casa e o hóspede', 'Roteiro com a sua história', 'Você grava no celular, ou a gente grava', 'Edição, legenda e publicação'],
+        ('ideias-de-reels-para-pousada', 'contratar-agencia-para-pousada', 'pousada-na-baixa-temporada'), 'a minha pousada',
+        numeros([('640 mil', 'visualizações na história do dono da Aruá'), ('436 mil', 'no roteiro do Pouso de Ícaro')]))
+servico('/video-para-passeio/', 'Vídeo para passeio de barco, jeep e receptivo · Saruê',
+        'Vídeo para passeio de escuna, lancha, jeep e receptivo: a cena a bordo, o mar e o turista contando, com exemplos reais de Paraty.',
+        'Passeios', 'Vídeo para passeio<br><em>que dá vontade de ir.</em>', 'O mar vende. A tripulação vende mais.', 'sarue-andando',
+        ['compre-cerveja-e-ganhe-um-brinde', 'passeio-de-escuna-versao-sirena', 'agua-cristalina', 'depoimento-isa-e-jonatan', 'lancha-mamangua', 'gruta-secreta', 'anuncio-turismo-1-4x4', 'escuna-pet-friendly'],
+        [('estrela', 'A cena a bordo', 'O que só acontece ali'), ('olho', 'A água', 'Praia, gruta e ilha'), ('chat', 'O turista', 'Contando na saída'), ('moeda', 'O anúncio', 'Para lotar a saída')],
+        'Veja por dentro o <a href="/cases/sirena-tours/">case da Sirena Tours</a>.',
+        ['Conversa sobre o passeio', 'Roteiro curto', 'Você grava a bordo, ou a gente grava', 'Edição, legenda e publicação'],
+        ('marketing-para-passeios', 'quantas-visualizacoes-tem-um-reel'), 'o meu passeio',
+        numeros([('3 mi', 'visualizações num Reel da Paraty Sirena Tours'), ('24 s', 'de vídeo')]))
+
+# ---------- Calculadoras ----------
+pagina('/calculadoras/', 'Calculadora de comissão do Booking e taxa do iFood · Saruê',
+       'Calculadora grátis: veja quanto a comissão do Booking leva da sua pousada e quanto a taxa do iFood leva do restaurante, por mês e por ano.',
+       topo_pagina('Ferramenta grátis', 'Quanto fica<br><em>no aplicativo?</em>', 'Troque os números pelos seus. A conta sai na hora e nada é enviado.', 'sarue-espiando')
+       + '<article class="guia"><h2>Pousada: comissão do Booking</h2>'
+       + calculadora('booking', 'Os seus números', [('valor', 'Valor de uma reserva (R$)', 1200), ('reservas', 'Reservas por mês', 10), ('taxa', 'Comissão (%)', 15)],
+                     [('mes', 'de comissão por mês'), ('ano', 'por ano')])
+       + fonte('Booking cobra entre 10% e 25% (SiteMinder). Veja a taxa do seu contrato', SITEMINDER)
+       + '<p><a href="/guias/depender-menos-do-booking/">Como depender menos do Booking</a>.</p>'
+       + '<h2>Restaurante: taxa do delivery</h2>'
+       + calculadora('delivery', 'Os seus números', [('valor', 'Pedido médio (R$)', 50), ('pedidos', 'Pedidos por mês no app', 300), ('taxa', 'Taxa total do app (%)', 26.2)],
+                     [('mes', 'ficam no app por mês'), ('ano', 'por ano')])
+       + fonte('iFood: Básico 12%, Entrega 23%, mais 3,2% do pagamento pelo app. Taxas de dezembro de 2026 reunidas pela Stone, sem mensalidade', 'https://conteudo.stone.com.br/vender-no-delivery')
+       + '<p><a href="/guias/marketing-para-restaurantes/">Como encher os dias fracos</a>.</p></article>'
+       + chamada('Quer parte disso de volta?', 'A gente olha o seu Instagram e mostra 3 ajustes para vender mais direto. De graça.', 'Olá, usei a calculadora no site da Saruê e quero vender mais direto.', 'Calculadoras · WhatsApp'))
 
 # ---------- Diagnóstico ----------
 pagina('/diagnostico/', 'Diagnóstico gratuito do seu Instagram · Agência Saruê',
@@ -408,14 +475,15 @@ for g in GUIAS:
 def troca(s, nome, conteudo):
     a, b = f'<!--gerado:{nome}-->', f'<!--/gerado:{nome}-->'
     return s[:s.index(a) + len(a)] + conteudo + s[s.index(b):]
-home = troca(home, 'guias', '<ul>' + ''.join(cartao_guia(g).replace('h2>', 'h3>') for g in GUIAS[:4]) + '</ul><p class="nota"><a href="/guias/">Ver os ' + str(len(GUIAS)) + ' guias →</a></p>')
+HOME_GUIAS = ('quantas-visualizacoes-tem-um-reel', 'marketing-para-pousadas', 'marketing-para-restaurantes', 'contratar-agencia-para-pousada')
+home = troca(home, 'guias', '<ul>' + ''.join(cartao_guia(g).replace('h2>', 'h3>') for x in HOME_GUIAS for g in GUIAS if g['slug'] == x) + '</ul><p class="nota"><a href="/guias/">Ver os ' + str(len(GUIAS)) + ' guias →</a></p>')
 home = troca(home, 'destaques', grade(DESTAQUES))
 home = troca(home, 'depoimentos', '<ul class="grade-reels">' + ''.join(reel(i) for i in DEPOIMENTOS) + '</ul>')
 home = re.sub(r'<strong>\+?\d+</strong> vídeos', f'<strong>{len(todos)}</strong> vídeos', home)
 (RAIZ / 'index.html').write_text(home)
 
 # ---------- Sitemap ----------
-paginas = ['/', '/portfolio/', '/cases/paraty/', '/turismo/', '/gastronomia/', '/diagnostico/', '/calendario/', '/contato/', '/guias/', '/video-de-comida-para-restaurante/'] + [f'/guias/{g["slug"]}/' for g in GUIAS]
+paginas = ['/', '/portfolio/', '/cases/paraty/', '/turismo/', '/gastronomia/', '/diagnostico/', '/calendario/', '/contato/', '/guias/', '/video-de-comida-para-restaurante/', '/video-para-pousada/', '/video-para-passeio/', '/calculadoras/', '/cases/'] + [f'/cases/{c["slug"]}/' for c in CASES] + [f'/guias/{g["slug"]}/' for g in GUIAS]
 # lastmod só muda quando o conteúdo do <main> muda (o Google ignora datas que mudam à toa)
 ARQ = pathlib.Path(__file__).parent / 'lastmod.json'
 datas_mod = json.loads(ARQ.read_text()) if ARQ.exists() else {}

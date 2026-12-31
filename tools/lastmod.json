@@ -1,15 +1,15 @@
 {
  "/": [
-  "c3d0727284fa",
-  "2026-12-29"
+  "c3122f499c01",
+  "2026-12-31"
  ],
  "/portfolio/": [
   "e5709271471f",
   "2026-12-29"
  ],
  "/turismo/": [
-  "90178114070b",
-  "2026-12-29"
+  "5b3570e425f8",
+  "2026-12-31"
  ],
  "/gastronomia/": [
   "e206a53590ef",
@@ -32,39 +32,79 @@
   "2026-12-28"
  ],
  "/guias/": [
-  "6f5d767996af",
-  "2026-12-29"
+  "1eada6f3a344",
+  "2026-12-31"
  ],
  "/guias/marketing-para-pousadas/": [
-  "755e8728a83d",
-  "2026-12-29"
+  "ffde45936078",
+  "2026-12-31"
  ],
  "/guias/contratar-agencia-para-pousada/": [
-  "fd8ad0e88ecc",
-  "2026-12-29"
+  "850d99d25584",
+  "2026-12-31"
  ],
  "/guias/marketing-para-restaurantes/": [
-  "7a95987dc781",
-  "2026-12-29"
+  "451b3c4ecb2c",
+  "2026-12-31"
  ],
  "/guias/depender-menos-do-booking/": [
-  "8fc55104f639",
-  "2026-12-29"
+  "92159836cdab",
+  "2026-12-31"
  ],
  "/video-de-comida-para-restaurante/": [
-  "4ad8c19b95eb",
-  "2026-12-29"
+  "879533ff5625",
+  "2026-12-31"
  ],
  "/guias/pousada-na-baixa-temporada/": [
-  "e2bac6457bb6",
-  "2026-12-29"
+  "66a4585b07e2",
+  "2026-12-31"
  ],
  "/guias/ideias-de-reels-para-pousada/": [
-  "67a21c318fca",
-  "2026-12-29"
+  "bd781be2da80",
+  "2026-12-31"
  ],
  "/guias/marketing-para-passeios/": [
-  "78c446bb174e",
-  "2026-12-29"
+  "3343603f453e",
+  "2026-12-31"
+ ],
+ "/video-para-pousada/": [
+  "39330cedab8d",
+  "2026-12-31"
+ ],
+ "/video-para-passeio/": [
+  "70cecaee32de",
+  "2026-12-31"
+ ],
+ "/calculadoras/": [
+  "9bde5d1e14e0",
+  "2026-12-31"
+ ],
+ "/cases/": [
+  "0616fede1c2c",
+  "2026-12-31"
+ ],
+ "/cases/sirena-tours/": [
+  "565c5b31dbbc",
+  "2026-12-31"
+ ],
+ "/cases/pousada-arua/": [
+  "8db9ca931929",
+  "2026-12-31"
+ ],
+ "/cases/pouso-de-icaro/": [
+  "0bc26ff3fea6",
+  "2026-12-31"
+ ],
+ "/cases/shaking-the-bar/": [
+  "5bf5da9dbbc3",
+  "2026-12-31"
+ ],
+ "/cases/serra-do-cipo/": [
+  "9ed8da4850ae",
+  "2026-12-31"
+ ],
+ "/guias/quantas-visualizacoes-tem-um-reel/": [
+  "2c0579d686a5",
+  "2026-12-31"
  ]
 }

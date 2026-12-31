@@ -66,6 +66,30 @@ SITEMINDER = 'https://www.siteminder.com/pt/r/taxas-do-booking-com/'
 MTUR = 'https://brasilturis.com.br/2025/09/09/redes-sociais-ja-influenciam-49-dos-brasileiros-na-hora-de-viajar/'
 
 GUIAS = [
+    {'slug': 'quantas-visualizacoes-tem-um-reel', 'publicado': '2026-12-31', 'mudou': '2026-12-31', 'bicho': 'vaga-lume',
+     'titulo': 'Quantas visualizações tem um Reel? Estudo com 54 · Saruê',
+     'h1': 'Quantas visualizações<br><em>tem um Reel?</em>', 'nome': 'Quantas visualizações tem um Reel? Contamos 54',
+     'desc': 'Contamos os 54 Reels do nosso perfil, sem esconder os fracos: 3 deles trouxeram metade das visualizações. Veja os gráficos.',
+     'lead': 'Contamos os 54 do nosso perfil. Os fracos também.',
+     'corpo': numeros([('54', 'Reels contados'), ('452 mil', 'visualizações somadas'), ('3', 'vídeos trouxeram metade delas')])
+        + rosca('De onde vieram as visualizações', [('dos 3 mais vistos', 50, 'bromelia'), ('dos 7 seguintes', 20, 'ipe'), ('dos outros 44', 30, 'mata')])
+        + '<h2>O Reel comum</h2>'
+        + barras('Quantos Reels ficaram em cada faixa', [('Até 1 mil', '9', 36, 'ipe'), ('De 1 a 5 mil', '25', 100, 'mata'), ('De 5 a 10 mil', '14', 56, 'mata'), ('Mais de 10 mil', '6', 24, 'bromelia')])
+        + numeros([('3,3 mil', 'visualizações no Reel do meio da lista'), ('3x', 'o número de seguidores do perfil (1.110)')])
+        + fala('sarue-balao', 'Viral é exceção. Quem publica sempre tem mais chance de achar a sua.')
+        + '<h2>E os que estouraram?</h2>'
+        + '<p>Abrimos 8 vídeos nossos e de clientes, de 39 mil a 3 milhões.</p>'
+        + barras('Duração de cada um', [('Sirena, 3 mi', '24 s', 13, 'bromelia'), ('Marina Marques, 1,8 mi', '56 s', 30, 'mata'), ('Aruá, 640 mil', '1 min 20', 43, 'mata'),
+            ('Pouso de Ícaro, 436 mil', '1 min 27', 46, 'mata'), ('Serra do Cipó, 96 mil', '3 min 08', 100, 'ipe'), ('Shaking The Bar, 83 mil', '47 s', 25, 'mata'),
+            ('Shaking The Bar, 47 mil', '1 min 11', 38, 'mata'), ('De Sempre, 39 mil', '45 s', 24, 'mata')])
+        + numeros([('7 de 8', 'têm mais de 40 segundos'), ('6 de 8', 'têm palavra na tela antes de 2 segundos'), ('5 de 8', 'têm gente antes de 2 segundos')])
+        + '{reel:compre-cerveja-e-ganhe-um-brinde}'
+        + '<h2>Use no seu</h2>'
+        + cartoes([('chat', 'Palavra na tela', 'Já no 1º segundo'), ('perfil', 'Gente logo', 'Antes do lugar'), ('relogio', 'O tempo da história', 'Curto não é regra'), ('repete', 'Constância', 'Um em cada nove passou de 10 mil')])
+        + '<h2>Como contamos</h2>'
+        + '<p class="fonte-clara">Todos os Reels da aba do <a href="https://www.instagram.com/agencia.sarue/reels/" target="_blank" rel="noopener">@agencia.sarue</a> em 31/12/2026, inclusive collabs. Os 8 vídeos abertos: números de 28/12/2026; os da Aruá, informados pelo cliente. É um perfil só: mostra o que aconteceu com a gente, não uma regra do Instagram.</p>'
+        + '<p><a href="/cases/">Veja os cases por dentro</a>.</p>'},
+
     {'slug': 'marketing-para-pousadas', 'publicado': '2026-12-28', 'mudou': '2026-12-28', 'bicho': 'tucano',
      'titulo': 'Marketing para pousadas: por onde começar · Agência Saruê',
      'h1': 'Marketing para pousadas:<br><em>por onde começar.</em>', 'nome': 'Marketing para pousadas: por onde começar',
@@ -99,7 +123,7 @@ GUIAS = [
         + '<h2>Anote toda semana</h2>'
         + cartoes([('chat', 'Chamaram', 'no WhatsApp'), ('olho', 'Vieram', 'do Instagram'), ('estrela', 'Fecharam', 'a reserva')])},
 
-    {'slug': 'depender-menos-do-booking', 'publicado': '2026-12-28', 'mudou': '2026-12-28', 'bicho': 'sarue-balao',
+    {'slug': 'depender-menos-do-booking', 'publicado': '2026-12-28', 'mudou': '2026-12-31', 'bicho': 'sarue-balao',
      'titulo': 'Como depender menos do Booking: a conta e o plano · Saruê',
      'h1': 'Como depender menos<br><em>do Booking.</em>', 'nome': 'Como depender menos do Booking',
      'desc': 'Quanto a comissão do Booking leva da sua pousada, em gráficos, e 5 passos para o hóspede reservar direto na próxima vez.',
@@ -111,6 +135,7 @@ GUIAS = [
         + numeros([('10', 'reservas de R$ 1.200 por mês'), ('R$ 1.800', 'de comissão por mês, a 15%'), ('R$ 21.600', 'por ano')])
         + calculadora('booking', 'Faça com os seus números', [('valor', 'Valor de uma reserva (R$)', 1200), ('reservas', 'Reservas por mês', 10), ('taxa', 'Comissão (%)', 15)],
                       [('mes', 'de comissão por mês'), ('ano', 'por ano')])
+        + '<p><a href="/calculadoras/">Abrir as calculadoras em outra página</a>.</p>'
         + '<h3>Se parte virar direta</h3>'
         + barras('Fica no seu caixa em 12 meses (exemplo com 15%)', [('2 reservas por mês', 'R$ 4.320', 20, 'mata'), ('5 por mês', 'R$ 10.800', 50, 'mata'), ('10 por mês', 'R$ 21.600', 100, 'mata')])
         + fala('sarue-balao', 'Cada hóspede que volta direto é uma comissão a menos.')
@@ -144,10 +169,10 @@ GUIAS = [
         + barras('Dois vídeos do mesmo case: ninguém promete número', [('Sirena Tours', 'mais de 3 mi', 100, 'mata'), ('Restaurante De Sempre', '39 mil', 3, 'ipe')])
         + cartoes([('mapa', 'Quem atendemos', 'Pousada Aruá, Pouso de Ícaro, Vila Lorenzi, Sirena'), ('chat', 'De você', 'A história, acesso e resposta rápida'),
                    ('moeda', 'Preço', 'Depende de volume, prazo e gravação')])
-        + '<p><a href="/cases/paraty/">Confira o case de Paraty</a>.</p>'
+        + '<p>Confira <a href="/cases/">os cases com números</a> e o <a href="/video-para-pousada/">vídeo para pousada</a>.</p>'
         + '{reel:compre-cerveja-e-ganhe-um-brinde}'},
 
-    {'slug': 'marketing-para-restaurantes', 'publicado': '2026-12-28', 'mudou': '2026-12-28', 'bicho': 'beija-flor',
+    {'slug': 'marketing-para-restaurantes', 'publicado': '2026-12-28', 'mudou': '2026-12-31', 'bicho': 'beija-flor',
      'titulo': 'Marketing para restaurantes: como encher dias fracos · Saruê',
      'h1': 'Marketing para restaurantes:<br><em>como encher os dias fracos.</em>', 'nome': 'Marketing para restaurantes: como encher os dias fracos',
      'desc': 'Ideias visuais de marketing para restaurante, bar e café venderem mais nos dias parados: motivo para ir, vídeo que dá fome e conta do delivery.',
@@ -159,6 +184,7 @@ GUIAS = [
         + fonte('taxas de dezembro de 2026 reunidas pela Stone, sem mensalidade', 'https://conteudo.stone.com.br/vender-no-delivery')
         + calculadora('delivery', 'Faça com os seus números', [('valor', 'Pedido médio (R$)', 50), ('pedidos', 'Pedidos por mês no app', 300), ('taxa', 'Taxa total do app (%)', 26.2)],
                       [('mes', 'ficam no app por mês'), ('ano', 'por ano')])
+        + '<p><a href="/calculadoras/">Abrir as calculadoras em outra página</a>.</p>'
         + '<h2>1. Dê nome ao dia fraco</h2>'
         + cartoes([('prato', 'Prato só de terça', 'Quantidade limitada'), ('perfil', 'Chef na mesa', 'Contando a receita'),
                    ('estrela', 'Quarta de vinho', 'Em taça, com quem explica'), ('mapa', 'Mesa dos vizinhos', 'Menu de quem é da rua')])
@@ -238,5 +264,5 @@ GUIAS = [
         + '<h2>Deixe pronto no WhatsApp</h2>'
         + cartoes([('relogio', 'Horário', 'Saída e volta'), ('moeda', 'Preço', 'Adulto e criança'), ('mapa', 'Ponto de encontro', 'Com o mapa'), ('alerta', 'Se chover', 'Como remarca')])
         + fala('sarue-andando', 'Resposta rápida vale mais que desconto.')
-        + '<p><a href="/cases/paraty/">Veja o case de Paraty</a>.</p>'},
+        + '<p>Veja o <a href="/cases/sirena-tours/">case da Sirena por dentro</a> e o nosso <a href="/video-para-passeio/">vídeo para passeio</a>.</p>'},
 ]

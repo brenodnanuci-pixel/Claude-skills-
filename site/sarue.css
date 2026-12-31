@@ -416,7 +416,7 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
 .rosca > div { width: clamp(130px, 34vw, 210px); aspect-ratio: 1; border-radius: 50%; mask: radial-gradient(closest-side, #0000 56%, #000 57%); }
 .guia .rosca ul { list-style: none; padding: 0; } .rosca li::before { content: ''; display: inline-block; width: 12px; height: 12px; border-radius: 3px; background: var(--c); margin-right: 8px; }
 .rosca b { font: 400 30px var(--serif); }
-.guia :is(.cartoes, .numerao, .alertas, .funil) { list-style: none; padding: 0; display: grid; gap: 12px; }
+.guia :is(ul, ol):is(.cartoes, .numerao, .alertas, .funil) { list-style: none; padding: 0; display: grid; gap: 12px; }
 .guia :is(.cartoes, .numerao, .alertas, .funil) li { margin: 0; }
 .cartoes { grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); }
 .cartoes li { display: flex; flex-direction: column; gap: 8px; background: var(--papel); border-radius: 20px; padding: 20px; line-height: 1.3; }
@@ -442,3 +442,7 @@ h2.surge.visivel { clip-path: inset(-15% -5% -25% -5%); }
 .calculadora label { display: grid; gap: 6px; font-size: 14px; font-weight: 600; align-content: end; }
 .calculadora input { font: 400 24px var(--serif); padding: 10px 14px; border: 1px solid var(--linha); border-radius: 12px; background: var(--areia); color: var(--tinta); width: 100%; min-width: 0; }
 .calendario .proxima { margin-bottom: 16px; font: 400 clamp(22px, 2.6vw, 30px)/1.3 var(--serif); }
+
+/* Cases por cliente */
+.guia .video-case { display: block; width: min(100%, 340px); height: auto; aspect-ratio: 9/16; margin: 40px auto; border-radius: 24px; background: var(--mata); object-fit: cover; }
+.lista-cases img { width: calc(100% + 68px); aspect-ratio: 4/3; object-fit: cover; mix-blend-mode: normal; } .lista-cases strong { font: 400 34px/1 var(--serif); color: var(--mata); display: block; margin-bottom: 4px; }
